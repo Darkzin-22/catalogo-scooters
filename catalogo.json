@@ -308,7 +308,7 @@
     }
    ],
    "especificacoes": [
-    "Potência: 1000W aprimorada",
+    "Potência: 1.000 W aprimorada",
     "Velocidade máxima: 32 km/h",
     "Autonomia: 45 a 60 km",
     "Capacidade: até 150 kg",
@@ -391,7 +391,7 @@
     }
    ],
    "especificacoes": [
-    "Potência: 1000W",
+    "Potência: 1.000 W",
     "Velocidade máxima: 32 km/h",
     "Autonomia: 40 a 50 km",
     "Capacidade: até 120 kg",
@@ -501,7 +501,7 @@
    "preco_prazo": 264999,
    "crediario": {
     "parcelas": 10,
-    "valor": 26500
+    "valor": 26499
    },
    "cartao": {
     "parcelas": 21,
@@ -521,12 +521,13 @@
     }
    ],
    "especificacoes": [
-    "Motor elétrico de 350 W",
-    "Velocidade máxima de 25 km/h",
-    "Rodas de 8,5 polegadas",
-    "Capacidade máxima de 120 kg",
+    "Motor elétrico: 350 W",
+    "Velocidade máxima: 25 km/h",
+    "Rodas: 8,5 polegadas",
+    "Capacidade: até 120 kg",
     "Estrutura dobrável",
-    "Freio eletrônico dianteiro e freio a disco traseiro"
+    "Freio dianteiro: eletrônico",
+    "Freio traseiro: a disco"
    ]
   },
   {
