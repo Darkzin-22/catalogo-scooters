@@ -10,7 +10,7 @@
    "preco_prazo": 1199999,
    "crediario": {
     "parcelas": 18,
-    "valor": 66766
+    "valor": 66666
    },
    "cartao": {
     "parcelas": 21,
@@ -288,7 +288,7 @@
    "preco_prazo": 1199999,
    "crediario": {
     "parcelas": 18,
-    "valor": 66766
+    "valor": 66666
    },
    "cartao": {
     "parcelas": 21,
@@ -323,15 +323,15 @@
    "tipo": "Scooter elétrica",
    "categoria": "scooters",
    "cor_capa": 2,
-   "preco": 599999,
-   "preco_prazo": 799999,
+   "preco": 499999,
+   "preco_prazo": 699999,
    "crediario": {
     "parcelas": 18,
     "valor": 38888
    },
    "cartao": {
     "parcelas": 21,
-    "valor": 34801
+    "valor": 29001
    },
    "cores": [
     {
