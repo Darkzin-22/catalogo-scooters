@@ -277,6 +277,7 @@ html:not([data-tema]) .painel .tag,[data-tema="showroom"] .painel .tag{color:#ff
 .rodape .wrap{display:grid;gap:16px}
 .rodape .topo-r{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid #2a2a2d}
 .rodape img{height:52px;width:auto}
+.rodape .logo-dono{touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .rodape .fe{font-family:var(--fonte-titulo);font-weight:600;font-size:17px;color:var(--texto)}
 .rodape p{margin:0;line-height:1.6;max-width:90ch}
 .barra{display:none}
@@ -468,7 +469,7 @@ dialog[open] .janela{animation:janela .5s var(--ease) both}
 
 <footer class="rodape">
   <div class="wrap">
-    <div class="topo-r"><img src="logo.png" width="249" height="150" alt="Lojão do Queima, Lojas Grupo DC"><span class="fe">O segredo do nosso sucesso é Jesus.</span></div>
+    <div class="topo-r"><img class="logo-dono" src="logo.png" width="249" height="150" alt="Lojão do Queima, Lojas Grupo DC" draggable="false"><span class="fe">O segredo do nosso sucesso é Jesus.</span></div>
     <p>Carnezinho da loja (crediário próprio) em até 18x, conforme o modelo. Preços, parcelas e disponibilidade de cores sujeitos a confirmação na loja. As fotos são ilustrativas.</p>
     <p>Lojão do Queima · Lojas Grupo DC · desde 2009 · WhatsApp (42) 9825-4273</p>
     <p>Este site usa estatísticas anônimas de visita, sem dados pessoais.</p>
@@ -657,6 +658,9 @@ function aoRolar(){if(pedido)return;pedido=true;requestAnimationFrame(()=>{pedid
 addEventListener('scroll',aoRolar,{passive:true});addEventListener('resize',alvoGiro);
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const alvo=document.querySelector(a.getAttribute('href'));if(alvo){e.preventDefault();alvo.scrollIntoView({behavior:calmo?'auto':'smooth'});}});
 $('copiar').onclick=async()=>{const b=$('copiar');try{await navigator.clipboard.writeText('(42) 9825-4273');b.textContent='Número copiado';}catch{const r=document.createRange();r.selectNodeContents($('numero'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selecionado';}setTimeout(()=>{b.textContent='Copiar número'},2500);};
+
+/* atalho do dono: 5 toques seguidos no logo do rodapé abrem o painel (que continua pedindo e-mail e senha); nada aparece na tela */
+(()=>{const logo=document.querySelector('.logo-dono');if(!logo)return;let toques=0,ultimo=0;logo.addEventListener('click',()=>{const agora=Date.now();toques=agora-ultimo<800?toques+1:1;ultimo=agora;if(toques>=5){toques=0;location.href='painel/';}});})();
 
 /* ====== estatísticas anônimas (o que o cliente viu e clicou; nada pessoal) ====== */
 let estatOn=false;
