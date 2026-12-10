@@ -83,10 +83,6 @@ main{overflow-x:clip}
 .nav ul a{font-size:13px;color:#d2d2d7;text-decoration:none}
 .nav ul a:hover{color:#fff}
 .nav .pilula{min-height:30px;padding:6px 14px;font-size:13px}
-.nav-acoes{display:flex;align-items:center;gap:10px;flex:none}
-.controle-fundo{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:5px 10px;border:1px solid rgba(255,255,255,.2);border-radius:999px;background:#131217;color:#e7e5eb;font-size:12px;font-weight:600;white-space:nowrap}
-.controle-fundo::before{content:"";width:6px;height:6px;border-radius:50%;background:#96939d}
-.controle-fundo[aria-pressed="true"]::before{background:#ff5966;box-shadow:0 0 8px #ff5966}
 
 /* fotos sem fundo no palco */
 .livre{position:absolute;left:5%;top:4%;width:90%;height:84%;object-fit:contain;object-position:50% 100%}
@@ -106,11 +102,6 @@ main{overflow-x:clip}
 .feixe-vitrine-frio{--ciclo:11s;--alcance:154vw;width:clamp(190px,44vw,780px);background:linear-gradient(90deg,transparent,rgba(100,85,239,.13) 26%,rgba(108,135,255,.3) 50%,rgba(100,69,224,.17) 67%,transparent);transform:translate3d(102vw,0,0) skewX(21deg);opacity:.55}
 .faisca-vitrine{--ciclo:8s;position:absolute;left:var(--x);top:var(--y);width:3px;height:3px;border-radius:50%;background:#ffe9e3;box-shadow:0 0 8px 2px rgba(255,75,91,.66);opacity:0}
 
-.fundo-em-movimento .luz-vitrine{animation:luz-flutuante var(--ciclo) ease-in-out var(--fase) infinite alternate}
-.fundo-em-movimento .reflexo-vitrine{animation:reflexo-flutuante var(--ciclo) ease-in-out -4s infinite alternate}
-.fundo-em-movimento .feixe-vitrine{animation:feixe-atravessa var(--ciclo) linear -3.8s infinite}
-.fundo-em-movimento .feixe-vitrine-frio{animation:feixe-retorna var(--ciclo) linear -4.8s infinite}
-.fundo-em-movimento .faisca-vitrine{animation:faisca-flutuante var(--ciclo) linear var(--fase) infinite}
 @keyframes luz-flutuante{to{transform:translate3d(var(--desloca-x),var(--desloca-y),0) scale(var(--escala))}}
 @keyframes reflexo-flutuante{from{transform:translate3d(-8%,-2%,0) scale(1.06)}to{transform:translate3d(18%,7%,0) scale(1.25)}}
 @keyframes feixe-atravessa{
@@ -127,6 +118,11 @@ main{overflow-x:clip}
 
 @media (prefers-reduced-motion:no-preference){
   .showroom{transition:--luz-cor-modelo .85s ease}
+  .luz-vitrine{animation:luz-flutuante var(--ciclo) ease-in-out var(--fase) infinite alternate}
+  .reflexo-vitrine{animation:reflexo-flutuante var(--ciclo) ease-in-out -4s infinite alternate}
+  .feixe-vitrine{animation:feixe-atravessa var(--ciclo) linear -3.8s infinite}
+  .feixe-vitrine-frio{animation:feixe-retorna var(--ciclo) linear -4.8s infinite}
+  .faisca-vitrine{animation:faisca-flutuante var(--ciclo) linear var(--fase) infinite}
 }
 @media(max-width:700px){
   .luz-vitrine-fria{left:-47%;top:-5%}
@@ -372,8 +368,6 @@ dialog[open] .janela{animation:janela .5s var(--ease) both}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
-  /* O controle só ativa o fundo com consentimento explícito quando há movimento reduzido. */
-  .fundo-em-movimento .fundo-vitrine > span{animation-duration:var(--ciclo)!important;animation-iteration-count:infinite!important}
 }
 </style>
 </head>
@@ -390,10 +384,7 @@ dialog[open] .janela{animation:janela .5s var(--ease) both}
       <li><a href="#infantil">Infantil e patinete</a></li>
       <li><a href="#comprar">Como comprar</a></li>
     </ul>
-    <div class="nav-acoes">
-      <button type="button" class="controle-fundo" id="controle-fundo" aria-pressed="false" title="Ativar ou pausar a animação do fundo" hidden>Fundo animado</button>
-      <a class="pilula" href="https://wa.me/554298254273?text=Ol%C3%A1%20gostaria%20de%20abrir%20um%20credi%C3%A1rio" target="_blank" rel="noopener">Abrir cadastro</a>
-    </div>
+    <a class="pilula" href="https://wa.me/554298254273?text=Ol%C3%A1%20gostaria%20de%20abrir%20um%20credi%C3%A1rio" target="_blank" rel="noopener">Abrir cadastro</a>
   </div>
 </nav>
 
@@ -515,17 +506,7 @@ dialog[open] .janela{animation:janela .5s var(--ease) both}
 const $=id=>document.getElementById(id);
 const brl=c=>(c/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const preferenciaMovimento=matchMedia('(prefers-reduced-motion: reduce)');
-const calmo=preferenciaMovimento.matches;
-const controleFundo=$('controle-fundo');
-function defineMovimentoFundo(ativo){
-  document.body.classList.toggle('fundo-em-movimento',ativo);
-  controleFundo.setAttribute('aria-pressed',String(ativo));
-}
-defineMovimentoFundo(!calmo);
-controleFundo.hidden=false;
-controleFundo.addEventListener('click',()=>defineMovimentoFundo(controleFundo.getAttribute('aria-pressed')!=='true'));
-preferenciaMovimento.addEventListener?.('change',e=>defineMovimentoFundo(!e.matches));
+const calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const zap=t=>`https://wa.me/554298254273?text=${encodeURIComponent(t)}`;
 const msgModelo=(m,k)=>`Quero fazer uma simulação\nModelo: ${m.categoria==='scooters'?m.nome:m.tipo+' '+m.nome}\nCor: ${m.cores[k].nome}`;
 const foto=(m,k=0,a=0)=>m.cores[k].fotos[a]||m.cores[k].fotos[0];
