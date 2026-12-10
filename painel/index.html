@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#0b0b0d">
+<title>Painel do catálogo</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=Permanent+Marker&family=Rubik+Spray+Paint&display=swap">
+<link rel="stylesheet" href="../temas/temas.css">
+<link rel="stylesheet" href="painel.css">
+</head>
+<body>
+
+<!-- banner grafite: aparece na entrada e no topo do painel -->
+<header class="muro" aria-label="Catálogo feito por Eduardo Sabatovski (Du)">
+  <svg class="muro-respingos" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
+    <g fill="#ff2e88" opacity=".55"><circle cx="90" cy="60" r="7"/><circle cx="112" cy="44" r="3"/><circle cx="70" cy="82" r="4"/><circle cx="1080" cy="230" r="9"/><circle cx="1110" cy="252" r="4"/><circle cx="1052" cy="262" r="3"/></g>
+    <g fill="#ffd60a" opacity=".5"><circle cx="1010" cy="52" r="6"/><circle cx="1032" cy="36" r="3"/><circle cx="168" cy="236" r="5"/><circle cx="150" cy="258" r="3"/><circle cx="600" cy="22" r="3"/></g>
+    <g fill="#00e5ff" opacity=".45"><circle cx="920" cy="270" r="5"/><circle cx="300" cy="30" r="4"/><circle cx="318" cy="18" r="2"/><circle cx="760" cy="282" r="3"/></g>
+  </svg>
+  <div class="muro-conteudo">
+    <p class="muro-por">Catálogo feito por</p>
+    <h1 class="muro-nome">
+      <span class="muro-linha">Eduardo</span>
+      <span class="muro-linha">Sabatovski</span>
+      <svg class="muro-escorre" viewBox="0 0 600 70" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M40 0v22c0 6 8 6 8 0V0zM132 0v40c0 7 9 7 9 0V0zM228 0v16c0 5 7 5 7 0V0zM318 0v52c0 8 10 8 10 0V0zM414 0v28c0 6 8 6 8 0V0zM506 0v44c0 7 9 7 9 0V0zM566 0v14c0 5 6 5 6 0V0z" fill="url(#escorre-cor)"/>
+        <defs><linearGradient id="escorre-cor" x1="0" x2="1"><stop offset="0" stop-color="#ff2e88"/><stop offset=".55" stop-color="#ff7a18"/><stop offset="1" stop-color="#ffd60a"/></linearGradient></defs>
+      </svg>
+    </h1>
+    <span class="adesivo adesivo-du" aria-hidden="true">(Du)</span>
+  </div>
+  <span class="adesivo adesivo-a" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="currentColor"/></svg>100% elétrico</span>
+  <span class="adesivo adesivo-b" aria-hidden="true">Lojão do Queima</span>
+  <span class="adesivo adesivo-c" aria-hidden="true">Só o dono</span>
+</header>
+
+<!-- entrada -->
+<main id="entrada" class="entrada" hidden>
+  <form id="form-entrada" class="cartao entrada-cartao" autocomplete="on">
+    <h2>Entrar no painel</h2>
+    <p class="fraco">Área só do dono do catálogo.</p>
+    <label>E-mail<input id="ent-email" type="email" autocomplete="username" required></label>
+    <label>Senha<input id="ent-senha" type="password" autocomplete="current-password" required></label>
+    <p id="ent-erro" class="erro" role="alert" hidden></p>
+    <button class="botao" type="submit" id="ent-botao">Entrar</button>
+  </form>
+</main>
+
+<!-- painel -->
+<div id="app" class="app" hidden>
+  <nav class="abas" aria-label="Partes do painel">
+    <a href="#visualizacoes" data-aba="visualizacoes">Visualizações</a>
+    <a href="#produtos" data-aba="produtos">Produtos</a>
+    <a href="#novo" data-aba="novo">Novo item</a>
+    <a href="#visual" data-aba="visual">Visual do site</a>
+    <span class="abas-espaco"></span>
+    <a class="abas-site" href="../" target="_blank" rel="noopener">Ver o site</a>
+    <button type="button" class="abas-sair" id="sair">Sair</button>
+  </nav>
+  <main class="conteudo">
+    <section id="aba-visualizacoes" class="aba" data-aba="visualizacoes" hidden></section>
+    <section id="aba-produtos" class="aba" data-aba="produtos" hidden></section>
+    <section id="aba-novo" class="aba" data-aba="novo" hidden></section>
+    <section id="aba-visual" class="aba" data-aba="visual" hidden></section>
+  </main>
+</div>
+
+<div id="avisos" class="avisos" aria-live="polite"></div>
+<p id="demo-faixa" class="demo-faixa" hidden>Modo de demonstração: nada aqui vai para o site.</p>
+
+<script src="../config.js"></script>
+<script src="../js/regras.js"></script>
+<script src="../temas/temas.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
+<script src="api.js"></script>
+<script src="api-demo.js"></script>
+<script src="painel.js"></script>
+</body>
+</html>
