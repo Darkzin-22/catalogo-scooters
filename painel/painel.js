@@ -40,10 +40,17 @@
     return false;
   }
 
+  let abaAtual = null;
   function rota() {
     if ($('app').hidden) return;
     let id = location.hash.replace('#', '');
     if (!ABAS.includes(id)) id = 'visualizacoes';
+    /* formulário com mudanças não salvas: pergunta antes de trocar de aba */
+    if (abaAtual && abaAtual !== id && ['produtos', 'novo'].includes(abaAtual) && Painel.podeSairDoFormulario && !Painel.podeSairDoFormulario()) {
+      history.replaceState(null, '', '#' + abaAtual);
+      return;
+    }
+    abaAtual = id;
     document.querySelectorAll('.abas a[data-aba]').forEach(a => {
       if (a.dataset.aba === id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
@@ -66,6 +73,7 @@
     if (demo) {
       Painel.api = window.criaApiDemo();
       $('demo-faixa').hidden = false;
+      document.body.classList.add('modo-demo');
     } else if (!cfg.supabaseUrl || !cfg.supabaseKey) {
       mostraEntrada('O painel ainda não foi ligado ao banco de dados (Supabase).');
       $('ent-botao').disabled = true;
@@ -103,6 +111,7 @@
   $('sair').addEventListener('click', async () => {
     try { await Painel.api.sair(); } catch (e) { /* segue saindo */ }
     history.replaceState(null, '', location.pathname + location.search);
+    abaAtual = null;
     mostraEntrada();
   });
 
