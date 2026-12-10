@@ -81,7 +81,6 @@
   const esc = Painel.esc;
   const centavosTexto = c => (c ? (c / 100).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '');
   const capa = p => { const c = (p.cores || [])[p.cor_capa || 0] || (p.cores || [])[0]; return c && c.fotos && c.fotos[0] ? c.fotos[0].src : ''; };
-  const srcFoto = src => (/^(https?:|blob:|data:)/.test(src) ? src : '../' + src);
   let produtos = [];
   let config = null;
   let sujo = false;
@@ -163,13 +162,19 @@
 
     /* cores e fotos: vêm do painel/fotos.js quando ele estiver carregado */
     const caixaCores = f.querySelector('[data-cores]');
-    if (Painel.editorCores) Painel.editorCores(caixaCores, { produto: base, aoMudar: () => { sujo = true; } });
-    else caixaCores.querySelector('p').textContent = 'As fotos são editadas depois de salvar.';
+    const editor = Painel.editorCores ? Painel.editorCores(caixaCores, { produto: base, aoMudar: () => { sujo = true; } }) : null;
+    if (!editor) caixaCores.querySelector('p').textContent = 'As fotos são editadas depois de salvar.';
 
     if (aoVoltar) f.querySelector('[data-voltar]').addEventListener('click', () => { if (podeSair()) { sujo = false; aoVoltar(); } });
     if (!novo && aoApagar) f.querySelector('[data-apagar]').addEventListener('click', async () => {
       if (!confirm(`Apagar "${base.nome}" do catálogo? Isso não tem volta.`)) return;
-      try { await aoApagar(base); sujo = false; } catch (e) { Painel.aviso(e.message, 'erro'); }
+      const fotos = editor ? editor.fotosDoProduto() : [];
+      try {
+        await aoApagar(base);
+        sujo = false;
+        if (editor) await editor.depoisDeSalvar();
+        for (const src of fotos) Painel.api.apagaFoto(src).catch(() => {});
+      } catch (e) { Painel.aviso(e.message, 'erro'); }
     });
     f.addEventListener('submit', async e => {
       e.preventDefault();
@@ -183,6 +188,7 @@
         const linha = lerFormulario(valores(), base);
         await aoSalvar(linha, base);
         sujo = false;
+        if (editor) editor.depoisDeSalvar();
         if (!novo) { Object.assign(base, linha); f.querySelector('h3').textContent = linha.nome; }
       } catch (err) {
         Painel.aviso(err.message || 'Não foi possível salvar.', 'erro');
@@ -206,7 +212,7 @@
         return `<h3 class="grupo">${titulo}</h3><ul class="lista-produtos">${doGrupo.map((p, i) => `
           <li class="cartao item${p.visivel ? '' : ' escondido'}">
             <button type="button" class="item-abre" data-editar="${esc(p.id)}">
-              <span class="item-foto">${capa(p) ? `<img src="${esc(srcFoto(capa(p)))}" alt="" loading="lazy">` : ''}</span>
+              <span class="item-foto">${capa(p) ? `<img src="${esc(Painel.srcFoto(capa(p)))}" alt="" loading="lazy">` : ''}</span>
               <span class="item-texto"><b>${esc(p.nome)}</b>
                 <span>${Regras.brl(p.preco)} à vista · ${p.parcelas_carne}x de ${Regras.brl(Regras.parcelaCarne(p.preco_prazo, p.parcelas_carne))}</span>
                 <span class="selos">${p.visivel ? '' : '<i class="selo">Escondido</i>'}${p.novidade ? '<i class="selo novo">Novidade</i>' : ''}</span>
