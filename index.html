@@ -408,6 +408,7 @@ dialog[open] .janela{animation:janela .5s var(--ease) both}
     <div class="topo-r"><img src="logo.png" width="249" height="150" alt="Lojão do Queima, Lojas Grupo DC"><span class="fe">O segredo do nosso sucesso é Jesus.</span></div>
     <p>Carnezinho da loja (crediário próprio) em até 18x, conforme o modelo. Preços, parcelas e disponibilidade de cores sujeitos a confirmação na loja. As fotos são ilustrativas.</p>
     <p>Lojão do Queima · Lojas Grupo DC · desde 2009 · WhatsApp (42) 9825-4273</p>
+    <p>Este site usa estatísticas anônimas de visita, sem dados pessoais.</p>
   </div>
 </footer>
 
@@ -439,6 +440,7 @@ dialog[open] .janela{animation:janela .5s var(--ease) both}
 <script src="config.js"></script>
 <script src="js/regras.js"></script>
 <script src="js/dados.js"></script>
+<script src="js/estatisticas.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const brl=c=>(c/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
@@ -501,12 +503,13 @@ function mostraModelo(i,primeira){
   $('s-cores').innerHTML=amostras(sm,sk);$('s-cor').textContent=cor(sm,sk).nome;
   $('s-pagar').innerHTML=pagamentos(sm);if(!primeira)contaValores($('s-pagar'));
   $('s-simular').href=zap(msgModelo(sm,sk));
+  if(!primeira)E('modelo',sm.id,{produto:sm.id});fotoV(sm,sk,foto(sm,sk));
 }
-function mostraCor(k){sk=k;const palco=$('palco'),img=palco.querySelector('img:not([data-saindo])'),f=foto(sm,k);if(!f){if(img)img.remove();}else if(!img){palco.insertAdjacentHTML('beforeend',imgPalco(sm,k));}else troca(img,f,alt(sm,k));$('s-cores').querySelectorAll('.sw').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===k));$('s-cor').textContent=cor(sm,k).nome;$('s-simular').href=zap(msgModelo(sm,k));}
+function mostraCor(k){sk=k;const palco=$('palco'),img=palco.querySelector('img:not([data-saindo])'),f=foto(sm,k);if(!f){if(img)img.remove();}else if(!img){palco.insertAdjacentHTML('beforeend',imgPalco(sm,k));}else troca(img,f,alt(sm,k));$('s-cores').querySelectorAll('.sw').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===k));$('s-cor').textContent=cor(sm,k).nome;$('s-simular').href=zap(msgModelo(sm,k));escolheuCor(sm,k);fotoV(sm,k,f);}
 $('linha').addEventListener('click',e=>{const b=e.target.closest('.modelo');if(!b)return;if(+b.dataset.i!==si)mostraModelo(+b.dataset.i);const r=document.querySelector('.sala').getBoundingClientRect();if(r.top>innerHeight*.45||r.bottom<80)window.scrollTo({top:scrollY+r.top-64,behavior:calmo?'auto':'smooth'});});
 $('s-cores').addEventListener('click',e=>{const b=e.target.closest('.sw');if(b)mostraCor(+b.dataset.k);});
 $('s-ver').addEventListener('click',()=>abrirDetalhe(sm.id,sk));
-$('palco').addEventListener('click',()=>abrirDetalhe(sm.id,sk));
+$('palco').addEventListener('click',()=>{cliqueFoto(sm,sk,foto(sm,sk),'palco');abrirDetalhe(sm.id,sk);});
 (()=>{let x0=null;const p=$('palco');p.addEventListener('pointerdown',e=>{x0=e.clientX});p.addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)<50)return;const n=modelos.filter(m=>m.categoria==='scooters').length;mostraModelo((si+(dx<0?1:-1)+n)%n);p.dataset.arrastou='1';setTimeout(()=>delete p.dataset.arrastou,60);});p.addEventListener('click',e=>{if(p.dataset.arrastou)e.stopImmediatePropagation();},true);})();
 
 /* ====== X26 em 360°: as fotos são posicionadas pelo ângulo em que foram tiradas e se misturam conforme a rolagem ====== */
@@ -524,7 +527,7 @@ function giroCor(k){
   $('giro-cores').querySelectorAll('.sw').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===k));$('giro-cor').textContent=c.nome;
   prevA=prevB=-1;palco.querySelectorAll('img').forEach(i=>{if(i.decode)i.decode().catch(()=>{});});alvoGiro();desenhaGiro(gAtual);
 }
-$('giro-cores').addEventListener('click',e=>{const b=e.target.closest('.sw');if(b)giroCor(+b.dataset.k);});
+$('giro-cores').addEventListener('click',e=>{const b=e.target.closest('.sw');if(b){giroCor(+b.dataset.k);escolheuCor(gm,+b.dataset.k);}});
 let gAlvo=0,gAtual=0,gLoop=0,prevA=-1,prevB=-1,grauTxt=-1;
 /* a rolagem só define o ângulo alvo; a scooter desliza até ele com suavidade */
 function alvoGiro(){const r=$('giro').getBoundingClientRect(),tot=r.height-innerHeight;if(tot<=0)return;gAlvo=Math.min(1,Math.max(0,-r.top/tot))*360;if(!gLoop)gLoop=requestAnimationFrame(passoGiro);}
@@ -555,13 +558,14 @@ function montaGrade(){
 }
 $('grade').addEventListener('click',e=>{
   const art=e.target.closest('.produto');if(!art)return;const m=modelos.find(x=>x.id===art.dataset.id);
-  const sw=e.target.closest('.sw');if(sw){const k=+sw.dataset.k;art.dataset.k=k;art.querySelectorAll('.sw').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===k));troca(art.querySelector('.p-foto img'),foto(m,k),alt(m,k));art.querySelector('[data-simular]').href=zap(msgModelo(m,k));return;}
+  const sw=e.target.closest('.sw');if(sw){const k=+sw.dataset.k;art.dataset.k=k;art.querySelectorAll('.sw').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===k));troca(art.querySelector('.p-foto img'),foto(m,k),alt(m,k));art.querySelector('[data-simular]').href=zap(msgModelo(m,k));escolheuCor(m,k);fotoV(m,k,foto(m,k));return;}
+  if(e.target.closest('.p-foto'))cliqueFoto(m,+art.dataset.k,foto(m,+art.dataset.k),'cartao');
   if(e.target.closest('[data-ver]'))abrirDetalhe(m.id,+art.dataset.k);
 });
 
 /* ====== janela: mais fotos e ficha técnica ====== */
 let dm=null,dk=0,da=0;
-function dFoto(a){const fs=cor(dm,dk).fotos||[];if(!fs.length){zeraTroca($('d-img'));$('d-img').removeAttribute('src');$('d-contador').hidden=true;return;}da=(a+fs.length)%fs.length;const f=fs[da];troca($('d-img'),f,`${alt(dm,dk)}, ${f.angulo.toLowerCase()}`);$('d-fotos').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===da));$('d-contador').hidden=fs.length<2;$('d-contador').textContent=`${f.angulo} · ${da+1} de ${fs.length}`;}
+function dFoto(a){const fs=cor(dm,dk).fotos||[];if(!fs.length){zeraTroca($('d-img'));$('d-img').removeAttribute('src');$('d-contador').hidden=true;return;}da=(a+fs.length)%fs.length;const f=fs[da];fotoV(dm,dk,f);troca($('d-img'),f,`${alt(dm,dk)}, ${f.angulo.toLowerCase()}`);$('d-fotos').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===da));$('d-contador').hidden=fs.length<2;$('d-contador').textContent=`${f.angulo} · ${da+1} de ${fs.length}`;}
 function dCor(k){dk=k;const c=cor(dm,k),fs=c.fotos||[],multi=fs.length>1;$('d-cor').textContent=c.nome;$('d-simular').href=zap(msgModelo(dm,k));$('d-amostras').querySelectorAll('.sw').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===k));$('d-ant').hidden=!multi;$('d-prox').hidden=!multi;$('d-fotos').hidden=!multi;$('d-fotos').innerHTML=multi?fs.map((f,i)=>`<button type="button" data-a="${i}" aria-pressed="${i===0}" aria-label="Foto: ${esc(f.angulo)}" title="${esc(f.angulo)}"><img src="${esc(f.src)}" alt="" loading="lazy"></button>`).join(''):'';dFoto(0);}
 const ficha=m=>(m.especificacoes||[]).map(t=>{const i=t.indexOf(':');return i>0?`<div><dt>${esc(t.slice(0,i))}</dt><dd>${esc(t.slice(i+1).trim())}</dd></div>`:`<div class="item"><dt>${esc(t)}</dt></div>`;}).join('');
 function abrirDetalhe(id,k=0){
@@ -571,9 +575,9 @@ function abrirDetalhe(id,k=0){
   zeraTroca($('d-img'));$('d-img').removeAttribute('src');$('d-img').style.opacity=1;dCor(k);
   if(!$('detalhe').open)$('detalhe').showModal();
 }
-$('d-amostras').addEventListener('click',e=>{const b=e.target.closest('.sw');if(b)dCor(+b.dataset.k);});
-$('d-fotos').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)dFoto(+b.dataset.a);});
-$('d-ant').onclick=()=>dFoto(da-1);$('d-prox').onclick=()=>dFoto(da+1);
+$('d-amostras').addEventListener('click',e=>{const b=e.target.closest('.sw');if(b){dCor(+b.dataset.k);escolheuCor(dm,+b.dataset.k);}});
+$('d-fotos').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b){dFoto(+b.dataset.a);cliqueFoto(dm,dk,foto(dm,dk,da),'miniatura');}});
+$('d-ant').onclick=()=>{dFoto(da-1);cliqueFoto(dm,dk,foto(dm,dk,da),'seta');};$('d-prox').onclick=()=>{dFoto(da+1);cliqueFoto(dm,dk,foto(dm,dk,da),'seta');};
 (()=>{let x0=null;const el=$('d-principal');el.addEventListener('pointerdown',e=>{x0=e.clientX});el.addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>40&&dm&&dm.cores[dk].fotos.length>1)dFoto(da+(dx<0?1:-1));});})();
 $('detalhe').addEventListener('click',e=>{if(e.target===$('detalhe')||e.target.closest('[data-fechar]'))$('detalhe').close();});
 
@@ -584,9 +588,45 @@ addEventListener('scroll',aoRolar,{passive:true});addEventListener('resize',alvo
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const alvo=document.querySelector(a.getAttribute('href'));if(alvo){e.preventDefault();alvo.scrollIntoView({behavior:calmo?'auto':'smooth'});}});
 $('copiar').onclick=async()=>{const b=$('copiar');try{await navigator.clipboard.writeText('(42) 9825-4273');b.textContent='Número copiado';}catch{const r=document.createRange();r.selectNodeContents($('numero'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selecionado';}setTimeout(()=>{b.textContent='Copiar número'},2500);};
 
+/* ====== estatísticas anônimas (o que o cliente viu e clicou; nada pessoal) ====== */
+let estatOn=false;
+const E=(tipo,alvo,detalhe,opcoes)=>{if(estatOn)try{Estat.evento(tipo,alvo,detalhe,opcoes);}catch(e){}};
+const fotoV=(m,k,f)=>{if(estatOn&&m&&f)try{Estat.fotoVista(f.src,{produto:m.id,cor:cor(m,k).nome});}catch(e){}};
+const cliqueFoto=(m,k,f,onde)=>{if(m&&f)E('foto_clique',f.src,{produto:m.id,cor:cor(m,k).nome,onde});};
+const escolheuCor=(m,k)=>{if(m)E('cor',m.id+':'+cor(m,k).nome,{produto:m.id,cor:cor(m,k).nome});};
+function ligaEstatisticas(){
+  if(!window.Estat||!('IntersectionObserver' in window))return;
+  estatOn=true;
+  try{Estat.iniciar({tema:document.documentElement.dataset.tema||'showroom'});}catch(e){estatOn=false;return;}
+  if(sm)fotoV(sm,sk,foto(sm,sk));
+  /* até onde o cliente chegou: cada parte conta quando o topo dela passa de três quartos da tela */
+  const partes={inicio:'#inicio',carne:'.carne',giro:'#giro',infantil:'#infantil',comprar:'#comprar',rodape:'.rodape'};
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){E('secao',e.target.dataset.parte,null,{umaVez:true});io.unobserve(e.target);}}),{rootMargin:'0px 0px -25% 0px'});
+  for(const [nome,sel] of Object.entries(partes)){const el=document.querySelector(sel);if(el&&!el.hidden){el.dataset.parte=nome;io.observe(el);}}
+  /* foto dos cartões conta como vista quando o cartão aparece na tela */
+  const ioC=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const m=modelos.find(x=>x.id===e.target.dataset.id);if(m){const k=+e.target.dataset.k;fotoV(m,k,foto(m,k));}}),{threshold:.5});
+  document.querySelectorAll('#grade .produto').forEach(a=>ioC.observe(a));
+  /* quanto rolou e quanto tempo ficou: enviados quando o cliente sai ou troca de aplicativo */
+  let rolou=0,saiu=false;const t0=Date.now();
+  const mede=()=>{const h=document.documentElement.scrollHeight;if(h)rolou=Math.max(rolou,Math.min(100,Math.round((scrollY+innerHeight)/h*100)));};
+  mede();addEventListener('scroll',mede,{passive:true});
+  const sair=()=>{if(!saiu){saiu=true;E('rolagem',null,{pct:rolou});E('tempo',null,{segundos:Math.round((Date.now()-t0)/1000)});}try{Estat.enviar();}catch(e){}};
+  addEventListener('pagehide',sair);
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')sair();});
+  /* pedidos de simulação e de cadastro pelo WhatsApp */
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href*="wa.me"]');if(!a)return;
+    let d={botao:'cadastro'};
+    if(a.id==='s-simular'&&sm)d={produto:sm.id,cor:cor(sm,sk).nome};
+    else if(a.id==='d-simular'&&dm)d={produto:dm.id,cor:cor(dm,dk).nome};
+    else if(a.matches('[data-simular]')){const art=a.closest('.produto'),m=art&&modelos.find(x=>x.id===art.dataset.id);if(m)d={produto:m.id,cor:cor(m,+art.dataset.k).nome};}
+    E('whatsapp',d.produto||'cadastro',d);
+    try{Estat.enviar();}catch(e){}
+  },true);
+}
 async function iniciar(){
   try{const cat=await Dados.carregaCatalogo();modelos=cat.modelos;configSite=cat.config;if(!Temas.previa&&cat.origem==='supabase'){Temas.aplica(configSite.tema);Temas.guarda(configSite.tema);}else if(!Temas.previa&&!document.documentElement.hasAttribute('data-tema')){Temas.aplica(configSite.tema);}}catch{$('palco').insertAdjacentHTML('beforeend','<p style="padding:40px;text-align:center">Não foi possível carregar os modelos. Atualize a página.</p>');return;}
-  montaShowroom();montaGiro();montaGrade();aoRolar();
+  montaShowroom();montaGiro();montaGrade();aoRolar();ligaEstatisticas();
 }
 iniciar();
 </script>
