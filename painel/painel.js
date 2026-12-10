@@ -50,6 +50,8 @@
       history.replaceState(null, '', '#' + abaAtual);
       return;
     }
+    const anterior = abaAtual;
+    if (anterior && anterior !== id && Painel.abas[anterior] && Painel.abas[anterior].esconde) Painel.abas[anterior].esconde($('aba-' + anterior));
     abaAtual = id;
     document.querySelectorAll('.abas a[data-aba]').forEach(a => {
       if (a.dataset.aba === id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
