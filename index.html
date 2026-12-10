@@ -83,6 +83,10 @@ main{overflow-x:clip}
 .nav ul a{font-size:13px;color:#d2d2d7;text-decoration:none}
 .nav ul a:hover{color:#fff}
 .nav .pilula{min-height:30px;padding:6px 14px;font-size:13px}
+.nav-acoes{display:flex;align-items:center;gap:10px;flex:none}
+.controle-fundo{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:5px 10px;border:1px solid rgba(255,255,255,.2);border-radius:999px;background:#131217;color:#e7e5eb;font-size:12px;font-weight:600;white-space:nowrap}
+.controle-fundo::before{content:"";width:6px;height:6px;border-radius:50%;background:#96939d}
+.controle-fundo[aria-pressed="true"]::before{background:#ff5966;box-shadow:0 0 8px #ff5966}
 
 /* fotos sem fundo no palco */
 .livre{position:absolute;left:5%;top:4%;width:90%;height:84%;object-fit:contain;object-position:50% 100%}
@@ -91,26 +95,46 @@ main{overflow-x:clip}
 .showroom{position:relative;isolation:isolate;padding-block:clamp(34px,5vw,60px) clamp(60px,8vw,100px);overflow:hidden;--luz-cor-modelo:#d9dadc}
 @property --luz-cor-modelo{syntax:"<color>";inherits:true;initial-value:#d9dadc}
 
-.fundo-vitrine{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#090810}
+.fundo-vitrine{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:linear-gradient(115deg,#0b1023,#120a17 53%,#190a13)}
 .fundo-vitrine::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28),transparent 28%,transparent 66%,var(--preto))}
 .luz-vitrine{position:absolute;width:clamp(420px,75vw,1440px);height:clamp(480px,85vw,1120px);border-radius:50%}
-.luz-vitrine-fria{--desloca-x:15vw;--desloca-y:11%;--escala:1.16;--ciclo:24s;--fase:-4s;left:-23%;top:-15%;background:radial-gradient(ellipse closest-side,rgba(69,77,183,.56),rgba(36,39,108,.23) 53%,transparent)}
-.luz-vitrine-quente{--desloca-x:-14vw;--desloca-y:18%;--escala:.86;--ciclo:20s;--fase:-7s;right:-28%;top:-15%;background:radial-gradient(ellipse closest-side,rgba(220,30,58,.57),rgba(161,17,57,.3) 49%,transparent)}
-.luz-vitrine-modelo{--desloca-x:18vw;--desloca-y:-13%;--escala:1.12;--ciclo:25s;--fase:-11s;left:-16%;bottom:-24%;width:clamp(540px,83vw,1530px);background:radial-gradient(ellipse closest-side,rgba(167,34,72,.48),transparent);background:radial-gradient(ellipse closest-side,color-mix(in srgb,var(--luz-cor-modelo) 45%,rgba(167,34,72,.66)),rgba(154,27,57,.22) 54%,transparent);opacity:.72}
-.faisca-vitrine{position:absolute;left:var(--x);top:var(--y);width:3px;height:3px;border-radius:50%;background:#ffe9e3;box-shadow:0 0 8px 2px rgba(255,75,91,.66);opacity:0}
+.luz-vitrine-fria{--desloca-x:24vw;--desloca-y:11%;--escala:1.12;--ciclo:13s;--fase:-4s;left:-24%;top:-11%;background:radial-gradient(ellipse closest-side,rgba(69,77,183,.58),rgba(36,39,108,.25) 53%,transparent)}
+.luz-vitrine-quente{--desloca-x:-23vw;--desloca-y:13%;--escala:.93;--ciclo:15s;--fase:-6s;right:-23%;top:-8%;background:radial-gradient(ellipse closest-side,rgba(220,30,58,.64),rgba(161,17,57,.3) 49%,transparent)}
+.luz-vitrine-modelo{--desloca-x:21vw;--desloca-y:-18%;--escala:1.16;--ciclo:17s;--fase:-7s;left:-17%;bottom:-17%;width:clamp(540px,83vw,1530px);background:radial-gradient(ellipse closest-side,rgba(167,34,72,.48),transparent);background:radial-gradient(ellipse closest-side,color-mix(in srgb,var(--luz-cor-modelo) 45%,rgba(167,34,72,.66)),rgba(154,27,57,.22) 54%,transparent);opacity:.68}
+.reflexo-vitrine{--ciclo:12s;position:absolute;left:3%;top:10%;width:min(112%,1150px);height:clamp(420px,68vw,950px);background-position:center;background-repeat:no-repeat;background-size:contain;filter:blur(clamp(34px,4.5vw,70px)) saturate(170%);opacity:.44;transform:scale(1.08)}
+.feixe-vitrine{--ciclo:8s;--alcance:143vw;position:absolute;top:-10%;bottom:0;left:-36vw;width:clamp(170px,39vw,710px);background:linear-gradient(90deg,transparent,rgba(146,30,101,.1) 20%,rgba(231,43,95,.38) 40%,rgba(255,113,130,.45) 51%,rgba(230,33,77,.25) 62%,transparent 94%);mask-image:linear-gradient(180deg,transparent 0%,#000 23%,#000 67%,transparent 98%);transform:translate3d(57vw,0,0) skewX(-23deg);opacity:.65}
+.feixe-vitrine-frio{--ciclo:11s;--alcance:154vw;width:clamp(190px,44vw,780px);background:linear-gradient(90deg,transparent,rgba(100,85,239,.13) 26%,rgba(108,135,255,.3) 50%,rgba(100,69,224,.17) 67%,transparent);transform:translate3d(102vw,0,0) skewX(21deg);opacity:.55}
+.faisca-vitrine{--ciclo:8s;position:absolute;left:var(--x);top:var(--y);width:3px;height:3px;border-radius:50%;background:#ffe9e3;box-shadow:0 0 8px 2px rgba(255,75,91,.66);opacity:0}
+
+.fundo-em-movimento .luz-vitrine{animation:luz-flutuante var(--ciclo) ease-in-out var(--fase) infinite alternate}
+.fundo-em-movimento .reflexo-vitrine{animation:reflexo-flutuante var(--ciclo) ease-in-out -4s infinite alternate}
+.fundo-em-movimento .feixe-vitrine{animation:feixe-atravessa var(--ciclo) linear -3.8s infinite}
+.fundo-em-movimento .feixe-vitrine-frio{animation:feixe-retorna var(--ciclo) linear -4.8s infinite}
+.fundo-em-movimento .faisca-vitrine{animation:faisca-flutuante var(--ciclo) linear var(--fase) infinite}
+@keyframes luz-flutuante{to{transform:translate3d(var(--desloca-x),var(--desloca-y),0) scale(var(--escala))}}
+@keyframes reflexo-flutuante{from{transform:translate3d(-8%,-2%,0) scale(1.06)}to{transform:translate3d(18%,7%,0) scale(1.25)}}
+@keyframes feixe-atravessa{
+  0%{transform:translate3d(0,0,0) skewX(-23deg);opacity:0}
+  17%,72%{opacity:.85}
+  100%{transform:translate3d(var(--alcance),0,0) skewX(-23deg);opacity:0}
+}
+@keyframes feixe-retorna{
+  0%{transform:translate3d(var(--alcance),0,0) skewX(21deg);opacity:0}
+  20%,68%{opacity:.78}
+  100%{transform:translate3d(0,0,0) skewX(21deg);opacity:0}
+}
+@keyframes faisca-flutuante{0%,100%{opacity:0}20%{opacity:.72}72%{opacity:.34}100%{transform:translate3d(28px,-32svh,0)}}
 
 @media (prefers-reduced-motion:no-preference){
   .showroom{transition:--luz-cor-modelo .85s ease}
-  .luz-vitrine{animation:luz-flutuante var(--ciclo) ease-in-out var(--fase) infinite alternate}
-  .faisca-vitrine{animation:faisca-flutuante 12s linear var(--fase) infinite}
-  @keyframes luz-flutuante{to{transform:translate3d(var(--desloca-x),var(--desloca-y),0) scale(var(--escala))}}
-  @keyframes faisca-flutuante{0%,100%{opacity:0}25%{opacity:.6}72%{opacity:.28}100%{transform:translate3d(28px,-32svh,0)}}
 }
 @media(max-width:700px){
-  .luz-vitrine-fria{left:-54%;top:-6%}
-  .luz-vitrine-quente{right:-56%;top:7%}
+  .luz-vitrine-fria{left:-47%;top:-5%}
+  .luz-vitrine-quente{right:-45%;top:4%}
   .luz-vitrine-modelo{left:-49%;bottom:-10%}
-  .faisca-vitrine:nth-last-child(-n+3){display:none}
+  .reflexo-vitrine{left:-3%;top:17%;opacity:.37}
+  .feixe-vitrine{--alcance:162vw;left:-57vw;top:-16%}
+  .faisca-vitrine:nth-last-child(-n+2){display:none}
 }
 @keyframes respira{to{opacity:.45}}
 .showroom h1{position:relative;margin:0;font-family:var(--titulo);font-weight:800;font-size:clamp(40px,6vw,80px);line-height:1;letter-spacing:-.04em;text-align:center}
@@ -151,7 +175,7 @@ main{overflow-x:clip}
 @keyframes entra-dir{from{opacity:0;transform:translate3d(40%,0,0) scale(.94)}}
 @keyframes entra-esq{from{opacity:0;transform:translate3d(-40%,0,0) scale(.94)}}
 .painel{display:grid;gap:18px;min-width:0;animation:sobe 1s .7s var(--ease) both}
-.painel .tag{margin:0;font-family:var(--titulo);font-weight:600;font-size:16px;color:var(--vermelho-claro)}
+.painel .tag{margin:0;font-family:var(--titulo);font-weight:600;font-size:16px;color:#ffc4ca;text-shadow:0 1px 8px rgba(0,0,0,.86)}
 .painel h2{margin:-10px 0 0;font-family:var(--titulo);font-weight:800;font-size:clamp(48px,6.4vw,92px);line-height:.95;letter-spacing:-.045em;overflow:hidden;padding-bottom:.06em}
 .painel h2 span{display:inline-block}
 .painel h2 span.anima{animation:nome .7s var(--ease) both}
@@ -348,6 +372,8 @@ dialog[open] .janela{animation:janela .5s var(--ease) both}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  /* O controle só ativa o fundo com consentimento explícito quando há movimento reduzido. */
+  .fundo-em-movimento .fundo-vitrine > span{animation-duration:var(--ciclo)!important;animation-iteration-count:infinite!important}
 }
 </style>
 </head>
@@ -364,7 +390,10 @@ dialog[open] .janela{animation:janela .5s var(--ease) both}
       <li><a href="#infantil">Infantil e patinete</a></li>
       <li><a href="#comprar">Como comprar</a></li>
     </ul>
-    <a class="pilula" href="https://wa.me/554298254273?text=Ol%C3%A1%20gostaria%20de%20abrir%20um%20credi%C3%A1rio" target="_blank" rel="noopener">Abrir cadastro</a>
+    <div class="nav-acoes">
+      <button type="button" class="controle-fundo" id="controle-fundo" aria-pressed="false" title="Ativar ou pausar a animação do fundo" hidden>Fundo animado</button>
+      <a class="pilula" href="https://wa.me/554298254273?text=Ol%C3%A1%20gostaria%20de%20abrir%20um%20credi%C3%A1rio" target="_blank" rel="noopener">Abrir cadastro</a>
+    </div>
   </div>
 </nav>
 
@@ -374,6 +403,9 @@ dialog[open] .janela{animation:janela .5s var(--ease) both}
       <span class="luz-vitrine luz-vitrine-fria"></span>
       <span class="luz-vitrine luz-vitrine-quente"></span>
       <span class="luz-vitrine luz-vitrine-modelo"></span>
+      <span class="reflexo-vitrine" id="reflexo-vitrine"></span>
+      <span class="feixe-vitrine"></span>
+      <span class="feixe-vitrine feixe-vitrine-frio"></span>
       <span class="faisca-vitrine" style="--x:8%;--y:31%;--fase:-3s"></span>
       <span class="faisca-vitrine" style="--x:19%;--y:76%;--fase:-8s"></span>
       <span class="faisca-vitrine" style="--x:81%;--y:62%;--fase:-4s"></span>
@@ -483,7 +515,17 @@ dialog[open] .janela{animation:janela .5s var(--ease) both}
 const $=id=>document.getElementById(id);
 const brl=c=>(c/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const preferenciaMovimento=matchMedia('(prefers-reduced-motion: reduce)');
+const calmo=preferenciaMovimento.matches;
+const controleFundo=$('controle-fundo');
+function defineMovimentoFundo(ativo){
+  document.body.classList.toggle('fundo-em-movimento',ativo);
+  controleFundo.setAttribute('aria-pressed',String(ativo));
+}
+defineMovimentoFundo(!calmo);
+controleFundo.hidden=false;
+controleFundo.addEventListener('click',()=>defineMovimentoFundo(controleFundo.getAttribute('aria-pressed')!=='true'));
+preferenciaMovimento.addEventListener?.('change',e=>defineMovimentoFundo(!e.matches));
 const zap=t=>`https://wa.me/554298254273?text=${encodeURIComponent(t)}`;
 const msgModelo=(m,k)=>`Quero fazer uma simulação\nModelo: ${m.categoria==='scooters'?m.nome:m.tipo+' '+m.nome}\nCor: ${m.cores[k].nome}`;
 const foto=(m,k=0,a=0)=>m.cores[k].fotos[a]||m.cores[k].fotos[0];
@@ -519,7 +561,10 @@ function montaShowroom(){
   sc.forEach(m=>m.cores.forEach(c=>{const i=new Image();i.decoding='async';i.src=c.fotos[0].src;}));
 }
 function imgPalco(m,k,cls=''){const f=foto(m,k);return `<img class="livre ${cls}" src="${f.src}" alt="${esc(alt(m,k))}">`;}
-function atualizaLuzVitrine(){ $('inicio').style.setProperty('--luz-cor-modelo',sm.cores[sk].amostra); }
+function atualizaLuzVitrine(){
+  $('inicio').style.setProperty('--luz-cor-modelo',sm.cores[sk].amostra);
+  $('reflexo-vitrine').style.backgroundImage=`url(${JSON.stringify(foto(sm,sk).src)})`;
+}
 function mostraModelo(i,primeira){
   const sc=modelos.filter(m=>m.categoria==='scooters');const dir=i>=si?'dir':'esq';si=i;sm=sc[i];sk=sm.cor_capa||0;
   atualizaLuzVitrine();
