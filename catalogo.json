@@ -1,21 +1,22 @@
 {
- "modelos": [
+ "config": {
+  "tema": "showroom",
+  "taxa_cartao": 0.179,
+  "parcelas_cartao": 21
+ },
+ "produtos": [
   {
    "id": "x26-mochi",
    "nome": "X26 Mochi",
    "tipo": "Scooter elétrica",
    "categoria": "scooters",
+   "ordem": 0,
+   "visivel": true,
+   "novidade": false,
    "cor_capa": 0,
    "preco": 899999,
    "preco_prazo": 1199999,
-   "crediario": {
-    "parcelas": 18,
-    "valor": 66666
-   },
-   "cartao": {
-    "parcelas": 21,
-    "valor": 52201
-   },
+   "parcelas_carne": 18,
    "cores": [
     {
      "nome": "Prata",
@@ -230,17 +231,13 @@
    "nome": "R-14",
    "tipo": "Scooter elétrica",
    "categoria": "scooters",
+   "ordem": 10,
+   "visivel": true,
+   "novidade": true,
    "cor_capa": 0,
    "preco": 799999,
    "preco_prazo": 1099999,
-   "crediario": {
-    "parcelas": 18,
-    "valor": 61111
-   },
-   "cartao": {
-    "parcelas": 21,
-    "valor": 46401
-   },
+   "parcelas_carne": 18,
    "cores": [
     {
      "nome": "Vermelha",
@@ -283,17 +280,13 @@
    "nome": "SY-Jet",
    "tipo": "Scooter elétrica",
    "categoria": "scooters",
+   "ordem": 20,
+   "visivel": true,
+   "novidade": false,
    "cor_capa": 0,
    "preco": 899999,
    "preco_prazo": 1199999,
-   "crediario": {
-    "parcelas": 18,
-    "valor": 66666
-   },
-   "cartao": {
-    "parcelas": 21,
-    "valor": 52201
-   },
+   "parcelas_carne": 18,
    "cores": [
     {
      "nome": "Azul",
@@ -322,17 +315,13 @@
    "nome": "Doska DSK-7",
    "tipo": "Scooter elétrica",
    "categoria": "scooters",
+   "ordem": 30,
+   "visivel": true,
+   "novidade": false,
    "cor_capa": 2,
    "preco": 499999,
    "preco_prazo": 699999,
-   "crediario": {
-    "parcelas": 18,
-    "valor": 38888
-   },
-   "cartao": {
-    "parcelas": 21,
-    "valor": 29001
-   },
+   "parcelas_carne": 18,
    "cores": [
     {
      "nome": "Preta",
@@ -405,17 +394,13 @@
    "nome": "Off-Road",
    "tipo": "Moto elétrica infantil",
    "categoria": "infantil",
+   "ordem": 40,
+   "visivel": true,
+   "novidade": false,
    "cor_capa": 0,
    "preco": 249999,
    "preco_prazo": 329999,
-   "crediario": {
-    "parcelas": 10,
-    "valor": 32999
-   },
-   "cartao": {
-    "parcelas": 21,
-    "valor": 14500
-   },
+   "parcelas_carne": 10,
    "cores": [
     {
      "nome": "Vermelha",
@@ -456,17 +441,13 @@
    "nome": "Mini Moto",
    "tipo": "Moto elétrica infantil",
    "categoria": "infantil",
+   "ordem": 50,
+   "visivel": true,
+   "novidade": false,
    "cor_capa": 0,
    "preco": 249999,
    "preco_prazo": 329999,
-   "crediario": {
-    "parcelas": 10,
-    "valor": 32999
-   },
-   "cartao": {
-    "parcelas": 21,
-    "valor": 14500
-   },
+   "parcelas_carne": 10,
    "cores": [
     {
      "nome": "Grafite colorido",
@@ -496,17 +477,13 @@
    "nome": "Audisat MR-3",
    "tipo": "Patinete elétrico",
    "categoria": "patinetes",
+   "ordem": 60,
+   "visivel": true,
+   "novidade": false,
    "cor_capa": 0,
    "preco": 219999,
    "preco_prazo": 264999,
-   "crediario": {
-    "parcelas": 10,
-    "valor": 26499
-   },
-   "cartao": {
-    "parcelas": 21,
-    "valor": 12760
-   },
+   "parcelas_carne": 10,
    "cores": [
     {
      "nome": "Preto",
@@ -535,17 +512,13 @@
    "nome": "Drift",
    "tipo": "Carrinho elétrico infantil",
    "categoria": "infantil",
+   "ordem": 70,
+   "visivel": true,
+   "novidade": false,
    "cor_capa": 0,
    "preco": 149999,
    "preco_prazo": 179999,
-   "crediario": {
-    "parcelas": 10,
-    "valor": 17999
-   },
-   "cartao": {
-    "parcelas": 21,
-    "valor": 8700
-   },
+   "parcelas_carne": 10,
    "cores": [
     {
      "nome": "Roxo galáxia",
