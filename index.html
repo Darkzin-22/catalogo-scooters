@@ -88,8 +88,30 @@ main{overflow-x:clip}
 .livre{position:absolute;left:5%;top:4%;width:90%;height:84%;object-fit:contain;object-position:50% 100%}
 
 /* ====== showroom (topo) ====== */
-.showroom{position:relative;padding-block:clamp(34px,5vw,60px) clamp(60px,8vw,100px);overflow:hidden}
-.showroom::before{content:"";position:absolute;left:50%;top:40%;width:min(1400px,160vw);aspect-ratio:2.4;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(227,27,35,.22),transparent 70%);pointer-events:none;}
+.showroom{position:relative;isolation:isolate;padding-block:clamp(34px,5vw,60px) clamp(60px,8vw,100px);overflow:hidden;--luz-cor-modelo:#d9dadc}
+@property --luz-cor-modelo{syntax:"<color>";inherits:true;initial-value:#d9dadc}
+
+.fundo-vitrine{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#090810}
+.fundo-vitrine::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28),transparent 28%,transparent 66%,var(--preto))}
+.luz-vitrine{position:absolute;width:clamp(420px,75vw,1440px);height:clamp(480px,85vw,1120px);border-radius:50%}
+.luz-vitrine-fria{--desloca-x:15vw;--desloca-y:11%;--escala:1.16;--ciclo:24s;--fase:-4s;left:-23%;top:-15%;background:radial-gradient(ellipse closest-side,rgba(69,77,183,.56),rgba(36,39,108,.23) 53%,transparent)}
+.luz-vitrine-quente{--desloca-x:-14vw;--desloca-y:18%;--escala:.86;--ciclo:20s;--fase:-7s;right:-28%;top:-15%;background:radial-gradient(ellipse closest-side,rgba(220,30,58,.57),rgba(161,17,57,.3) 49%,transparent)}
+.luz-vitrine-modelo{--desloca-x:18vw;--desloca-y:-13%;--escala:1.12;--ciclo:25s;--fase:-11s;left:-16%;bottom:-24%;width:clamp(540px,83vw,1530px);background:radial-gradient(ellipse closest-side,rgba(167,34,72,.48),transparent);background:radial-gradient(ellipse closest-side,color-mix(in srgb,var(--luz-cor-modelo) 45%,rgba(167,34,72,.66)),rgba(154,27,57,.22) 54%,transparent);opacity:.72}
+.faisca-vitrine{position:absolute;left:var(--x);top:var(--y);width:3px;height:3px;border-radius:50%;background:#ffe9e3;box-shadow:0 0 8px 2px rgba(255,75,91,.66);opacity:0}
+
+@media (prefers-reduced-motion:no-preference){
+  .showroom{transition:--luz-cor-modelo .85s ease}
+  .luz-vitrine{animation:luz-flutuante var(--ciclo) ease-in-out var(--fase) infinite alternate}
+  .faisca-vitrine{animation:faisca-flutuante 12s linear var(--fase) infinite}
+  @keyframes luz-flutuante{to{transform:translate3d(var(--desloca-x),var(--desloca-y),0) scale(var(--escala))}}
+  @keyframes faisca-flutuante{0%,100%{opacity:0}25%{opacity:.6}72%{opacity:.28}100%{transform:translate3d(28px,-32svh,0)}}
+}
+@media(max-width:700px){
+  .luz-vitrine-fria{left:-54%;top:-6%}
+  .luz-vitrine-quente{right:-56%;top:7%}
+  .luz-vitrine-modelo{left:-49%;bottom:-10%}
+  .faisca-vitrine:nth-last-child(-n+3){display:none}
+}
 @keyframes respira{to{opacity:.45}}
 .showroom h1{position:relative;margin:0;font-family:var(--titulo);font-weight:800;font-size:clamp(40px,6vw,80px);line-height:1;letter-spacing:-.04em;text-align:center}
 .showroom h1 .p{display:inline-block;animation:palavra .9s var(--ease) both;animation-delay:calc(var(--i)*90ms)}
@@ -97,9 +119,9 @@ main{overflow-x:clip}
 @keyframes palavra{from{opacity:0;transform:translate3d(0,32px,0)}to{opacity:1;transform:none}}
 @keyframes sobe{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 .linha{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:30px}
-.modelo{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:0 10px 18px;border-radius:24px;border:1.5px solid var(--linha);background:linear-gradient(180deg,var(--grafite-3),var(--grafite));text-align:center;transition:transform .4s var(--ease),border-color .3s;animation:sobe .8s var(--ease) both;animation-delay:calc(.3s + var(--i) * .1s)}
+.modelo{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:0 10px 18px;border-radius:24px;border:1.5px solid rgba(255,255,255,.13);background:linear-gradient(155deg,rgba(36,34,42,.72),rgba(12,11,17,.9));text-align:center;transition:transform .4s var(--ease),border-color .3s,box-shadow .3s;animation:sobe .8s var(--ease) both;animation-delay:calc(.3s + var(--i) * .1s)}
 .modelo:hover{transform:translate3d(0,-6px,0);border-color:#55555a}
-.modelo[aria-selected="true"]{border-color:var(--vermelho-claro)}
+.modelo[aria-selected="true"]{border-color:var(--vermelho-claro);box-shadow:0 0 24px rgba(255,59,65,.17),inset 0 0 22px rgba(255,59,65,.09)}
 .m-foto{position:relative;display:block;width:100%;aspect-ratio:1/.9;isolation:isolate}
 .m-foto .sombra{position:absolute;left:22%;right:22%;bottom:8%;height:7%;border-radius:50%;z-index:-1;background:radial-gradient(closest-side,rgba(0,0,0,.95),transparent)}
 .modelo:hover .m-foto img{transform:translate3d(0,-4px,0) scale(1.03)}
@@ -348,6 +370,18 @@ dialog[open] .janela{animation:janela .5s var(--ease) both}
 
 <main>
   <section class="showroom" id="inicio" aria-labelledby="titulo">
+    <div class="fundo-vitrine" aria-hidden="true">
+      <span class="luz-vitrine luz-vitrine-fria"></span>
+      <span class="luz-vitrine luz-vitrine-quente"></span>
+      <span class="luz-vitrine luz-vitrine-modelo"></span>
+      <span class="faisca-vitrine" style="--x:8%;--y:31%;--fase:-3s"></span>
+      <span class="faisca-vitrine" style="--x:19%;--y:76%;--fase:-8s"></span>
+      <span class="faisca-vitrine" style="--x:81%;--y:62%;--fase:-4s"></span>
+      <span class="faisca-vitrine" style="--x:94%;--y:43%;--fase:-7s"></span>
+      <span class="faisca-vitrine" style="--x:35%;--y:92%;--fase:-6s"></span>
+      <span class="faisca-vitrine" style="--x:61%;--y:89%;--fase:-9s"></span>
+      <span class="faisca-vitrine" style="--x:74%;--y:33%;--fase:-2s"></span>
+    </div>
     <div class="wrap">
       <h1 id="titulo"><span class="p" style="--i:0">Escolha</span> <span class="p" style="--i:1">a</span> <span class="p" style="--i:2">sua</span> <span class="p r" style="--i:3">scooter.</span></h1>
       <p class="carne-hero"><b>Parcele em até 18x</b> no carnezinho da loja.</p>
@@ -485,8 +519,10 @@ function montaShowroom(){
   sc.forEach(m=>m.cores.forEach(c=>{const i=new Image();i.decoding='async';i.src=c.fotos[0].src;}));
 }
 function imgPalco(m,k,cls=''){const f=foto(m,k);return `<img class="livre ${cls}" src="${f.src}" alt="${esc(alt(m,k))}">`;}
+function atualizaLuzVitrine(){ $('inicio').style.setProperty('--luz-cor-modelo',sm.cores[sk].amostra); }
 function mostraModelo(i,primeira){
   const sc=modelos.filter(m=>m.categoria==='scooters');const dir=i>=si?'dir':'esq';si=i;sm=sc[i];sk=sm.cor_capa||0;
+  atualizaLuzVitrine();
   $('linha').querySelectorAll('.modelo').forEach(b=>b.setAttribute('aria-selected',+b.dataset.i===i));
   /* todas as fotos que ainda estão no palco saem; antes só a mais antiga saía, e com cliques rápidos as outras ficavam empilhadas */
   const palco=$('palco');
@@ -505,7 +541,7 @@ function mostraModelo(i,primeira){
   $('s-pagar').innerHTML=pagamentos(sm);if(!primeira)contaValores($('s-pagar'));
   $('s-simular').href=zap(msgModelo(sm,sk));
 }
-function mostraCor(k){sk=k;const img=$('palco').querySelector('img:not([data-saindo])');troca(img,foto(sm,k),alt(sm,k));$('s-cores').querySelectorAll('.sw').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===k));$('s-cor').textContent=sm.cores[k].nome;$('s-simular').href=zap(msgModelo(sm,k));}
+function mostraCor(k){sk=k;atualizaLuzVitrine();const img=$('palco').querySelector('img:not([data-saindo])');troca(img,foto(sm,k),alt(sm,k));$('s-cores').querySelectorAll('.sw').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===k));$('s-cor').textContent=sm.cores[k].nome;$('s-simular').href=zap(msgModelo(sm,k));}
 $('linha').addEventListener('click',e=>{const b=e.target.closest('.modelo');if(!b)return;if(+b.dataset.i!==si)mostraModelo(+b.dataset.i);const r=document.querySelector('.sala').getBoundingClientRect();if(r.top>innerHeight*.45||r.bottom<80)window.scrollTo({top:scrollY+r.top-64,behavior:calmo?'auto':'smooth'});});
 $('s-cores').addEventListener('click',e=>{const b=e.target.closest('.sw');if(b)mostraCor(+b.dataset.k);});
 $('s-ver').addEventListener('click',()=>abrirDetalhe(sm.id,sk));
