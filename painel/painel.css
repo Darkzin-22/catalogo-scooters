@@ -30,46 +30,38 @@ h2,h3{font-family:var(--p-titulo);letter-spacing:-.02em;margin:0}
 .fraco{color:var(--p-texto-2)}
 .erro{color:#ff6b6b;margin:0;font-weight:600}
 
-/* ================= banner grafite ================= */
-.muro{position:relative;overflow:hidden;isolation:isolate;padding:clamp(26px,4vw,44px) var(--p-gr) clamp(40px,5vw,60px) var(--p-gl);
+/* ================= banner do autor (terminal) ================= */
+.terminal{--t-verde:#3fb950;--t-texto:#e6edf3;--t-fraco:#6e7681;
+  position:relative;padding:12px var(--p-gr) 22px var(--p-gl);font-family:'JetBrains Mono',ui-monospace,'Cascadia Mono',Consolas,'Courier New',monospace;
   background:
-    radial-gradient(ellipse 60% 80% at 15% 20%,rgba(255,46,136,.22),transparent 60%),
-    radial-gradient(ellipse 50% 70% at 85% 80%,rgba(0,229,255,.16),transparent 60%),
-    repeating-linear-gradient(0deg,transparent 0 38px,rgba(0,0,0,.35) 38px 41px),
-    repeating-linear-gradient(90deg,transparent 0 92px,rgba(0,0,0,.28) 92px 95px),
-    linear-gradient(180deg,#26232a,#17151a);
-  border-bottom:3px solid #000}
-.muro::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.35;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='r'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23r)'/%3E%3C/svg%3E")}
-.muro-respingos{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-.muro-conteudo{position:relative;max-width:1100px;margin:0 auto;text-align:center}
-.muro-por{margin:0 0 6px;font-family:'Permanent Marker',cursive;font-size:clamp(20px,2.6vw,32px);color:#fff;transform:rotate(-3deg);
-  text-shadow:2px 2px 0 #000,0 0 14px rgba(255,214,10,.45);letter-spacing:.02em}
-.muro-nome{position:relative;display:inline-block;margin:0;font-family:'Rubik Spray Paint','Permanent Marker',cursive;font-weight:400;
-  font-size:clamp(42px,8.4vw,112px);line-height:.95;letter-spacing:.01em;transform:rotate(-1.5deg)}
-.muro-linha{display:block;background:linear-gradient(95deg,#ff2e88 0%,#ff7a18 48%,#ffd60a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(3px 3px 0 #000) drop-shadow(0 0 16px rgba(255,46,136,.55));animation:neon 4.5s ease-in-out infinite}
-.muro-linha+.muro-linha{animation-delay:.35s}
-@keyframes neon{0%,100%{filter:drop-shadow(3px 3px 0 #000) drop-shadow(0 0 16px rgba(255,46,136,.55))}
-  45%{filter:drop-shadow(3px 3px 0 #000) drop-shadow(0 0 30px rgba(255,122,24,.85))}
-  48%{filter:drop-shadow(3px 3px 0 #000) drop-shadow(0 0 4px rgba(255,46,136,.2))}
-  51%{filter:drop-shadow(3px 3px 0 #000) drop-shadow(0 0 28px rgba(255,214,10,.8))}}
-.muro-escorre{position:absolute;left:4%;right:4%;top:calc(100% - .12em);width:92%;height:.62em;opacity:.9}
-.adesivo{position:absolute;z-index:2;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:10px;border:3px solid #fff;
-  font-family:'Permanent Marker',cursive;font-size:clamp(12px,1.4vw,16px);line-height:1.1;color:#111;box-shadow:3px 4px 0 rgba(0,0,0,.55)}
-.adesivo svg{width:1.1em;height:1.1em}
-.adesivo-du{position:relative;display:inline-block;margin-left:10px;padding:8px 18px;border-radius:999px;vertical-align:middle;
-  font-family:'Rubik Spray Paint','Permanent Marker',cursive;font-size:clamp(28px,4.4vw,56px);background:#00e5ff;color:#111;transform:rotate(8deg);
-  animation:adesivo-pula 3.5s ease-in-out infinite}
-.adesivo-a{left:max(3%,var(--p-gl));top:14px;background:var(--p-aviso);transform:rotate(-8deg)}
-.adesivo-b{right:max(3%,var(--p-gr));top:18px;background:#ff2e88;color:#fff;transform:rotate(6deg)}
-.adesivo-c{right:max(6%,var(--p-gr));bottom:12px;background:#fff;transform:rotate(-5deg)}
-@keyframes adesivo-pula{0%,100%{transform:rotate(8deg) scale(1)}50%{transform:rotate(4deg) scale(1.06)}}
-@media (max-width:700px){
-  .adesivo-a{top:8px;left:8px}
-  .adesivo-b{display:none}
-  .adesivo-c{bottom:8px;right:10px}
-  .muro{padding-top:46px}
+    repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px),
+    radial-gradient(ellipse 50% 120% at 0% 0%,rgba(63,185,80,.07),transparent 70%),
+    #08090a}
+.terminal::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,rgba(63,185,80,.55),rgba(63,185,80,.12) 45%,var(--p-linha))}
+.term-barra,.term-corpo{max-width:1200px;margin:0 auto}
+.term-barra{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:12px;color:var(--t-fraco);letter-spacing:.02em}
+.term-caminho{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.term-caminho b{font-weight:400;color:#8b949e}
+.term-status{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.term-status i{width:7px;height:7px;border-radius:50%;background:var(--t-verde);box-shadow:0 0 8px rgba(63,185,80,.7);animation:term-pulsa 2.4s ease-in-out infinite}
+.term-corpo{padding-top:16px}
+.term-cmd{margin:0 0 6px;font-size:14px;color:#8b949e}
+.term-p{color:var(--t-verde);font-weight:600}
+.term-nome{margin:0;font-family:inherit;font-weight:500;letter-spacing:0}
+.term-coment{display:block;font-size:13px;color:var(--t-fraco);margin-bottom:4px}
+.term-linha{display:flex;align-items:center;font-size:clamp(18px,4.6vw,36px);line-height:1.2;color:var(--t-texto)}
+.term-digita{display:inline-block;overflow:hidden;white-space:nowrap;width:23ch;animation:term-digita 1.15s steps(23,end) .35s both}
+.term-du{color:var(--t-verde)}
+.term-cursor{display:inline-block;width:.6em;height:1.05em;margin-left:.12em;background:var(--t-verde);opacity:.85;animation:term-pisca 1.1s steps(1,end) infinite}
+@keyframes term-digita{from{width:0}to{width:23ch}}
+@keyframes term-pisca{50%{opacity:0}}
+@keyframes term-pulsa{50%{opacity:.45}}
+@media (max-width:560px){
+  .term-caminho b{display:none}
+  .term-corpo{padding-top:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  .term-digita,.term-cursor,.term-status i{animation:none}
 }
 
 /* ================= entrada ================= */
