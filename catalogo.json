@@ -20,203 +20,203 @@
    "cores": [
     {
      "nome": "Prata",
-     "amostra": "#d9dadc",
      "fotos": [
       {
-       "angulo": "Diagonal 1",
        "src": "fotos/x26/prata-1.webp",
-       "recorte": true,
-       "graus": 315
+       "graus": 315,
+       "angulo": "Diagonal 1",
+       "recorte": true
       },
       {
-       "angulo": "Frente",
        "src": "fotos/x26/prata-2.webp",
-       "recorte": true,
-       "graus": 0
+       "graus": 0,
+       "angulo": "Frente",
+       "recorte": true
       },
       {
-       "angulo": "Diagonal 2",
        "src": "fotos/x26/prata-3.webp",
-       "recorte": true,
-       "graus": 45
+       "graus": 45,
+       "angulo": "Diagonal 2",
+       "recorte": true
       },
       {
-       "angulo": "Lado 1",
        "src": "fotos/x26/prata-4.webp",
-       "recorte": true,
-       "graus": 270
+       "graus": 270,
+       "angulo": "Lado 1",
+       "recorte": true
       },
       {
-       "angulo": "Lado 2",
        "src": "fotos/x26/prata-5.webp",
-       "recorte": true,
-       "graus": 90
+       "graus": 90,
+       "angulo": "Lado 2",
+       "recorte": true
       },
       {
-       "angulo": "Traseira 1",
        "src": "fotos/x26/prata-6.webp",
-       "recorte": true,
-       "graus": 225
+       "graus": 225,
+       "angulo": "Traseira 1",
+       "recorte": true
       },
       {
-       "angulo": "Traseira 2",
        "src": "fotos/x26/prata-7.webp",
-       "recorte": true,
-       "graus": 135
+       "graus": 135,
+       "angulo": "Traseira 2",
+       "recorte": true
       },
       {
-       "angulo": "Guidão",
        "src": "fotos/x26/prata-8.webp",
+       "angulo": "Guidão",
        "recorte": true
       }
-     ]
+     ],
+     "amostra": "#d9dadc"
     },
     {
      "nome": "Carbono",
-     "amostra": "#2d2d31",
      "fotos": [
       {
-       "angulo": "Diagonal 1",
        "src": "fotos/x26/carbono-1.webp",
-       "recorte": true,
-       "graus": 315
+       "graus": 315,
+       "angulo": "Diagonal 1",
+       "recorte": true
       },
       {
-       "angulo": "Frente",
        "src": "fotos/x26/carbono-2.webp",
-       "recorte": true,
-       "graus": 0
+       "graus": 0,
+       "angulo": "Frente",
+       "recorte": true
       },
       {
-       "angulo": "Diagonal 2",
        "src": "fotos/x26/carbono-3.webp",
-       "recorte": true,
-       "graus": 45
+       "graus": 45,
+       "angulo": "Diagonal 2",
+       "recorte": true
       },
       {
-       "angulo": "Lado 1",
        "src": "fotos/x26/carbono-4.webp",
-       "recorte": true,
-       "graus": 270
+       "graus": 270,
+       "angulo": "Lado 1",
+       "recorte": true
       },
       {
-       "angulo": "Lado 2",
        "src": "fotos/x26/carbono-5.webp",
-       "recorte": true,
-       "graus": 90
+       "graus": 90,
+       "angulo": "Lado 2",
+       "recorte": true
       },
       {
-       "angulo": "Traseira",
        "src": "fotos/x26/carbono-6.webp",
-       "recorte": true,
-       "graus": 180
+       "graus": 180,
+       "angulo": "Traseira",
+       "recorte": true
       },
       {
-       "angulo": "Guidão",
        "src": "fotos/x26/carbono-7.webp",
+       "angulo": "Guidão",
        "recorte": true
       }
-     ]
+     ],
+     "amostra": "#2d2d31"
     },
     {
      "nome": "Azul",
-     "amostra": "#2347c9",
      "fotos": [
       {
-       "angulo": "Diagonal 1",
        "src": "fotos/x26/azul-1.webp",
-       "recorte": true,
-       "graus": 315
+       "graus": 315,
+       "angulo": "Diagonal 1",
+       "recorte": true
       },
       {
-       "angulo": "Frente",
        "src": "fotos/x26/azul-2.webp",
-       "recorte": true,
-       "graus": 0
+       "graus": 0,
+       "angulo": "Frente",
+       "recorte": true
       },
       {
-       "angulo": "Diagonal 2",
        "src": "fotos/x26/azul-3.webp",
-       "recorte": true,
-       "graus": 45
+       "graus": 45,
+       "angulo": "Diagonal 2",
+       "recorte": true
       },
       {
-       "angulo": "Lado",
        "src": "fotos/x26/azul-4.webp",
-       "recorte": true,
-       "graus": 270
+       "graus": 270,
+       "angulo": "Lado",
+       "recorte": true
       },
       {
-       "angulo": "Traseira 1",
        "src": "fotos/x26/azul-5.webp",
-       "recorte": true,
-       "graus": 135
+       "graus": 135,
+       "angulo": "Traseira 1",
+       "recorte": true
       },
       {
-       "angulo": "Traseira 2",
        "src": "fotos/x26/azul-6.webp",
-       "recorte": true,
-       "graus": 225
+       "graus": 225,
+       "angulo": "Traseira 2",
+       "recorte": true
       },
       {
-       "angulo": "Traseira 3",
        "src": "fotos/x26/azul-7.webp",
-       "recorte": true,
-       "graus": 180
+       "graus": 180,
+       "angulo": "Traseira 3",
+       "recorte": true
       },
       {
-       "angulo": "Guidão",
        "src": "fotos/x26/azul-8.webp",
+       "angulo": "Guidão",
        "recorte": true
       }
-     ]
+     ],
+     "amostra": "#2347c9"
     },
     {
      "nome": "Vinho",
-     "amostra": "#7a1730",
      "fotos": [
       {
-       "angulo": "Diagonal 1",
        "src": "fotos/x26/vinho-1.webp",
-       "recorte": true,
-       "graus": 315
+       "graus": 315,
+       "angulo": "Diagonal 1",
+       "recorte": true
       },
       {
-       "angulo": "Frente",
        "src": "fotos/x26/vinho-2.webp",
-       "recorte": true,
-       "graus": 0
+       "graus": 0,
+       "angulo": "Frente",
+       "recorte": true
       },
       {
-       "angulo": "Diagonal 2",
        "src": "fotos/x26/vinho-3.webp",
-       "recorte": true,
-       "graus": 45
+       "graus": 45,
+       "angulo": "Diagonal 2",
+       "recorte": true
       },
       {
-       "angulo": "Lado 1",
        "src": "fotos/x26/vinho-4.webp",
-       "recorte": true,
-       "graus": 270
+       "graus": 270,
+       "angulo": "Lado 1",
+       "recorte": true
       },
       {
-       "angulo": "Lado 2",
        "src": "fotos/x26/vinho-5.webp",
-       "recorte": true,
-       "graus": 90
+       "graus": 90,
+       "angulo": "Lado 2",
+       "recorte": true
       },
       {
-       "angulo": "Traseira",
        "src": "fotos/x26/vinho-6.webp",
-       "recorte": true,
-       "graus": 135
+       "graus": 135,
+       "angulo": "Traseira",
+       "recorte": true
       },
       {
-       "angulo": "Guidão",
        "src": "fotos/x26/vinho-7.webp",
+       "angulo": "Guidão",
        "recorte": true
       }
-     ]
+     ],
+     "amostra": "#7a1730"
     }
    ],
    "especificacoes": [
@@ -241,36 +241,36 @@
    "cores": [
     {
      "nome": "Vermelha",
-     "amostra": "#b3121c",
      "fotos": [
       {
-       "angulo": "Principal",
        "src": "fotos/recorte/5cd67e0d-7821-4b92-94a5-66e207e5e290.webp",
+       "angulo": "Principal",
        "recorte": true
       }
-     ]
+     ],
+     "amostra": "#b3121c"
     },
     {
      "nome": "Carbono",
-     "amostra": "#2d2d31",
      "fotos": [
       {
-       "angulo": "Principal",
        "src": "fotos/recorte/3ff6d581-f9dd-4e2b-a808-c3bc49cd7a7f.webp",
+       "angulo": "Principal",
        "recorte": true
       }
-     ]
+     ],
+     "amostra": "#2d2d31"
     },
     {
      "nome": "Branca",
-     "amostra": "#f1f1f1",
      "fotos": [
       {
-       "angulo": "Principal",
        "src": "fotos/recorte/11c182a0-0ea9-47c5-b22d-64c3ac158db3.webp",
+       "angulo": "Principal",
        "recorte": true
       }
-     ]
+     ],
+     "amostra": "#f1f1f1"
     }
    ],
    "especificacoes": []
@@ -290,14 +290,14 @@
    "cores": [
     {
      "nome": "Azul",
-     "amostra": "#2149c9",
      "fotos": [
       {
-       "angulo": "Principal",
        "src": "fotos/recorte/cac6ab79-774e-4fb2-945f-41587b090107.webp",
+       "angulo": "Principal",
        "recorte": true
       }
-     ]
+     ],
+     "amostra": "#2149c9"
     }
    ],
    "especificacoes": [
@@ -325,58 +325,58 @@
    "cores": [
     {
      "nome": "Preta",
-     "amostra": "#1d1d20",
      "fotos": [
       {
-       "angulo": "Principal",
        "src": "fotos/recorte/f6561671-9443-4724-a77e-8a072abb1c18.webp",
+       "angulo": "Principal",
        "recorte": true
       }
-     ]
+     ],
+     "amostra": "#1d1d20"
     },
     {
      "nome": "Azul",
-     "amostra": "#2063b8",
      "fotos": [
       {
-       "angulo": "Principal",
        "src": "fotos/recorte/a4926cde-1497-41fa-962a-dbf20df14b17.webp",
+       "angulo": "Principal",
        "recorte": true
       }
-     ]
+     ],
+     "amostra": "#2063b8"
     },
     {
      "nome": "Vermelha",
-     "amostra": "#d42a2f",
      "fotos": [
       {
-       "angulo": "Principal",
        "src": "fotos/recorte/a3d0e57f-738f-4e61-94b8-dd1c9a67bdac.webp",
+       "angulo": "Principal",
        "recorte": true
       }
-     ]
+     ],
+     "amostra": "#d42a2f"
     },
     {
      "nome": "Verde-sálvia",
-     "amostra": "#a5b796",
      "fotos": [
       {
-       "angulo": "Principal",
        "src": "fotos/recorte/68b816ff-0480-4947-b512-e6f2277ac0c2.webp",
+       "angulo": "Principal",
        "recorte": true
       }
-     ]
+     ],
+     "amostra": "#a5b796"
     },
     {
      "nome": "Branca",
-     "amostra": "#f1f1f1",
      "fotos": [
       {
-       "angulo": "Principal",
        "src": "fotos/recorte/6a326620-0331-4d79-bbea-84b68f31e79e.webp",
+       "angulo": "Principal",
        "recorte": true
       }
-     ]
+     ],
+     "amostra": "#f1f1f1"
     }
    ],
    "especificacoes": [
@@ -404,25 +404,25 @@
    "cores": [
     {
      "nome": "Vermelha",
-     "amostra": "#c9222b",
      "fotos": [
       {
-       "angulo": "Principal",
        "src": "fotos/recorte/1cd395fe-8e64-44df-908b-fcf8f37101b3.webp",
+       "angulo": "Principal",
        "recorte": true
       }
-     ]
+     ],
+     "amostra": "#c9222b"
     },
     {
      "nome": "Branca e verde",
-     "amostra": "linear-gradient(135deg,#f3f3f3 50%,#4fcf3a 50%)",
      "fotos": [
       {
-       "angulo": "Principal",
        "src": "fotos/recorte/73814e6c-409d-4168-9b24-f71e86423419.webp",
+       "angulo": "Principal",
        "recorte": true
       }
-     ]
+     ],
+     "amostra": "linear-gradient(135deg,#f3f3f3 50%,#4fcf3a 50%)"
     }
    ],
    "especificacoes": [
@@ -451,14 +451,14 @@
    "cores": [
     {
      "nome": "Grafite colorido",
-     "amostra": "conic-gradient(#ff3fa4,#ffd23f,#3fd0ff,#7b3fff,#ff3fa4)",
      "fotos": [
       {
-       "angulo": "Principal",
        "src": "fotos/recorte/e0480a5a-9b07-4ae2-9dfe-201a7216cf99.webp",
+       "angulo": "Principal",
        "recorte": true
       }
-     ]
+     ],
+     "amostra": "conic-gradient(#ff3fa4,#ffd23f,#3fd0ff,#7b3fff,#ff3fa4)"
     }
    ],
    "especificacoes": [
@@ -487,14 +487,14 @@
    "cores": [
     {
      "nome": "Preto",
-     "amostra": "#2a2a2e",
      "fotos": [
       {
-       "angulo": "Principal",
        "src": "fotos/recorte/beabf8ad-c84e-47a5-9579-02dc2dabedd3.webp",
+       "angulo": "Principal",
        "recorte": true
       }
-     ]
+     ],
+     "amostra": "#2a2a2e"
     }
    ],
    "especificacoes": [
@@ -522,58 +522,58 @@
    "cores": [
     {
      "nome": "Roxo galáxia",
-     "amostra": "linear-gradient(135deg,#7b3fe4,#e94fb0)",
      "fotos": [
       {
-       "angulo": "Principal",
        "src": "fotos/recorte/2cbac7bd-ed35-4ceb-a74c-cce03eb99597.webp",
+       "angulo": "Principal",
        "recorte": true
       }
-     ]
+     ],
+     "amostra": "linear-gradient(135deg,#7b3fe4,#e94fb0)"
     },
     {
      "nome": "Rosa",
-     "amostra": "#f06aa8",
      "fotos": [
       {
-       "angulo": "Principal",
        "src": "fotos/recorte/70a9a76e-c5d6-4f03-9636-6bd90be1c790.webp",
+       "angulo": "Principal",
        "recorte": true
       }
-     ]
+     ],
+     "amostra": "#f06aa8"
     },
     {
      "nome": "Fogo",
-     "amostra": "linear-gradient(135deg,#ff8a1a,#d61f1f 60%,#2a57ff)",
      "fotos": [
       {
-       "angulo": "Principal",
        "src": "fotos/recorte/6fded1b0-b679-470e-b86c-c881c60e2c90.webp",
+       "angulo": "Principal",
        "recorte": true
       }
-     ]
+     ],
+     "amostra": "linear-gradient(135deg,#ff8a1a,#d61f1f 60%,#2a57ff)"
     },
     {
      "nome": "Azul",
-     "amostra": "#1f45d6",
      "fotos": [
       {
-       "angulo": "Principal",
        "src": "fotos/recorte/2c3c70aa-d403-4bd4-a5b9-439c33a44efb.webp",
+       "angulo": "Principal",
        "recorte": true
       }
-     ]
+     ],
+     "amostra": "#1f45d6"
     },
     {
      "nome": "Preto",
-     "amostra": "#15151a",
      "fotos": [
       {
-       "angulo": "Principal",
        "src": "fotos/recorte/94b2554e-aa2c-4a97-9c84-a9ff1a753947.webp",
+       "angulo": "Principal",
        "recorte": true
       }
-     ]
+     ],
+     "amostra": "#15151a"
     }
    ],
    "especificacoes": [
