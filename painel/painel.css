@@ -188,8 +188,6 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--p-ac
 /* miniatura: um pedacinho do site com as cores, letras e fundo animado do visual */
 .mini{position:relative;isolation:isolate;container-type:size;aspect-ratio:16/11;border-radius:12px;overflow:hidden;background:var(--fundo);color:var(--texto);font-family:var(--fonte-texto)}
 .mini .fundo-tema{position:absolute;inset:0;width:auto;height:auto;z-index:0}
-.mini[data-tema="showroom"] .fundo-tema{display:none}
-.mini[data-tema="synthwave"] .fundo-tema::before{top:calc(56% - 46cqmin * .78);width:46cqmin}
 /* alguns visuais mudam o tamanho dos títulos do site; na miniatura o título fica sempre do tamanho dela */
 .mini .mini-titulo{font-size:max(12px,6.6cqw)}
 .mini.parado .fundo-tema::before,.mini.parado .fundo-tema::after,.mini.parado .pilula::after{animation-play-state:paused}

@@ -3,19 +3,25 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 
-/* temas.js é um arquivo de navegador: roda com um "window" mínimo, só para ler a lista */
+/* temas.js e fundos.js são arquivos de navegador: rodam com um "window" mínimo, só para ler a lista e os desenhos */
 globalThis.window = globalThis.window || globalThis;
 require('../temas/temas.js');
 const Temas = globalThis.window.Temas;
-const css = fs.readFileSync(path.join(__dirname, '..', 'temas', 'temas.css'), 'utf8');
+const raiz = path.join(__dirname, '..');
+const css = fs.readFileSync(path.join(raiz, 'temas', 'temas.css'), 'utf8');
 
-const NOVOS = ['inferno', 'lava', 'laser', 'hud', 'codigo', 'tempestade', 'eclipse', 'velocidade', 'fogo-azul', 'holograma'];
+/* o fundos.js entrega os desenhos com Temas.registra; aqui só guardamos o que ele entregou */
+let registrados = null;
+const registraDeVerdade = Temas.registra;
+Temas.registra = novos => { registrados = novos; };
+require('../temas/fundos.js');
+Temas.registra = registraDeVerdade;
 
-test('são 22 visuais, sem id repetido, e os 10 novos estão na lista', () => {
-  const ids = Temas.lista.map(t => t.id);
-  assert.equal(ids.length, 22);
-  assert.equal(new Set(ids).size, ids.length);
-  for (const id of NOVOS) assert.ok(ids.includes(id), `falta o visual ${id}`);
+const IDS = ['pista', 'plasma', 'tunel', 'comercio', 'chamas', 'carbono', 'viaduto', 'circuito', 'neon', 'estelar',
+  'fumaca', 'chegada', 'ondas', 'cruzamento', 'metropole', 'reticula', 'brasas', 'tecnico', 'orla', 'led'];
+
+test('são os 20 fundos do pacote, na ordem do pacote, sem id repetido', () => {
+  assert.deepEqual(Temas.lista.map(t => t.id), IDS);
 });
 
 test('todo visual tem nome, descrição e cor da barra do celular', () => {
@@ -25,11 +31,19 @@ test('todo visual tem nome, descrição e cor da barra do celular', () => {
   }
 });
 
-test('todo visual (menos o Showroom, que é o padrão) tem cores e fundo no temas.css', () => {
-  for (const t of Temas.lista.filter(t => t.id !== 'showroom')) {
-    assert.ok(css.includes(`[data-tema="${t.id}"]{`), `${t.id}: falta o bloco de cores`);
-    assert.ok(css.includes(`[data-tema="${t.id}"] .fundo-tema{`), `${t.id}: falta o fundo`);
+test('todo visual tem o desenho animado no fundos.js', () => {
+  assert.ok(registrados, 'o fundos.js não chamou Temas.registra');
+  for (const t of Temas.lista) {
+    const e = registrados[t.id];
+    assert.ok(e, `${t.id}: falta o desenho`);
+    assert.equal(typeof e.cria, 'function', `${t.id}: sem cria()`);
+    assert.equal(typeof e.passo, 'function', `${t.id}: sem passo()`);
   }
+  assert.deepEqual(Object.keys(registrados).sort(), [...IDS].sort(), 'o fundos.js tem desenho que não está na lista');
+});
+
+test('todo visual tem bloco de cores no temas.css', () => {
+  for (const t of Temas.lista) assert.ok(css.includes(`[data-tema="${t.id}"]{`), `${t.id}: falta o bloco de cores`);
 });
 
 test('a fonte carregada de cada visual é a mesma usada nos títulos', () => {
@@ -48,7 +62,18 @@ test('toda animação usada no temas.css existe', () => {
   for (const nome of usadas) assert.ok(css.includes(`@keyframes ${nome}{`), `falta @keyframes ${nome}`);
 });
 
-test('um id desconhecido volta para o Showroom', () => {
-  assert.equal(Temas.valido('nao-existe'), 'showroom');
-  assert.equal(Temas.valido('inferno'), 'inferno');
+test('id desconhecido ou de visual antigo (como o Showroom, ainda no banco) cai no visual padrão', () => {
+  assert.ok(IDS.includes(Temas.padrao), 'o padrão precisa ser um dos 20');
+  assert.equal(Temas.valido('nao-existe'), Temas.padrao);
+  assert.equal(Temas.valido('showroom'), Temas.padrao);
+  assert.equal(Temas.valido(undefined), Temas.padrao);
+  assert.equal(Temas.valido('orla'), 'orla');
+});
+
+test('o site e o painel carregam os desenhos depois do temas.js', () => {
+  const site = fs.readFileSync(path.join(raiz, 'index.html'), 'utf8');
+  const painel = fs.readFileSync(path.join(raiz, 'painel', 'index.html'), 'utf8');
+  assert.ok(site.indexOf('src="temas/fundos.js"') > site.indexOf('src="temas/temas.js"'), 'site');
+  assert.ok(painel.indexOf('src="../temas/fundos.js"') > painel.indexOf('src="../temas/temas.js"'), 'painel');
+  assert.doesNotMatch(site, /fundo-vitrine|atualizaLuzVitrine/, 'sobrou o fundo antigo do Showroom no site');
 });

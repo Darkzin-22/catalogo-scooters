@@ -1,986 +1,162 @@
-/* Os 22 visuais do site. Cada visual muda só a aparência: cores, letras dos títulos, cartões e o fundo animado.
-   As regras valem para qualquer elemento com data-tema (o painel usa isso nas miniaturas), não só para a página.
-   Sem data-tema, vale o Showroom Preto (o visual original). */
+/* Os 20 visuais do site. Todos seguem a mesma paleta preta e vermelha; cada um muda o fundo animado
+   (desenhado em canvas pelo temas/fundos.js), a letra dos títulos, o arredondamento e o véu sobre o fundo.
+   As regras valem para qualquer elemento com data-tema (o painel usa isso nas miniaturas), não só para a página. */
 
 :root,[data-tema]{
-  --fundo:#000;
-  --superficie:#0d0d0f;
-  --superficie-2:#161618;
-  --superficie-3:#1f1f22;
-  --linha:#2a2a2d;
-  --texto:#f5f5f7;
-  --texto-2:#a1a1a6;
-  --texto-fraco:#86868b;
-  --acento:#e31b23;
-  --acento-claro:#ff3b41;
-  --acento-rgb:227,27,35;
-  --acento-claro-rgb:255,59,65;
-  --acento-escuro:#b30f17;
-  --acento-meio:#c4121a;
-  --acento-fundo:#a00e15;
+  --fundo:#09070a;
+  --superficie:rgba(16,11,15,.86);
+  --superficie-2:rgba(24,16,21,.85);
+  --superficie-3:rgba(36,23,30,.85);
+  --linha:rgba(255,70,100,.16);
+  --texto:#f7f3f5;
+  --texto-2:#bcb0b6;
+  --texto-fraco:#94878e;
+  --acento:#e81c3c;
+  --acento-claro:#ff3d5a;
+  --acento-rgb:232,28,60;
+  --acento-claro-rgb:255,61,90;
+  --acento-escuro:#9e0f26;
+  --acento-meio:#c4142f;
+  --acento-fundo:#8a0c20;
   --sobre-acento:#fff;
-  --sobre-acento-texto:#f5f5f7;
-  --link:#2997ff;
+  --sobre-acento-texto:#f7f3f5;
+  --link:#ff8fa1;
   --fonte-titulo:'Inter Tight','Inter','Segoe UI',Arial,sans-serif;
   --fonte-texto:'Inter','Segoe UI',Arial,sans-serif;
   --raio-k:1;
   --cartao-fundo:linear-gradient(180deg,var(--superficie-3),var(--superficie));
-  --cartao-borda:var(--linha);
-  --cartao-borda-forte:#55555a;
-  --cartao-contorno:transparent;
-  --cartao-sombra:0 0 #0000;
-  --novo-fundo:#f5f5f7;
+  --cartao-borda:rgba(255,80,110,.2);
+  --cartao-borda-forte:rgba(255,80,110,.62);
+  --cartao-contorno:rgba(255,60,90,.1);
+  --cartao-sombra:0 24px 50px -30px rgba(232,28,60,.5);
+  --novo-fundo:#f7f3f5;
   --novo-texto:var(--acento);
-  --pilula-clara-fundo:#f5f5f7;
+  --pilula-clara-fundo:#f7f3f5;
   --pilula-clara-texto:#111;
-  --nav-fundo:rgba(0,0,0,.94);
-  --nav-borda:rgba(255,255,255,.08);
-  --barra-fundo:rgba(18,18,20,.97);
-  --rodape-fundo:var(--superficie);
-  --janela-fundo:var(--superficie-2);
-  --galeria-fundo:radial-gradient(ellipse 70% 55% at 50% 45%,#232326,#0d0d0f 80%);
-  --miniatura-fundo:radial-gradient(circle at 50% 40%,#2a2a2d,#0d0d0f 75%);
+  --nav-fundo:rgba(10,7,10,.88);
+  --nav-borda:rgba(255,80,110,.16);
+  --barra-fundo:rgba(14,9,12,.96);
+  --rodape-fundo:rgba(12,8,11,.94);
+  --janela-fundo:#170d12;
+  --galeria-fundo:radial-gradient(ellipse 70% 55% at 50% 45%,#30111b,#0b0709 80%);
+  --miniatura-fundo:radial-gradient(circle at 50% 40%,#30111b,#0b0709 75%);
   --botao-vidro:rgba(255,255,255,.12);
   --botao-vidro-forte:rgba(255,255,255,.22);
-  --ficha-linha:#222225;
-  --divisa:#151517;
-  --borda-botao:#4a4a4f;
+  --ficha-linha:rgba(255,80,110,.13);
+  --divisa:rgba(255,80,110,.1);
+  --borda-botao:rgba(255,130,150,.34);
   --sombra-a:.95;
+  --veu:.42;
+  --brilho-titulo:0 0 28px rgba(255,40,70,.28);
   color-scheme:dark;
 }
 
-/* camada do fundo animado: fica atrás de tudo e não recebe clique */
-.fundo-tema{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-1;pointer-events:none;overflow:hidden;display:none;contain:strict}
-.fundo-tema::before,.fundo-tema::after{content:"";position:absolute;pointer-events:none}
-.fundo-tema canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-[data-tema]:not([data-tema="showroom"]) .fundo-tema{display:block}
-html[data-tema]:not([data-tema="showroom"]){background:var(--fundo)}
+/* camada do fundo animado: fica atrás de tudo, não recebe clique e aparece suave quando o visual entra */
+.fundo-tema{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-1;pointer-events:none;overflow:hidden;display:none;contain:strict;background:var(--fundo)}
+[data-tema] .fundo-tema{display:block}
+html[data-tema]{background:var(--fundo)}
+.fundo-tema canvas{position:absolute;inset:0;width:100%;height:100%;display:block;animation:fundo-entra .9s ease-out both}
+@keyframes fundo-entra{from{opacity:0}}
+.fundo-tema::before,.fundo-tema::after{content:"";position:absolute;inset:0;pointer-events:none}
+/* granulado fino por cima do desenho, para o fundo ter textura de foto e não de tela chapada */
+.fundo-tema::before{z-index:1;opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E") 0 0/180px 180px}
+/* véu escuro no meio da tela: o fundo brilha nas bordas e os textos e fotos continuam fáceis de ler */
+.fundo-tema::after{z-index:2;background:radial-gradient(ellipse 64% 60% at 50% 46%,rgba(7,4,7,var(--veu)),rgba(7,4,7,calc(var(--veu) * .5)) 64%,rgba(7,4,7,calc(var(--veu) * .18)))}
 
-/* cartões translúcidos deixam o fundo animado aparecer um pouco */
-[data-tema]:not([data-tema="showroom"]):not([data-tema="claro"]) .showroom::before{opacity:.55}
+/* o brilho vermelho atrás das scooters no topo fica mais leve, para não brigar com o fundo */
+[data-tema] .showroom::before{opacity:.55}
+[data-tema] .showroom h1,[data-tema] .h2,[data-tema] .painel h2{text-shadow:var(--brilho-titulo)}
 
-/* ===================== 2. Aurora ===================== */
-[data-tema="aurora"]{
-  --fundo:#05040c;
-  --superficie:rgba(14,10,28,.78);
-  --superficie-2:rgba(22,16,42,.72);
-  --superficie-3:rgba(34,24,64,.72);
-  --linha:rgba(170,150,255,.18);
-  --texto-2:#b4aecb;
-  --acento:#f0174f;
-  --acento-claro:#ff4d7a;
-  --acento-rgb:240,23,79;
-  --acento-claro-rgb:255,77,122;
-  --acento-escuro:#8a1a8f;
-  --acento-meio:#5b2bd6;
-  --acento-fundo:#7a1fa8;
-  --link:#7cb8ff;
-  --fonte-titulo:'Sora','Inter Tight','Inter',Arial,sans-serif;
-  --raio-k:1.15;
-  --cartao-borda:rgba(170,150,255,.2);
-  --cartao-borda-forte:rgba(190,170,255,.45);
-  --cartao-contorno:rgba(170,150,255,.14);
-  --cartao-sombra:0 20px 60px -30px rgba(120,60,255,.55);
-  --nav-fundo:rgba(6,4,16,.82);
-  --barra-fundo:rgba(10,7,24,.95);
-  --janela-fundo:#110c22;
-  --galeria-fundo:radial-gradient(ellipse 70% 55% at 50% 45%,#2a1d52,#0b0818 80%);
-  --miniatura-fundo:radial-gradient(circle at 50% 40%,#2a1d52,#0b0818 75%);
-  --ficha-linha:rgba(170,150,255,.16);
-  --divisa:rgba(170,150,255,.12);
+/* ===================== 1. Faixas de pista ===================== */
+[data-tema="pista"]{--fundo:#151115;--fonte-titulo:'Saira','Inter Tight',Arial,sans-serif;--raio-k:.55;--veu:.3}
+[data-tema="pista"] .showroom h1,[data-tema="pista"] .h2,[data-tema="pista"] .painel h2{font-style:italic;text-transform:uppercase;letter-spacing:-.01em}
+
+/* ===================== 2. Tempestade de plasma ===================== */
+[data-tema="plasma"]{--fundo:#180d14;--fonte-titulo:'Oxanium','Inter Tight',Arial,sans-serif;--raio-k:.6;--veu:.34;--brilho-titulo:0 0 24px rgba(255,90,120,.4),0 0 2px rgba(255,255,255,.5)}
+[data-tema="plasma"] .showroom h1,[data-tema="plasma"] .h2,[data-tema="plasma"] .painel h2{text-transform:uppercase;letter-spacing:.005em}
+
+/* ===================== 3. Túnel de luz ===================== */
+[data-tema="tunel"]{--fundo:#170d12;--fonte-titulo:'Tomorrow','Inter Tight',Arial,sans-serif;--raio-k:.7;--veu:.5}
+[data-tema="tunel"] .showroom h1,[data-tema="tunel"] .h2,[data-tema="tunel"] .painel h2{letter-spacing:-.025em}
+
+/* ===================== 4. Rua de comércio ===================== */
+[data-tema="comercio"]{--fundo:#211019;--fonte-titulo:'Barlow Condensed','Inter Tight',Arial,sans-serif;--raio-k:.8;--veu:.52}
+[data-tema="comercio"] .showroom h1,[data-tema="comercio"] .h2,[data-tema="comercio"] .painel h2{text-transform:uppercase;letter-spacing:0}
+
+/* ===================== 5. Chamas de arrancada ===================== */
+[data-tema="chamas"]{--fundo:#110a0e;--fonte-titulo:'Teko','Inter Tight',Arial,sans-serif;--raio-k:.5;--veu:.3;--brilho-titulo:0 0 28px rgba(255,60,30,.38)}
+[data-tema="chamas"] .showroom h1,[data-tema="chamas"] .h2,[data-tema="chamas"] .painel h2{text-transform:uppercase;letter-spacing:.01em}
+
+/* ===================== 6. Fibra de carbono ===================== */
+[data-tema="carbono"]{--fundo:#0c0b0d;--fonte-titulo:'Rajdhani','Inter Tight',Arial,sans-serif;--raio-k:.45;--veu:.34}
+[data-tema="carbono"] .showroom h1,[data-tema="carbono"] .h2,[data-tema="carbono"] .painel h2{text-transform:uppercase;letter-spacing:-.01em}
+
+/* ===================== 7. Sob o viaduto ===================== */
+[data-tema="viaduto"]{--fundo:#120c12;--fonte-titulo:'Oswald','Inter Tight',Arial,sans-serif;--raio-k:.6;--veu:.5}
+[data-tema="viaduto"] .showroom h1,[data-tema="viaduto"] .h2,[data-tema="viaduto"] .painel h2{text-transform:uppercase;letter-spacing:0}
+
+/* ===================== 8. Circuito em pulso ===================== */
+[data-tema="circuito"]{--fundo:#150d12;--fonte-titulo:'Chakra Petch','Inter Tight',Arial,sans-serif;--raio-k:.4;--veu:.44}
+[data-tema="circuito"] .showroom h1,[data-tema="circuito"] .h2,[data-tema="circuito"] .painel h2{letter-spacing:-.015em}
+
+/* ===================== 9. Neon de contorno ===================== */
+[data-tema="neon"]{--fundo:#180c12;--fonte-titulo:'Sarpanch','Inter Tight',Arial,sans-serif;--raio-k:.7;--veu:.3;--brilho-titulo:0 0 22px rgba(255,40,80,.5),0 0 2px rgba(255,200,210,.6)}
+[data-tema="neon"] .showroom h1,[data-tema="neon"] .h2,[data-tema="neon"] .painel h2{text-transform:uppercase;letter-spacing:.01em}
+
+/* ===================== 10. Salto estelar ===================== */
+[data-tema="estelar"]{--fundo:#180b13;--fonte-titulo:'Sora','Inter Tight',Arial,sans-serif;--raio-k:1.1;--veu:.4}
+[data-tema="estelar"] .showroom h1,[data-tema="estelar"] .h2,[data-tema="estelar"] .painel h2{letter-spacing:-.035em}
+
+/* ===================== 11. Fumaça de estúdio ===================== */
+[data-tema="fumaca"]{--fundo:#1c171b;--fonte-titulo:'Outfit','Inter Tight',Arial,sans-serif;--raio-k:1.15;--veu:.34;--brilho-titulo:0 2px 30px rgba(0,0,0,.6)}
+[data-tema="fumaca"] .showroom h1,[data-tema="fumaca"] .h2,[data-tema="fumaca"] .painel h2{letter-spacing:-.035em}
+
+/* ===================== 12. Faixa de chegada ===================== */
+[data-tema="chegada"]{--fundo:#191518;--fonte-titulo:'Kanit','Inter Tight',Arial,sans-serif;--raio-k:.65;--veu:.36}
+[data-tema="chegada"] .showroom h1,[data-tema="chegada"] .h2,[data-tema="chegada"] .painel h2{font-style:italic;letter-spacing:-.02em}
+
+/* ===================== 13. Ondas topográficas ===================== */
+[data-tema="ondas"]{--fundo:#190e14;--fonte-titulo:'Space Grotesk','Inter Tight',Arial,sans-serif;--raio-k:1;--veu:.36}
+[data-tema="ondas"] .showroom h1,[data-tema="ondas"] .h2,[data-tema="ondas"] .painel h2{letter-spacing:-.035em}
+
+/* ===================== 14. Cruzamento urbano ===================== */
+[data-tema="cruzamento"]{--fundo:#171017;--fonte-titulo:'Antonio','Inter Tight',Arial,sans-serif;--raio-k:.6;--veu:.52}
+[data-tema="cruzamento"] .showroom h1,[data-tema="cruzamento"] .h2,[data-tema="cruzamento"] .painel h2{text-transform:uppercase;letter-spacing:0}
+
+/* ===================== 15. Metrópole futurista ===================== */
+[data-tema="metropole"]{--fundo:#160d17;--fonte-titulo:'Exo 2','Inter Tight',Arial,sans-serif;--raio-k:.8;--veu:.48;--brilho-titulo:0 0 30px rgba(255,40,80,.36)}
+[data-tema="metropole"] .showroom h1,[data-tema="metropole"] .h2,[data-tema="metropole"] .painel h2{letter-spacing:-.02em}
+
+/* ===================== 16. Retícula vermelha ===================== */
+[data-tema="reticula"]{--fundo:#21131a;--fonte-titulo:'Manrope','Inter Tight',Arial,sans-serif;--raio-k:1.2;--veu:.3}
+[data-tema="reticula"] .showroom h1,[data-tema="reticula"] .h2,[data-tema="reticula"] .painel h2{letter-spacing:-.04em}
+
+/* ===================== 17. Brasas no escuro ===================== */
+[data-tema="brasas"]{--fundo:#170c12;--fonte-titulo:'Saira Condensed','Inter Tight',Arial,sans-serif;--raio-k:.6;--veu:.3;--brilho-titulo:0 0 28px rgba(255,80,40,.34)}
+[data-tema="brasas"] .showroom h1,[data-tema="brasas"] .h2,[data-tema="brasas"] .painel h2{text-transform:uppercase;letter-spacing:0}
+
+/* ===================== 18. Traço técnico ===================== */
+[data-tema="tecnico"]{--fundo:#1b181b;--fonte-titulo:'JetBrains Mono','Inter Tight',Arial,sans-serif;--raio-k:.3;--veu:.4;--brilho-titulo:none}
+[data-tema="tecnico"] .showroom h1,[data-tema="tecnico"] .h2,[data-tema="tecnico"] .painel h2{letter-spacing:-.04em}
+[data-tema="tecnico"] .showroom h1{font-size:clamp(30px,4.4vw,60px)}
+[data-tema="tecnico"] .barra b{font-size:15px;letter-spacing:-.04em}
+
+/* ===================== 19. Orla noturna ===================== */
+[data-tema="orla"]{--fundo:#0d0c16;--fonte-titulo:'Playfair Display','Inter Tight',Georgia,serif;--raio-k:1.1;--veu:.5;--brilho-titulo:0 2px 30px rgba(0,0,0,.65)}
+[data-tema="orla"] .showroom h1,[data-tema="orla"] .h2,[data-tema="orla"] .painel h2{font-weight:700;letter-spacing:-.02em}
+
+/* ===================== 20. Fios de LED ===================== */
+[data-tema="led"]{--fundo:#120d12;--fonte-titulo:'Orbitron','Inter Tight',Arial,sans-serif;--raio-k:.6;--veu:.3;--brilho-titulo:0 0 20px rgba(255,40,80,.42)}
+[data-tema="led"] .showroom h1,[data-tema="led"] .h2,[data-tema="led"] .painel h2{letter-spacing:0}
+[data-tema="led"] .showroom h1{font-size:clamp(30px,4.6vw,62px)}
+[data-tema="led"] .barra b{font-size:14px}
+
+/* no celular, a frase do aviso do topo usa uma letra mais estreita nos visuais de letra larga, para caber numa linha só */
+@media (max-width:480px){
+  [data-tema="tunel"],[data-tema="neon"],[data-tema="estelar"],[data-tema="tecnico"],[data-tema="led"]{--fonte-anuncio:'Inter Tight','Inter','Segoe UI',Arial,sans-serif}
 }
-[data-tema="aurora"] .fundo-tema{background:radial-gradient(ellipse 120% 80% at 50% 120%,#140a2e,#05040c 60%)}
-[data-tema="aurora"] .fundo-tema::before{inset:-30%;
-  background:
-    radial-gradient(38% 30% at 25% 30%,rgba(240,23,79,.45),transparent 70%),
-    radial-gradient(40% 34% at 70% 25%,rgba(124,58,237,.5),transparent 70%),
-    radial-gradient(42% 30% at 55% 70%,rgba(37,99,235,.45),transparent 70%);
-  animation:aurora-deriva 22s ease-in-out infinite alternate;will-change:transform}
-[data-tema="aurora"] .fundo-tema::after{inset:-50% -20%;
-  background:repeating-linear-gradient(100deg,transparent 0 9%,rgba(255,255,255,.045) 11%,transparent 14% 26%);
-  animation:aurora-feixes 18s linear infinite;will-change:transform}
-@keyframes aurora-deriva{0%{transform:translate3d(-4%,-2%,0) rotate(-4deg) scale(1)}50%{transform:translate3d(3%,3%,0) rotate(3deg) scale(1.08)}100%{transform:translate3d(-2%,5%,0) rotate(-1deg) scale(1.02)}}
-@keyframes aurora-feixes{from{transform:translate3d(-12%,0,0) skewX(-8deg)}to{transform:translate3d(12%,0,0) skewX(-8deg)}}
 
-/* ===================== 3. Neon Cyber ===================== */
-[data-tema="neon"]{
-  --fundo:#04000c;
-  --superficie:rgba(10,4,24,.86);
-  --superficie-2:rgba(16,6,34,.84);
-  --superficie-3:rgba(28,8,52,.84);
-  --linha:rgba(0,240,255,.25);
-  --texto-2:#a9b3d6;
-  --acento:#e0118f;
-  --acento-claro:#ff3fd8;
-  --acento-rgb:224,17,143;
-  --acento-claro-rgb:255,63,216;
-  --acento-escuro:#7a0a8c;
-  --acento-meio:#b10f9a;
-  --acento-fundo:#6b0aa0;
-  --link:#00f0ff;
-  --fonte-titulo:'Tomorrow','Inter Tight',Arial,sans-serif;
-  --raio-k:.45;
-  --cartao-borda:rgba(0,240,255,.35);
-  --cartao-borda-forte:#00f0ff;
-  --cartao-contorno:rgba(0,240,255,.3);
-  --cartao-sombra:0 0 24px -6px rgba(255,63,216,.45);
-  --nav-fundo:rgba(4,0,12,.88);
-  --nav-borda:rgba(0,240,255,.25);
-  --barra-fundo:rgba(6,0,18,.96);
-  --janela-fundo:#0b0420;
-  --galeria-fundo:radial-gradient(ellipse 70% 55% at 50% 45%,#2b0a4a,#06000f 80%);
-  --miniatura-fundo:radial-gradient(circle at 50% 40%,#2b0a4a,#06000f 75%);
-  --ficha-linha:rgba(0,240,255,.18);
-  --divisa:rgba(0,240,255,.2);
-}
-[data-tema="neon"] .fundo-tema{background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),linear-gradient(180deg,#04000c 0%,#12002a 55%,#2a0040 100%)}
-[data-tema="neon"] .fundo-tema::before{left:-50%;right:-50%;bottom:-10%;height:70%;
-  background:
-    linear-gradient(transparent 0 94%,rgba(255,63,216,.75) 94% 100%) 0 0/100% 60px,
-    linear-gradient(90deg,transparent 0 96%,rgba(0,240,255,.6) 96% 100%) 0 0/60px 100%;
-  transform:perspective(320px) rotateX(62deg);transform-origin:50% 100%;
-  -webkit-mask-image:linear-gradient(transparent,#000 45%);mask-image:linear-gradient(transparent,#000 45%);
-  animation:neon-grade 2.4s linear infinite;will-change:transform}
-[data-tema="neon"] .fundo-tema::after{left:0;right:0;top:-30%;height:30%;
-  background:linear-gradient(180deg,transparent,rgba(0,240,255,.08) 50%,transparent);
-  animation:neon-varre 7s linear infinite;will-change:transform}
-@keyframes neon-grade{from{transform:perspective(320px) rotateX(62deg) translate3d(0,0,0)}to{transform:perspective(320px) rotateX(62deg) translate3d(0,60px,0)}}
-@keyframes neon-varre{to{transform:translate3d(0,450%,0)}}
-[data-tema="neon"] .showroom h1,[data-tema="neon"] .h2,[data-tema="neon"] .painel h2{text-shadow:0 0 22px rgba(255,63,216,.45),0 0 2px rgba(0,240,255,.6)}
-[data-tema="neon"] .pilula{box-shadow:0 0 18px -2px rgba(255,63,216,.7)}
-
-/* ===================== 4. Fibra de Carbono ===================== */
-[data-tema="carbono"]{
-  --fundo:#0a0a0b;
-  --superficie:#111113;
-  --superficie-2:rgba(24,24,27,.94);
-  --superficie-3:#232327;
-  --linha:#323237;
-  --texto-2:#a8a8ae;
-  --acento:#e10600;
-  --acento-claro:#ff2a1f;
-  --acento-rgb:225,6,0;
-  --acento-claro-rgb:255,42,31;
-  --acento-escuro:#9e0400;
-  --acento-meio:#c00500;
-  --acento-fundo:#8a0300;
-  --fonte-titulo:'Rajdhani','Inter Tight',Arial,sans-serif;
-  --raio-k:.35;
-  --cartao-fundo:linear-gradient(160deg,#26262a,#121214 60%);
-  --cartao-contorno:rgba(255,255,255,.07);
-  --cartao-sombra:0 18px 40px -24px #000;
-  --janela-fundo:#151517;
-}
-[data-tema="carbono"] .fundo-tema{
-  background:
-    linear-gradient(90deg,transparent calc(8% - 1px),rgba(225,6,0,.85) 0 calc(8% + 7px),transparent 0 calc(8% + 13px),rgba(225,6,0,.85) 0 calc(8% + 17px),transparent 0),
-    repeating-linear-gradient(45deg,#121214 0 4px,#1b1b1e 4px 8px),
-    repeating-linear-gradient(-45deg,rgba(0,0,0,.55) 0 4px,transparent 4px 8px),
-    #0a0a0b;
-  background-blend-mode:normal,normal,multiply,normal}
-[data-tema="carbono"] .fundo-tema::before{inset:0;background:radial-gradient(ellipse 80% 60% at 50% 40%,transparent,rgba(0,0,0,.75))}
-[data-tema="carbono"] .fundo-tema::after{top:-20%;bottom:-20%;left:0;width:40%;
-  background:linear-gradient(100deg,transparent,rgba(255,255,255,.07) 45%,rgba(255,255,255,.14) 50%,rgba(255,255,255,.07) 55%,transparent);
-  animation:carbono-reflexo 9s ease-in-out infinite;will-change:transform}
-@keyframes carbono-reflexo{0%,30%{transform:translate3d(-120%,0,0) skewX(-12deg)}100%{transform:translate3d(320%,0,0) skewX(-12deg)}}
-[data-tema="carbono"] .showroom h1,[data-tema="carbono"] .h2,[data-tema="carbono"] .painel h2{letter-spacing:-.01em;text-transform:uppercase}
-
-/* ===================== 5. Galáxia ===================== */
-[data-tema="galaxia"]{
-  --fundo:#02020a;
-  --superficie:rgba(8,8,26,.8);
-  --superficie-2:rgba(14,14,38,.76);
-  --superficie-3:rgba(26,24,62,.76);
-  --linha:rgba(150,160,255,.18);
-  --texto-2:#aab0d0;
-  --acento:#8b3dff;
-  --acento-claro:#b07cff;
-  --acento-rgb:139,61,255;
-  --acento-claro-rgb:176,124,255;
-  --acento-escuro:#4b1fb0;
-  --acento-meio:#3a3ad6;
-  --acento-fundo:#3c1a96;
-  --link:#8fb8ff;
-  --fonte-titulo:'Space Grotesk','Inter Tight',Arial,sans-serif;
-  --raio-k:1.1;
-  --cartao-borda:rgba(150,160,255,.2);
-  --cartao-borda-forte:rgba(176,124,255,.6);
-  --cartao-contorno:rgba(150,160,255,.12);
-  --nav-fundo:rgba(3,3,14,.85);
-  --barra-fundo:rgba(6,6,20,.96);
-  --janela-fundo:#0b0b22;
-  --galeria-fundo:radial-gradient(ellipse 70% 55% at 50% 45%,#22204e,#05051a 80%);
-  --miniatura-fundo:radial-gradient(circle at 50% 40%,#22204e,#05051a 75%);
-  --ficha-linha:rgba(150,160,255,.16);
-  --divisa:rgba(150,160,255,.12);
-}
-[data-tema="galaxia"] .fundo-tema{background:#02020a}
-[data-tema="galaxia"] .fundo-tema::before{inset:-20%;
-  background:
-    radial-gradient(30% 24% at 30% 35%,rgba(139,61,255,.38),transparent 70%),
-    radial-gradient(34% 26% at 68% 58%,rgba(40,90,255,.32),transparent 70%),
-    radial-gradient(22% 18% at 55% 30%,rgba(255,80,190,.16),transparent 70%);
-  animation:galaxia-nebulosa 40s ease-in-out infinite alternate;will-change:transform}
-@keyframes galaxia-nebulosa{to{transform:translate3d(3%,-2%,0) rotate(6deg) scale(1.08)}}
-
-/* ===================== 6. Asfalto Noturno ===================== */
-[data-tema="asfalto"]{
-  --fundo:#0b0c0e;
-  --superficie:rgba(16,17,20,.9);
-  --superficie-2:rgba(22,23,27,.9);
-  --superficie-3:rgba(32,34,39,.9);
-  --linha:#2c2f35;
-  --texto-2:#a3a7af;
-  --acento:#e3161b;
-  --acento-claro:#ff3a2e;
-  --acento-rgb:227,22,27;
-  --acento-claro-rgb:255,58,46;
-  --link:#ffc531;
-  --fonte-titulo:'Barlow Condensed','Inter Tight',Arial,sans-serif;
-  --raio-k:.6;
-  --cartao-contorno:rgba(255,197,49,.1);
-  --janela-fundo:#16171b;
-}
-[data-tema="asfalto"] .fundo-tema{background:radial-gradient(ellipse 90% 50% at 50% 100%,#1b1d22,#0b0c0e 70%)}
-[data-tema="asfalto"] .fundo-tema::before{left:50%;bottom:-12%;width:60%;height:80%;transform:translateX(-50%) perspective(300px) rotateX(58deg);transform-origin:50% 100%;
-  background:
-    linear-gradient(90deg,transparent 0 49.2%,rgba(255,197,49,.75) 49.2% 50.8%,transparent 50.8%) 0 0/100% 90px,
-    linear-gradient(90deg,rgba(255,255,255,.35) 0 1%,transparent 1% 99%,rgba(255,255,255,.35) 99%),
-    linear-gradient(#15161a,#1d1f24);
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8% 92%,transparent),linear-gradient(transparent,#000 40%);
-  -webkit-mask-composite:source-in;mask-image:linear-gradient(transparent,#000 40%);
-  animation:asfalto-faixas .9s linear infinite;will-change:transform}
-[data-tema="asfalto"] .fundo-tema::after{left:0;right:0;bottom:0;height:60%;
-  background:
-    radial-gradient(18% 30% at 38% 100%,rgba(255,240,200,.22),transparent 70%),
-    radial-gradient(18% 30% at 62% 100%,rgba(255,240,200,.22),transparent 70%);
-  animation:asfalto-farol 4s ease-in-out infinite alternate}
-@keyframes asfalto-faixas{from{transform:translateX(-50%) perspective(300px) rotateX(58deg) translate3d(0,0,0)}to{transform:translateX(-50%) perspective(300px) rotateX(58deg) translate3d(0,90px,0)}}
-@keyframes asfalto-farol{to{opacity:.55}}
-[data-tema="asfalto"] .showroom h1,[data-tema="asfalto"] .h2,[data-tema="asfalto"] .painel h2{text-transform:uppercase;letter-spacing:-.01em}
-
-/* ===================== 7. Brasa ===================== */
-[data-tema="brasa"]{
-  --fundo:#100b09;
-  --superficie:rgba(24,17,14,.88);
-  --superficie-2:rgba(32,22,18,.86);
-  --superficie-3:rgba(46,30,22,.86);
-  --linha:rgba(255,140,60,.18);
-  --texto-2:#b9a99f;
-  --acento:#d94f04;
-  --acento-claro:#ff8a3d;
-  --acento-rgb:217,79,4;
-  --acento-claro-rgb:255,138,61;
-  --acento-escuro:#9c2f02;
-  --acento-meio:#c24003;
-  --acento-fundo:#8f2a02;
-  --link:#ffb070;
-  --fonte-titulo:'Oswald','Inter Tight',Arial,sans-serif;
-  --raio-k:.7;
-  --cartao-borda:rgba(255,140,60,.2);
-  --cartao-borda-forte:rgba(255,138,61,.6);
-  --cartao-contorno:rgba(255,140,60,.1);
-  --cartao-sombra:0 24px 50px -30px rgba(255,90,0,.45);
-  --nav-fundo:rgba(14,9,7,.9);
-  --barra-fundo:rgba(20,13,10,.96);
-  --janela-fundo:#1b1310;
-  --galeria-fundo:radial-gradient(ellipse 70% 55% at 50% 45%,#3a2216,#120c09 80%);
-  --miniatura-fundo:radial-gradient(circle at 50% 40%,#3a2216,#120c09 75%);
-  --ficha-linha:rgba(255,140,60,.14);
-  --divisa:rgba(255,140,60,.12);
-}
-[data-tema="brasa"] .fundo-tema{background:linear-gradient(180deg,#100b09 40%,#1f0f07)}
-[data-tema="brasa"] .fundo-tema::before{left:-10%;right:-10%;bottom:-20%;height:70%;
-  background:radial-gradient(50% 60% at 50% 100%,rgba(255,90,0,.42),rgba(200,40,0,.15) 50%,transparent 75%);
-  transform-origin:50% 100%;animation:brasa-calor 3.5s ease-in-out infinite alternate;will-change:transform,opacity}
-[data-tema="brasa"] .fundo-tema::after{left:0;right:0;bottom:0;height:55%;
-  background:repeating-linear-gradient(0deg,transparent 0 14px,rgba(255,150,80,.035) 16px,transparent 18px 30px);
-  animation:brasa-ondula 2.6s ease-in-out infinite alternate}
-@keyframes brasa-calor{from{transform:scale(1,1);opacity:.85}to{transform:scale(1.06,1.12);opacity:1}}
-@keyframes brasa-ondula{from{transform:translate3d(0,0,0) skewX(-2deg)}to{transform:translate3d(0,-10px,0) skewX(2deg)}}
-[data-tema="brasa"] .showroom h1,[data-tema="brasa"] .h2,[data-tema="brasa"] .painel h2{text-transform:uppercase;letter-spacing:0}
-
-/* ===================== 8. Oceano ===================== */
-[data-tema="oceano"]{
-  --fundo:#021627;
-  --superficie:rgba(3,30,52,.82);
-  --superficie-2:rgba(5,40,68,.78);
-  --superficie-3:rgba(9,56,92,.78);
-  --linha:rgba(120,210,255,.2);
-  --texto-2:#a4c3d6;
-  --acento:#0077c8;
-  --acento-claro:#4cc9f0;
-  --acento-rgb:0,119,200;
-  --acento-claro-rgb:76,201,240;
-  --acento-escuro:#014f8a;
-  --acento-meio:#0466a8;
-  --acento-fundo:#023e73;
-  --link:#7fdcff;
-  --fonte-titulo:'Outfit','Inter Tight',Arial,sans-serif;
-  --raio-k:1.25;
-  --cartao-borda:rgba(120,210,255,.22);
-  --cartao-borda-forte:rgba(76,201,240,.6);
-  --cartao-contorno:rgba(120,210,255,.14);
-  --nav-fundo:rgba(2,18,32,.88);
-  --barra-fundo:rgba(3,24,42,.96);
-  --janela-fundo:#06263f;
-  --galeria-fundo:radial-gradient(ellipse 70% 55% at 50% 45%,#0b4870,#021424 80%);
-  --miniatura-fundo:radial-gradient(circle at 50% 40%,#0b4870,#021424 75%);
-  --ficha-linha:rgba(120,210,255,.16);
-  --divisa:rgba(120,210,255,.12);
-}
-[data-tema="oceano"] .fundo-tema{background:linear-gradient(180deg,#05345a 0%,#021e36 45%,#010d18 100%)}
-[data-tema="oceano"] .fundo-tema::before{inset:-25%;opacity:.5;
-  background:
-    radial-gradient(circle at 30% 40%,rgba(120,220,255,.18) 0 6%,transparent 14%) 0 0/220px 180px,
-    radial-gradient(circle at 70% 60%,rgba(120,220,255,.14) 0 5%,transparent 12%) 0 0/170px 210px;
-  animation:oceano-reflexo 14s ease-in-out infinite alternate;will-change:transform}
-[data-tema="oceano"] .fundo-tema::after{left:-20%;right:-20%;top:-10%;height:60%;
-  background:repeating-linear-gradient(105deg,transparent 0 6%,rgba(160,230,255,.06) 8%,transparent 10% 18%);
-  -webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent);
-  animation:oceano-raios 12s ease-in-out infinite alternate}
-@keyframes oceano-reflexo{to{transform:translate3d(4%,3%,0) rotate(4deg) scale(1.1)}}
-@keyframes oceano-raios{to{transform:translate3d(6%,0,0) skewX(6deg)}}
-
-/* ===================== 9. Ouro Black ===================== */
-[data-tema="ouro"]{
-  --fundo:#060504;
-  --superficie:rgba(14,12,8,.9);
-  --superficie-2:rgba(20,17,11,.9);
-  --superficie-3:rgba(32,27,16,.9);
-  --linha:rgba(212,165,55,.24);
-  --texto:#f6f1e4;
-  --texto-2:#b6ab92;
-  --acento:#d4a537;
-  --acento-claro:#f0c75e;
-  --acento-rgb:212,165,55;
-  --acento-claro-rgb:240,199,94;
-  --acento-escuro:#8f6a1c;
-  --acento-meio:#b88a2a;
-  --acento-fundo:#7c5a14;
-  --sobre-acento:#1b1405;
-  --sobre-acento-texto:#1b1405;
-  --link:#f0c75e;
-  --fonte-titulo:'Playfair Display',Georgia,serif;
-  --raio-k:.5;
-  --cartao-fundo:linear-gradient(180deg,rgba(36,30,18,.92),rgba(12,10,7,.92));
-  --cartao-borda:rgba(212,165,55,.3);
-  --cartao-borda-forte:#d4a537;
-  --cartao-contorno:rgba(212,165,55,.16);
-  --novo-fundo:#1b1405;
-  --novo-texto:#f0c75e;
-  --pilula-clara-fundo:#1b1405;
-  --pilula-clara-texto:#f0c75e;
-  --nav-fundo:rgba(6,5,4,.9);
-  --nav-borda:rgba(212,165,55,.22);
-  --barra-fundo:rgba(10,8,5,.96);
-  --janela-fundo:#14110b;
-  --galeria-fundo:radial-gradient(ellipse 70% 55% at 50% 45%,#2e2614,#090705 80%);
-  --miniatura-fundo:radial-gradient(circle at 50% 40%,#2e2614,#090705 75%);
-  --ficha-linha:rgba(212,165,55,.16);
-  --divisa:rgba(212,165,55,.14);
-}
-[data-tema="ouro"] .fundo-tema{background:radial-gradient(ellipse 70% 50% at 50% 0%,#1a1408,#060504 70%)}
-[data-tema="ouro"] .fundo-tema::before{inset:0;
-  background:
-    radial-gradient(40% 30% at 15% 85%,rgba(212,165,55,.12),transparent 70%),
-    radial-gradient(35% 28% at 85% 20%,rgba(240,199,94,.1),transparent 70%)}
-[data-tema="ouro"] .fundo-tema::after{top:-30%;bottom:-30%;left:0;width:30%;
-  background:linear-gradient(105deg,transparent,rgba(255,226,150,.08) 45%,rgba(255,236,180,.16) 50%,rgba(255,226,150,.08) 55%,transparent);
-  animation:ouro-joia 8s ease-in-out infinite;will-change:transform}
-@keyframes ouro-joia{0%,40%{transform:translate3d(-150%,0,0) skewX(-14deg)}100%{transform:translate3d(450%,0,0) skewX(-14deg)}}
-[data-tema="ouro"] .showroom h1,[data-tema="ouro"] .h2,[data-tema="ouro"] .painel h2{font-weight:700;letter-spacing:-.02em}
-[data-tema="ouro"] .carne h2 span{background:#1b1405;color:#f0c75e}
-[data-tema="ouro"] .pilula::after{background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.5) 50%,transparent 65%)}
-
-/* ===================== 10. Elétrico ===================== */
-[data-tema="eletrico"]{
-  --fundo:#040704;
-  --superficie:rgba(8,14,8,.88);
-  --superficie-2:rgba(12,20,12,.88);
-  --superficie-3:rgba(20,32,18,.88);
-  --linha:rgba(182,255,0,.2);
-  --texto-2:#a9b89e;
-  --acento:#a6f000;
-  --acento-claro:#c8ff3d;
-  --acento-rgb:166,240,0;
-  --acento-claro-rgb:200,255,61;
-  --acento-escuro:#5f9100;
-  --acento-meio:#86c700;
-  --acento-fundo:#4f7a00;
-  --sobre-acento:#0c1400;
-  --sobre-acento-texto:#0c1400;
-  --link:#c8ff3d;
-  --fonte-titulo:'Chakra Petch','Inter Tight',Arial,sans-serif;
-  --raio-k:.4;
-  --cartao-borda:rgba(182,255,0,.26);
-  --cartao-borda-forte:#b6ff00;
-  --cartao-contorno:rgba(182,255,0,.16);
-  --cartao-sombra:0 0 30px -14px rgba(182,255,0,.5);
-  --novo-fundo:#0c1400;
-  --novo-texto:#c8ff3d;
-  --pilula-clara-fundo:#0c1400;
-  --pilula-clara-texto:#c8ff3d;
-  --nav-fundo:rgba(4,7,4,.9);
-  --nav-borda:rgba(182,255,0,.2);
-  --barra-fundo:rgba(6,10,6,.96);
-  --janela-fundo:#0c140c;
-  --galeria-fundo:radial-gradient(ellipse 70% 55% at 50% 45%,#1e3410,#050805 80%);
-  --miniatura-fundo:radial-gradient(circle at 50% 40%,#1e3410,#050805 75%);
-  --ficha-linha:rgba(182,255,0,.14);
-  --divisa:rgba(182,255,0,.14);
-}
-[data-tema="eletrico"] .fundo-tema{background:
-  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' fill='none' stroke='%23b6ff00' stroke-opacity='.13' stroke-width='1.5'%3E%3Cpath d='M0 40h50l20 20h40M110 60v60h50M20 160v-50l30-30h30M80 0v30l20 20M160 100h-30l-20 20'/%3E%3Ccircle cx='110' cy='60' r='3'/%3E%3Ccircle cx='50' cy='80' r='3'/%3E%3Ccircle cx='100' cy='50' r='3'/%3E%3Ccircle cx='130' cy='100' r='3'/%3E%3C/svg%3E") 0 0/160px 160px,
-  radial-gradient(ellipse 80% 60% at 50% 50%,#0b160a,#040704 70%)}
-[data-tema="eletrico"] .fundo-tema::before{inset:0;background:radial-gradient(ellipse 70% 50% at 50% 50%,transparent,rgba(4,7,4,.8))}
-[data-tema="eletrico"] .carne h2 span{background:#0c1400;color:#c8ff3d}
-
-/* ===================== 11. Synthwave ===================== */
-[data-tema="synthwave"]{
-  --fundo:#13002e;
-  --superficie:rgba(24,4,52,.86);
-  --superficie-2:rgba(34,6,68,.84);
-  --superficie-3:rgba(52,10,92,.84);
-  --linha:rgba(255,113,206,.24);
-  --texto-2:#c4add8;
-  --acento:#e8157a;
-  --acento-claro:#ff5fb0;
-  --acento-rgb:232,21,122;
-  --acento-claro-rgb:255,95,176;
-  --acento-escuro:#7b1fa2;
-  --acento-meio:#c2185b;
-  --acento-fundo:#6a1b9a;
-  --link:#4de2ff;
-  --fonte-titulo:'Exo 2','Inter Tight',Arial,sans-serif;
-  --raio-k:.8;
-  --cartao-borda:rgba(255,113,206,.3);
-  --cartao-borda-forte:#ff71ce;
-  --cartao-contorno:rgba(255,113,206,.16);
-  --cartao-sombra:0 20px 50px -28px rgba(255,60,160,.6);
-  --nav-fundo:rgba(16,0,40,.88);
-  --nav-borda:rgba(255,113,206,.25);
-  --barra-fundo:rgba(20,2,46,.96);
-  --janela-fundo:#1d0640;
-  --galeria-fundo:radial-gradient(ellipse 70% 55% at 50% 45%,#40106e,#0e0024 80%);
-  --miniatura-fundo:radial-gradient(circle at 50% 40%,#40106e,#0e0024 75%);
-  --ficha-linha:rgba(255,113,206,.16);
-  --divisa:rgba(255,113,206,.14);
-}
-[data-tema="synthwave"] .fundo-tema{background:linear-gradient(180deg,#0b0020 0%,#2b0650 38%,#7a1468 56%,#13002e 56.2%,#13002e 100%)}
-[data-tema="synthwave"] .fundo-tema::before{left:50%;top:calc(56% - min(46vw,46vh) * .78);width:min(46vw,46vh);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;
-  background:linear-gradient(180deg,#ffe259 0%,#ff9a3d 45%,#ff2e88 85%);
-  -webkit-mask-image:linear-gradient(180deg,#000 50%,transparent 50% 54%,#000 54% 62%,transparent 62% 67%,#000 67% 74%,transparent 74% 80%,#000 80% 86%,transparent 86% 93%,#000 93%);
-  mask-image:linear-gradient(180deg,#000 50%,transparent 50% 54%,#000 54% 62%,transparent 62% 67%,#000 67% 74%,transparent 74% 80%,#000 80% 86%,transparent 86% 93%,#000 93%);
-  box-shadow:0 0 80px 10px rgba(255,46,136,.35)}
-[data-tema="synthwave"] .fundo-tema::after{left:-60%;right:-60%;top:56%;bottom:-40%;
-  background:
-    linear-gradient(transparent 0 92%,rgba(255,95,200,.8) 92% 100%) 0 0/100% 50px,
-    linear-gradient(90deg,transparent 0 97%,rgba(255,95,200,.7) 97% 100%) 0 0/70px 100%;
-  transform:perspective(260px) rotateX(64deg);transform-origin:50% 0;
-  animation:synth-grade 1.8s linear infinite;will-change:transform}
-@keyframes synth-grade{from{transform:perspective(260px) rotateX(64deg) translate3d(0,-50px,0)}to{transform:perspective(260px) rotateX(64deg) translate3d(0,0,0)}}
-[data-tema="synthwave"] .carne-hero{background:rgba(20,2,46,.82)}
-[data-tema="synthwave"] .showroom h1,[data-tema="synthwave"] .h2,[data-tema="synthwave"] .painel h2{font-style:italic;text-shadow:0 3px 0 rgba(232,21,122,.55),0 0 30px rgba(255,95,176,.35)}
-
-/* ===================== 12. Claro Premium ===================== */
-[data-tema="claro"]{
-  --fundo:#f5f5f7;
-  --superficie:#ffffff;
-  --superficie-2:#ffffff;
-  --superficie-3:#ffffff;
-  --linha:#d2d2d7;
-  --texto:#1d1d1f;
-  --texto-2:#6e6e73;
-  --texto-fraco:#6e6e73;
-  --acento:#d70f1a;
-  --acento-claro:#c40d17;
-  --acento-rgb:215,15,26;
-  --acento-claro-rgb:196,13,23;
-  --link:#0066cc;
-  --cartao-fundo:#fff;
-  --cartao-borda:#e3e3e8;
-  --cartao-borda-forte:#b9b9c0;
-  --cartao-contorno:rgba(0,0,0,.04);
-  --cartao-sombra:0 14px 34px -18px rgba(0,0,0,.22);
-  --novo-fundo:#1d1d1f;
-  --novo-texto:#fff;
-  --pilula-clara-fundo:#fff;
-  --pilula-clara-texto:#1d1d1f;
-  --barra-fundo:rgba(255,255,255,.97);
-  --nav-borda:rgba(0,0,0,.08);
-  --janela-fundo:#fff;
-  --galeria-fundo:radial-gradient(ellipse 70% 55% at 50% 45%,#ffffff,#e8e8ed 80%);
-  --miniatura-fundo:radial-gradient(circle at 50% 40%,#ffffff,#ececf0 75%);
-  --botao-vidro:rgba(0,0,0,.06);
-  --botao-vidro-forte:rgba(0,0,0,.12);
-  --ficha-linha:#e5e5ea;
-  --divisa:#e5e5ea;
-  --borda-botao:#c7c7cc;
-  --sombra-a:.28;
-  color-scheme:light;
-}
-[data-tema="claro"] .fundo-tema{background:radial-gradient(ellipse 80% 50% at 50% 0%,#ffffff,#f5f5f7 70%)}
-/* o logo é branco: a barra do topo, a faixa de cima e o rodapé continuam escuros */
-[data-tema="claro"] .nav,[data-tema="claro"] .rodape{--texto:#f5f5f7;--linha:#2a2a2d;--texto-fraco:#86868b;--nav-fundo:rgba(0,0,0,.94);--nav-borda:rgba(255,255,255,.08);color-scheme:dark}
-[data-tema="claro"] .rodape{--rodape-fundo:#111113;color:#86868b}
-[data-tema="claro"] body::before{background:#000}
-[data-tema="claro"] .barra{--nav-borda:rgba(0,0,0,.08)}
-[data-tema="claro"] .pagar li:not(.cred){background:#f5f5f7}
-[data-tema="claro"] .passos li,[data-tema="claro"] .final{background:#fff}
-[data-tema="claro"] .final .pilula.clara{background:var(--acento);color:#fff}
-[data-tema="claro"] .palco .luz{background:radial-gradient(closest-side,rgba(0,0,0,.06),transparent 75%)}
-[data-tema="claro"] .giro-palco .chao{border-color:rgba(0,0,0,.08);background:radial-gradient(closest-side,rgba(0,0,0,.04),transparent)}
-[data-tema="claro"] .sw{box-shadow:inset 0 0 0 1px rgba(0,0,0,.18),inset 0 -6px 10px rgba(0,0,0,.15)}
-[data-tema="claro"] .m-cores i{box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
-[data-tema="claro"] .copiar{color:var(--texto)}
-
-/* ======================================================================
-   Visuais 13 a 22 (a maioria preto e vermelho; Fogo Azul e Holograma em outras cores)
-   ====================================================================== */
-
-/* ===================== 13. Inferno ===================== */
-[data-tema="inferno"]{
-  --fundo:#070302;
-  --superficie:rgba(18,7,4,.88);
-  --superficie-2:rgba(26,10,6,.86);
-  --superficie-3:rgba(38,14,8,.86);
-  --linha:rgba(255,90,40,.2);
-  --texto-2:#c8aea5;
-  --acento:#e3170a;
-  --acento-claro:#ff4d1f;
-  --acento-rgb:227,23,10;
-  --acento-claro-rgb:255,77,31;
-  --acento-escuro:#8f0e05;
-  --acento-meio:#c2140a;
-  --acento-fundo:#7a0c04;
-  --link:#ffb05c;
-  --fonte-titulo:'Teko','Inter Tight',Arial,sans-serif;
-  --raio-k:.5;
-  --cartao-borda:rgba(255,90,40,.22);
-  --cartao-borda-forte:rgba(255,110,50,.65);
-  --cartao-contorno:rgba(255,90,40,.12);
-  --cartao-sombra:0 24px 50px -28px rgba(255,50,0,.55);
-  --nav-fundo:rgba(8,3,2,.9);
-  --nav-borda:rgba(255,90,40,.18);
-  --barra-fundo:rgba(12,4,3,.96);
-  --janela-fundo:#170806;
-  --galeria-fundo:radial-gradient(ellipse 70% 55% at 50% 45%,#3d120a,#0a0302 80%);
-  --miniatura-fundo:radial-gradient(circle at 50% 40%,#3d120a,#0a0302 75%);
-  --ficha-linha:rgba(255,90,40,.14);
-  --divisa:rgba(255,90,40,.12);
-}
-[data-tema="inferno"] .fundo-tema{background:linear-gradient(180deg,#050202 35%,#160503 80%,#2a0702)}
-[data-tema="inferno"] .fundo-tema::before{left:-10%;right:-10%;bottom:-18%;height:55%;
-  background:radial-gradient(50% 60% at 50% 100%,rgba(255,70,0,.55),rgba(210,20,0,.22) 50%,transparent 75%);
-  transform-origin:50% 100%;animation:fogo-pulsa 1.4s ease-in-out infinite alternate;will-change:transform,opacity}
-[data-tema="inferno"] .fundo-tema::after{inset:0;background:radial-gradient(ellipse 90% 70% at 50% 35%,transparent 45%,rgba(0,0,0,.55))}
-@keyframes fogo-pulsa{0%{transform:scale(1,1);opacity:.8}40%{opacity:1}100%{transform:scale(1.05,1.15);opacity:.9}}
-[data-tema="inferno"] .showroom h1,[data-tema="inferno"] .h2,[data-tema="inferno"] .painel h2{text-transform:uppercase;letter-spacing:.01em;text-shadow:0 0 26px rgba(255,60,0,.35)}
-
-/* ===================== 14. Lava ===================== */
-[data-tema="lava"]{
-  --fundo:#080303;
-  --superficie:rgba(20,8,6,.9);
-  --superficie-2:rgba(28,11,8,.88);
-  --superficie-3:rgba(40,15,10,.88);
-  --linha:rgba(255,80,20,.2);
-  --texto-2:#c4aaa0;
-  --acento:#e2240b;
-  --acento-claro:#ff5a1f;
-  --acento-rgb:226,36,11;
-  --acento-claro-rgb:255,90,31;
-  --acento-escuro:#8a1505;
-  --acento-meio:#b81c08;
-  --acento-fundo:#6e1003;
-  --link:#ffa04d;
-  --fonte-titulo:'Antonio','Inter Tight',Arial,sans-serif;
-  --raio-k:.45;
-  --cartao-borda:rgba(255,90,30,.22);
-  --cartao-borda-forte:rgba(255,110,40,.6);
-  --cartao-contorno:rgba(255,90,30,.1);
-  --cartao-sombra:0 24px 50px -30px rgba(255,60,0,.5);
-  --nav-fundo:rgba(9,4,3,.9);
-  --nav-borda:rgba(255,90,30,.16);
-  --barra-fundo:rgba(14,6,4,.96);
-  --janela-fundo:#1a0905;
-  --galeria-fundo:radial-gradient(ellipse 70% 55% at 50% 45%,#401408,#0b0403 80%);
-  --miniatura-fundo:radial-gradient(circle at 50% 40%,#401408,#0b0403 75%);
-  --ficha-linha:rgba(255,90,30,.14);
-  --divisa:rgba(255,90,30,.12);
-}
-[data-tema="lava"] .fundo-tema{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='r'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .3 0 0 0 0 .25 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23r)'/%3E%3C/svg%3E") 0 0/180px 180px,radial-gradient(ellipse 90% 70% at 50% 60%,#1a0805,#080303 75%)}
-[data-tema="lava"] .fundo-tema::before{inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' fill='none' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M0 88L38 96L70 78L112 100L150 90L192 112L240 88M76 0L84 34L70 78M112 100L120 146L98 182L110 214L76 240M150 90L172 138L214 156L240 150M0 150L26 166L58 160L98 182M192 112L206 60L188 24L196 0M214 156L204 200L196 240M26 166L18 206L34 240M34 0L30 22L44 40' stroke='%23ff2200' stroke-opacity='.14' stroke-width='10'/%3E%3Cpath d='M0 88L38 96L70 78L112 100L150 90L192 112L240 88M76 0L84 34L70 78M112 100L120 146L98 182L110 214L76 240M150 90L172 138L214 156L240 150M0 150L26 166L58 160L98 182M192 112L206 60L188 24L196 0M214 156L204 200L196 240M26 166L18 206L34 240M34 0L30 22L44 40' stroke='%23ff3d00' stroke-opacity='.35' stroke-width='4'/%3E%3Cpath d='M0 88L38 96L70 78L112 100L150 90L192 112L240 88M76 0L84 34L70 78M112 100L120 146L98 182L110 214L76 240M150 90L172 138L214 156L240 150M0 150L26 166L58 160L98 182M192 112L206 60L188 24L196 0M214 156L204 200L196 240M26 166L18 206L34 240M34 0L30 22L44 40' stroke='%23ffb070' stroke-opacity='.7' stroke-width='1.4'/%3E%3C/svg%3E") 0 0/240px 240px;
-  -webkit-mask-image:radial-gradient(ellipse 85% 75% at 50% 60%,#000 30%,transparent 85%);mask-image:radial-gradient(ellipse 85% 75% at 50% 60%,#000 30%,transparent 85%);
-  animation:lava-pulsa 3.2s ease-in-out infinite alternate;will-change:opacity}
-[data-tema="lava"] .fundo-tema::after{inset:-25%;
-  background:radial-gradient(28% 22% at 30% 70%,rgba(255,60,0,.16),transparent 70%),radial-gradient(26% 20% at 72% 40%,rgba(220,20,0,.14),transparent 70%);
-  animation:lava-calor 16s ease-in-out infinite alternate;will-change:transform}
-@keyframes lava-pulsa{from{opacity:.3}to{opacity:.85}}
-@keyframes lava-calor{from{transform:translate3d(-4%,2%,0) scale(1)}to{transform:translate3d(4%,-3%,0) scale(1.1)}}
-[data-tema="lava"] .showroom h1,[data-tema="lava"] .h2,[data-tema="lava"] .painel h2{text-transform:uppercase;letter-spacing:0}
-
-/* ===================== 15. Laser ===================== */
-[data-tema="laser"]{
-  --fundo:#030203;
-  --superficie:rgba(10,6,8,.9);
-  --superficie-2:rgba(16,9,12,.88);
-  --superficie-3:rgba(26,12,16,.88);
-  --linha:rgba(255,40,55,.22);
-  --texto-2:#b3a6aa;
-  --acento:#ff1f2d;
-  --acento-claro:#ff4d58;
-  --acento-rgb:255,31,45;
-  --acento-claro-rgb:255,77,88;
-  --acento-escuro:#9c0a14;
-  --acento-meio:#d0101d;
-  --acento-fundo:#800812;
-  --link:#ff8a92;
-  --fonte-titulo:'Orbitron','Inter Tight',Arial,sans-serif;
-  --raio-k:.3;
-  --cartao-borda:rgba(255,40,55,.28);
-  --cartao-borda-forte:#ff1f2d;
-  --cartao-contorno:rgba(255,40,55,.16);
-  --cartao-sombra:0 0 28px -10px rgba(255,31,45,.55);
-  --nav-fundo:rgba(3,2,3,.9);
-  --nav-borda:rgba(255,40,55,.22);
-  --barra-fundo:rgba(6,3,5,.96);
-  --janela-fundo:#110709;
-  --galeria-fundo:radial-gradient(ellipse 70% 55% at 50% 45%,#3a0a12,#050203 80%);
-  --miniatura-fundo:radial-gradient(circle at 50% 40%,#3a0a12,#050203 75%);
-  --ficha-linha:rgba(255,40,55,.16);
-  --divisa:rgba(255,40,55,.14);
-}
-[data-tema="laser"] .fundo-tema{background:
-  linear-gradient(rgba(255,40,55,.035) 1px,transparent 1px) 0 0/100% 48px,
-  linear-gradient(90deg,rgba(255,40,55,.035) 1px,transparent 1px) 0 0/48px 100%,
-  radial-gradient(ellipse 80% 60% at 50% 50%,#12050a,#030203 75%)}
-[data-tema="laser"] .fundo-tema::before{top:-20%;bottom:-20%;left:-700px;right:-100px;
-  background:repeating-linear-gradient(115deg,transparent 0 200px,rgba(255,31,45,.08) 200px 213px,rgba(255,70,80,.9) 213px 215px,rgba(255,31,45,.08) 215px 228px,transparent 228px 480px);
-  animation:laser-ida 7s linear infinite;will-change:transform}
-[data-tema="laser"] .fundo-tema::after{top:-20%;bottom:-20%;left:-100px;right:-800px;opacity:.55;
-  background:repeating-linear-gradient(65deg,transparent 0 300px,rgba(255,31,45,.07) 300px 312px,rgba(255,90,100,.85) 312px 313.5px,rgba(255,31,45,.07) 313.5px 326px,transparent 326px 620px);
-  animation:laser-volta 11s linear infinite;will-change:transform}
-@keyframes laser-ida{from{transform:translate3d(0,0,0)}to{transform:translate3d(529.6px,0,0)}}
-@keyframes laser-volta{from{transform:translate3d(0,0,0)}to{transform:translate3d(-684.1px,0,0)}}
-[data-tema="laser"] .showroom h1,[data-tema="laser"] .h2,[data-tema="laser"] .painel h2{letter-spacing:0;text-shadow:0 0 18px rgba(255,31,45,.4)}
-[data-tema="laser"] .h2{font-size:clamp(28px,4.2vw,58px)}
-[data-tema="laser"] .showroom h1{font-size:clamp(30px,4.6vw,62px)}
-[data-tema="laser"] .painel h2{font-size:clamp(34px,4.8vw,68px)}
-/* a Orbitron é larga: no celular a frase da barra de baixo fica menor para o botão caber inteiro */
-[data-tema="laser"] .barra b{font-size:14px}
-
-/* ===================== 16. HUD Vermelho ===================== */
-[data-tema="hud"]{
-  --fundo:#040203;
-  --superficie:rgba(12,5,6,.9);
-  --superficie-2:rgba(18,7,9,.88);
-  --superficie-3:rgba(28,10,13,.88);
-  --linha:rgba(255,45,55,.2);
-  --texto-2:#b8a9ab;
-  --acento:#f01d2b;
-  --acento-claro:#ff4b55;
-  --acento-rgb:240,29,43;
-  --acento-claro-rgb:255,75,85;
-  --acento-escuro:#940a14;
-  --acento-meio:#c8121e;
-  --acento-fundo:#7c0811;
-  --link:#ff9aa0;
-  --fonte-titulo:'Oxanium','Inter Tight',Arial,sans-serif;
-  --raio-k:.25;
-  --cartao-borda:rgba(255,45,55,.26);
-  --cartao-borda-forte:rgba(255,75,85,.75);
-  --cartao-contorno:rgba(255,45,55,.14);
-  --cartao-sombra:0 18px 40px -26px rgba(255,30,40,.5);
-  --nav-fundo:rgba(4,2,3,.9);
-  --nav-borda:rgba(255,45,55,.2);
-  --barra-fundo:rgba(8,3,4,.96);
-  --janela-fundo:#120607;
-  --galeria-fundo:radial-gradient(ellipse 70% 55% at 50% 45%,#34090e,#060203 80%);
-  --miniatura-fundo:radial-gradient(circle at 50% 40%,#34090e,#060203 75%);
-  --ficha-linha:rgba(255,45,55,.16);
-  --divisa:rgba(255,45,55,.14);
-}
-[data-tema="hud"] .fundo-tema{background:
-  linear-gradient(rgba(255,45,55,.55),rgba(255,45,55,.55)) left 4% top 12%/56px 2px no-repeat,linear-gradient(rgba(255,45,55,.55),rgba(255,45,55,.55)) left 4% top 12%/2px 56px no-repeat,linear-gradient(rgba(255,45,55,.55),rgba(255,45,55,.55)) right 4% top 12%/56px 2px no-repeat,linear-gradient(rgba(255,45,55,.55),rgba(255,45,55,.55)) right 4% top 12%/2px 56px no-repeat,
-  linear-gradient(rgba(255,45,55,.55),rgba(255,45,55,.55)) left 4% bottom 6%/56px 2px no-repeat,linear-gradient(rgba(255,45,55,.55),rgba(255,45,55,.55)) left 4% bottom 6%/2px 56px no-repeat,linear-gradient(rgba(255,45,55,.55),rgba(255,45,55,.55)) right 4% bottom 6%/56px 2px no-repeat,linear-gradient(rgba(255,45,55,.55),rgba(255,45,55,.55)) right 4% bottom 6%/2px 56px no-repeat,
-  linear-gradient(90deg,transparent calc(50% - .5px),rgba(255,45,55,.14) 0 calc(50% + .5px),transparent 0),
-  linear-gradient(transparent calc(50% - .5px),rgba(255,45,55,.14) 0 calc(50% + .5px),transparent 0),
-  linear-gradient(rgba(255,45,55,.04) 1px,transparent 1px) 0 0/100% 32px,
-  linear-gradient(90deg,rgba(255,45,55,.04) 1px,transparent 1px) 0 0/32px 100%,
-  radial-gradient(ellipse 80% 70% at 50% 50%,#120507,#040203 75%)}
-[data-tema="hud"] .fundo-tema::before{left:50%;top:50%;width:150%;aspect-ratio:1;border-radius:50%;
-  background:
-    conic-gradient(from 0deg,transparent 0 290deg,rgba(255,40,50,.22) 357deg,rgba(255,110,120,.55) 359.5deg,transparent 360deg),
-    repeating-radial-gradient(circle,transparent 0 calc(6% - 1px),rgba(255,45,55,.16) calc(6% - 1px) 6%);
-  -webkit-mask-image:radial-gradient(circle,#000 25%,transparent 68%);mask-image:radial-gradient(circle,#000 25%,transparent 68%);
-  animation:hud-radar 7s linear infinite;will-change:transform}
-[data-tema="hud"] .fundo-tema::after{left:0;right:0;top:-10%;height:10%;
-  background:linear-gradient(180deg,transparent,rgba(255,45,55,.08) 75%,rgba(255,90,100,.45) 99%,transparent);
-  animation:hud-varre 5.5s linear infinite;will-change:transform}
-@keyframes hud-radar{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
-@keyframes hud-varre{to{transform:translate3d(0,1100%,0)}}
-[data-tema="hud"] .showroom h1,[data-tema="hud"] .h2,[data-tema="hud"] .painel h2{text-transform:uppercase;letter-spacing:.01em}
-
-/* ===================== 17. Código Vermelho ===================== */
-[data-tema="codigo"]{
-  --fundo:#020202;
-  --superficie:rgba(8,4,4,.92);
-  --superficie-2:rgba(14,6,6,.9);
-  --superficie-3:rgba(22,8,8,.9);
-  --linha:rgba(255,40,40,.2);
-  --texto-2:#b0a4a4;
-  --acento:#e8121b;
-  --acento-claro:#ff3b3b;
-  --acento-rgb:232,18,27;
-  --acento-claro-rgb:255,59,59;
-  --acento-escuro:#8e0a10;
-  --acento-meio:#c40e16;
-  --acento-fundo:#6f070c;
-  --link:#ff7b7b;
-  --fonte-titulo:'JetBrains Mono',ui-monospace,Consolas,monospace;
-  --raio-k:.2;
-  --cartao-borda:rgba(255,40,40,.24);
-  --cartao-borda-forte:rgba(255,59,59,.7);
-  --cartao-contorno:rgba(255,40,40,.12);
-  --cartao-sombra:0 0 26px -12px rgba(255,30,30,.5);
-  --nav-fundo:rgba(2,2,2,.92);
-  --nav-borda:rgba(255,40,40,.18);
-  --barra-fundo:rgba(5,3,3,.96);
-  --janela-fundo:#0e0606;
-  --galeria-fundo:radial-gradient(ellipse 70% 55% at 50% 45%,#2e0808,#040202 80%);
-  --miniatura-fundo:radial-gradient(circle at 50% 40%,#2e0808,#040202 75%);
-  --ficha-linha:rgba(255,40,40,.14);
-  --divisa:rgba(255,40,40,.12);
-}
-[data-tema="codigo"] .fundo-tema{background:repeating-linear-gradient(0deg,rgba(255,255,255,.02) 0 1px,transparent 1px 3px),#020202}
-[data-tema="codigo"] .fundo-tema::before{inset:0;z-index:1;background:radial-gradient(ellipse 75% 65% at 50% 45%,rgba(2,2,2,.1),rgba(2,2,2,.6))}
-[data-tema="codigo"] .showroom h1,[data-tema="codigo"] .h2,[data-tema="codigo"] .painel h2{letter-spacing:-.03em}
-[data-tema="codigo"] .h2{font-size:clamp(28px,4vw,56px)}
-[data-tema="codigo"] .showroom h1{font-size:clamp(30px,4.4vw,60px)}
-[data-tema="codigo"] .painel h2{font-size:clamp(34px,4.8vw,68px)}
-
-/* ===================== 18. Tempestade ===================== */
-[data-tema="tempestade"]{
-  --fundo:#050506;
-  --superficie:rgba(14,14,18,.88);
-  --superficie-2:rgba(20,20,26,.86);
-  --superficie-3:rgba(30,30,38,.86);
-  --linha:rgba(200,200,230,.14);
-  --texto-2:#a9abb6;
-  --acento:#e01e2a;
-  --acento-claro:#ff4650;
-  --acento-rgb:224,30,42;
-  --acento-claro-rgb:255,70,80;
-  --acento-escuro:#8c0f17;
-  --acento-meio:#b8151f;
-  --acento-fundo:#6e0c13;
-  --link:#ff8f96;
-  --fonte-titulo:'Saira Condensed','Inter Tight',Arial,sans-serif;
-  --raio-k:.6;
-  --cartao-borda:rgba(200,200,230,.16);
-  --cartao-borda-forte:rgba(255,70,80,.6);
-  --cartao-contorno:rgba(255,255,255,.06);
-  --cartao-sombra:0 24px 50px -30px rgba(0,0,0,.8);
-  --nav-fundo:rgba(6,6,8,.88);
-  --barra-fundo:rgba(10,10,13,.96);
-  --janela-fundo:#121217;
-  --galeria-fundo:radial-gradient(ellipse 70% 55% at 50% 45%,#23232c,#060608 80%);
-  --miniatura-fundo:radial-gradient(circle at 50% 40%,#23232c,#060608 75%);
-  --ficha-linha:rgba(200,200,230,.12);
-  --divisa:rgba(200,200,230,.1);
-}
-[data-tema="tempestade"] .fundo-tema{background:linear-gradient(180deg,#0d0e13,#050506 60%,#0a0405)}
-[data-tema="tempestade"] .fundo-tema::before{left:-30%;right:-30%;top:-15%;height:70%;
-  background:
-    radial-gradient(30% 40% at 20% 30%,rgba(70,70,86,.5),transparent 70%),
-    radial-gradient(34% 44% at 55% 20%,rgba(56,56,70,.55),transparent 70%),
-    radial-gradient(28% 36% at 82% 35%,rgba(66,62,78,.45),transparent 70%),
-    radial-gradient(40% 30% at 50% 70%,rgba(120,12,16,.2),transparent 70%);
-  animation:tempestade-nuvens 38s ease-in-out infinite alternate;will-change:transform}
-[data-tema="tempestade"] .fundo-tema::after{left:-30%;right:-30%;top:5%;height:60%;opacity:.7;
-  background:radial-gradient(26% 36% at 35% 40%,rgba(40,40,50,.6),transparent 70%),radial-gradient(30% 34% at 70% 55%,rgba(34,34,44,.55),transparent 70%);
-  animation:tempestade-nuvens 52s ease-in-out infinite alternate-reverse;will-change:transform}
-@keyframes tempestade-nuvens{from{transform:translate3d(-6%,0,0)}to{transform:translate3d(6%,2%,0)}}
-[data-tema="tempestade"] .showroom h1,[data-tema="tempestade"] .h2,[data-tema="tempestade"] .painel h2{text-transform:uppercase;letter-spacing:0}
-
-/* ===================== 19. Eclipse ===================== */
-[data-tema="eclipse"]{
-  --fundo:#020102;
-  --superficie:rgba(10,5,6,.86);
-  --superficie-2:rgba(16,8,9,.84);
-  --superficie-3:rgba(26,12,13,.84);
-  --linha:rgba(255,80,60,.16);
-  --texto-2:#b9aaa8;
-  --acento:#e3241b;
-  --acento-claro:#ff5240;
-  --acento-rgb:227,36,27;
-  --acento-claro-rgb:255,82,64;
-  --acento-escuro:#8e1510;
-  --acento-meio:#c01d16;
-  --acento-fundo:#701009;
-  --link:#ffab8f;
-  --fonte-titulo:'Syne','Inter Tight',Arial,sans-serif;
-  --raio-k:1.1;
-  --cartao-borda:rgba(255,80,60,.18);
-  --cartao-borda-forte:rgba(255,82,64,.55);
-  --cartao-contorno:rgba(255,80,60,.1);
-  --cartao-sombra:0 24px 60px -32px rgba(255,40,20,.55);
-  --nav-fundo:rgba(3,1,2,.86);
-  --barra-fundo:rgba(6,3,4,.96);
-  --janela-fundo:#100707;
-  --galeria-fundo:radial-gradient(ellipse 70% 55% at 50% 45%,#2f0d0a,#040102 80%);
-  --miniatura-fundo:radial-gradient(circle at 50% 40%,#2f0d0a,#040102 75%);
-  --ficha-linha:rgba(255,80,60,.14);
-  --divisa:rgba(255,80,60,.1);
-}
-[data-tema="eclipse"] .fundo-tema{background:
-  radial-gradient(circle,rgba(255,255,255,.7) 0 1px,transparent 1.6px) 0 0/113px 97px,
-  radial-gradient(circle,rgba(255,255,255,.4) 0 .8px,transparent 1.3px) 41px 23px/71px 83px,
-  radial-gradient(circle,rgba(255,190,170,.55) 0 1px,transparent 1.6px) 17px 61px/157px 139px,
-  radial-gradient(ellipse 70% 60% at 50% 42%,#1a0506,#020102 70%)}
-[data-tema="eclipse"] .fundo-tema::before{left:50%;top:6%;height:72%;aspect-ratio:1;border-radius:50%;
-  background:repeating-conic-gradient(from 0deg,rgba(255,70,40,.16) 0 1.5deg,transparent 1.5deg 7deg);
-  -webkit-mask-image:radial-gradient(circle closest-side,transparent 52%,#000 58%,transparent 100%);mask-image:radial-gradient(circle closest-side,transparent 52%,#000 58%,transparent 100%);
-  animation:eclipse-gira 90s linear infinite;will-change:transform}
-[data-tema="eclipse"] .fundo-tema::after{left:50%;top:19%;height:46%;aspect-ratio:1;
-  background:radial-gradient(circle closest-side,#000 0 70%,rgba(255,215,190,.95) 71.5%,rgba(255,70,35,.9) 73.5%,rgba(225,25,15,.4) 79%,rgba(160,10,10,.14) 88%,transparent 100%);
-  animation:eclipse-pulsa 6s ease-in-out infinite alternate;will-change:transform,opacity}
-@keyframes eclipse-gira{from{transform:translateX(-50%) rotate(0deg)}to{transform:translateX(-50%) rotate(360deg)}}
-@keyframes eclipse-pulsa{from{transform:translateX(-50%) scale(1);opacity:.85}to{transform:translateX(-50%) scale(1.035);opacity:1}}
-[data-tema="eclipse"] .showroom h1,[data-tema="eclipse"] .h2,[data-tema="eclipse"] .painel h2{letter-spacing:-.03em}
-/* a Syne é larga: nomes dos modelos um pouco menores para "Doska DSK-7" caber numa linha */
-[data-tema="eclipse"] .modelo b{font-size:clamp(17px,1.65vw,23px);letter-spacing:-.04em}
-/* no celular, "mensagem." não cabia no quadro final com a Syne */
-@media (max-width:520px){[data-tema="eclipse"] .final .h2{font-size:28px!important;letter-spacing:-.045em}}
-
-/* ===================== 20. Velocidade ===================== */
-[data-tema="velocidade"]{
-  --fundo:#040304;
-  --superficie:rgba(12,7,8,.88);
-  --superficie-2:rgba(18,9,11,.86);
-  --superficie-3:rgba(28,12,15,.86);
-  --linha:rgba(255,50,50,.18);
-  --texto-2:#b6a8aa;
-  --acento:#ef1c24;
-  --acento-claro:#ff4a4f;
-  --acento-rgb:239,28,36;
-  --acento-claro-rgb:255,74,79;
-  --acento-escuro:#900d12;
-  --acento-meio:#c8131a;
-  --acento-fundo:#760a0f;
-  --link:#ff9b9e;
-  --fonte-titulo:'Saira','Inter Tight',Arial,sans-serif;
-  --raio-k:.5;
-  --cartao-borda:rgba(255,50,50,.2);
-  --cartao-borda-forte:rgba(255,74,79,.65);
-  --cartao-contorno:rgba(255,50,50,.1);
-  --cartao-sombra:0 20px 46px -28px rgba(255,30,30,.55);
-  --nav-fundo:rgba(4,3,4,.9);
-  --barra-fundo:rgba(8,5,6,.96);
-  --janela-fundo:#120809;
-  --galeria-fundo:radial-gradient(ellipse 70% 55% at 50% 45%,#350b0e,#050304 80%);
-  --miniatura-fundo:radial-gradient(circle at 50% 40%,#350b0e,#050304 75%);
-  --ficha-linha:rgba(255,50,50,.14);
-  --divisa:rgba(255,50,50,.12);
-}
-[data-tema="velocidade"] .fundo-tema{background:linear-gradient(180deg,#040304 0%,#0d0506 42%,#1a0608 50%,#0d0506 58%,#040304 100%)}
-[data-tema="velocidade"] .fundo-tema::before{left:-10%;right:-10%;top:30%;height:40%;
-  background:radial-gradient(ellipse 60% 50% at 50% 50%,rgba(255,30,30,.16),transparent 70%);
-  animation:velocidade-brilho 2.8s ease-in-out infinite alternate;will-change:opacity}
-[data-tema="velocidade"] .fundo-tema::after{inset:0;z-index:1;background:linear-gradient(90deg,rgba(4,3,4,.7),transparent 18% 82%,rgba(4,3,4,.7))}
-@keyframes velocidade-brilho{from{opacity:.6}to{opacity:1}}
-[data-tema="velocidade"] .showroom h1,[data-tema="velocidade"] .h2,[data-tema="velocidade"] .painel h2{text-transform:uppercase;font-style:italic;letter-spacing:-.01em}
-
-/* ===================== 21. Fogo Azul ===================== */
-[data-tema="fogo-azul"]{
-  --fundo:#01040a;
-  --superficie:rgba(4,12,26,.86);
-  --superficie-2:rgba(6,16,34,.84);
-  --superficie-3:rgba(10,24,50,.84);
-  --linha:rgba(80,160,255,.2);
-  --texto-2:#a3b2c8;
-  --acento:#1f6bff;
-  --acento-claro:#4da3ff;
-  --acento-rgb:31,107,255;
-  --acento-claro-rgb:77,163,255;
-  --acento-escuro:#0f3fa8;
-  --acento-meio:#1a55d8;
-  --acento-fundo:#0c348c;
-  --link:#8fd0ff;
-  --fonte-titulo:'Kanit','Inter Tight',Arial,sans-serif;
-  --raio-k:.9;
-  --cartao-borda:rgba(80,160,255,.22);
-  --cartao-borda-forte:rgba(77,163,255,.6);
-  --cartao-contorno:rgba(80,160,255,.12);
-  --cartao-sombra:0 24px 50px -28px rgba(30,110,255,.55);
-  --nav-fundo:rgba(1,4,10,.88);
-  --nav-borda:rgba(80,160,255,.16);
-  --barra-fundo:rgba(3,8,18,.96);
-  --janela-fundo:#071226;
-  --galeria-fundo:radial-gradient(ellipse 70% 55% at 50% 45%,#0c2a5c,#020610 80%);
-  --miniatura-fundo:radial-gradient(circle at 50% 40%,#0c2a5c,#020610 75%);
-  --ficha-linha:rgba(80,160,255,.14);
-  --divisa:rgba(80,160,255,.12);
-}
-[data-tema="fogo-azul"] .fundo-tema{background:linear-gradient(180deg,#01030a 35%,#03102a 80%,#061a44)}
-[data-tema="fogo-azul"] .fundo-tema::before{left:-10%;right:-10%;bottom:-18%;height:55%;
-  background:radial-gradient(50% 60% at 50% 100%,rgba(40,120,255,.5),rgba(30,50,220,.2) 50%,transparent 75%);
-  transform-origin:50% 100%;animation:fogo-pulsa 1.6s ease-in-out infinite alternate;will-change:transform,opacity}
-[data-tema="fogo-azul"] .fundo-tema::after{inset:0;background:radial-gradient(ellipse 90% 70% at 50% 35%,transparent 45%,rgba(0,0,0,.55))}
-[data-tema="fogo-azul"] .showroom h1,[data-tema="fogo-azul"] .h2,[data-tema="fogo-azul"] .painel h2{text-shadow:0 0 26px rgba(40,120,255,.35)}
-
-/* ===================== 22. Holograma ===================== */
-[data-tema="holograma"]{
-  --fundo:#010708;
-  --superficie:rgba(3,18,20,.88);
-  --superficie-2:rgba(4,24,27,.86);
-  --superficie-3:rgba(6,34,38,.86);
-  --linha:rgba(0,230,240,.22);
-  --texto-2:#9fc0c3;
-  --acento:#13dfe9;
-  --acento-claro:#5ff6ff;
-  --acento-rgb:19,223,233;
-  --acento-claro-rgb:95,246,255;
-  --acento-escuro:#0a7f86;
-  --acento-meio:#0fb3bc;
-  --acento-fundo:#086a70;
-  --sobre-acento:#001b1e;
-  --sobre-acento-texto:#001b1e;
-  --link:#5ff6ff;
-  --fonte-titulo:'Sarpanch','Inter Tight',Arial,sans-serif;
-  --raio-k:.3;
-  --cartao-borda:rgba(0,230,240,.26);
-  --cartao-borda-forte:#2ff0fa;
-  --cartao-contorno:rgba(0,230,240,.14);
-  --cartao-sombra:0 0 30px -12px rgba(0,230,240,.5);
-  --novo-fundo:#001b1e;
-  --novo-texto:#5ff6ff;
-  --pilula-clara-fundo:#001b1e;
-  --pilula-clara-texto:#5ff6ff;
-  --nav-fundo:rgba(1,7,8,.9);
-  --nav-borda:rgba(0,230,240,.2);
-  --barra-fundo:rgba(2,12,14,.96);
-  --janela-fundo:#04191b;
-  --galeria-fundo:radial-gradient(ellipse 70% 55% at 50% 45%,#0a3a3e,#010809 80%);
-  --miniatura-fundo:radial-gradient(circle at 50% 40%,#0a3a3e,#010809 75%);
-  --ficha-linha:rgba(0,230,240,.14);
-  --divisa:rgba(0,230,240,.14);
-}
-[data-tema="holograma"] .fundo-tema{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' fill='none' stroke='%2313dfe9' stroke-opacity='.16' stroke-width='1'%3E%3Cpath d='M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100'/%3E%3C/svg%3E") 0 0/56px 100px,radial-gradient(ellipse 80% 70% at 50% 45%,#03181b,#010708 75%)}
-[data-tema="holograma"] .fundo-tema::before{left:0;right:0;top:-18%;height:18%;
-  background:linear-gradient(180deg,transparent,rgba(19,223,233,.07) 60%,rgba(95,246,255,.35) 98%,transparent);
-  animation:holo-varre 6.5s linear infinite;will-change:transform}
-[data-tema="holograma"] .fundo-tema::after{left:50%;bottom:-16%;width:120%;height:42%;border-radius:50%;
-  background:repeating-radial-gradient(ellipse at 50% 50%,transparent 0 16px,rgba(19,223,233,.2) 16px 18px);
-  -webkit-mask-image:radial-gradient(ellipse closest-side,#000 20%,transparent 100%);mask-image:radial-gradient(ellipse closest-side,#000 20%,transparent 100%);
-  animation:holo-pulsa 4s ease-in-out infinite alternate;will-change:transform,opacity}
-@keyframes holo-varre{to{transform:translate3d(0,660%,0)}}
-@keyframes holo-pulsa{from{transform:translateX(-50%) scale(.96);opacity:.55}to{transform:translateX(-50%) scale(1.04);opacity:1}}
-[data-tema="holograma"] .carne h2 span{background:#001b1e;color:#5ff6ff}
-[data-tema="holograma"] .showroom h1,[data-tema="holograma"] .h2,[data-tema="holograma"] .painel h2{text-transform:uppercase;letter-spacing:.01em;text-shadow:0 0 22px rgba(19,223,233,.3)}
-
-/* sem animação para quem pediu menos movimento */
+/* sem animação para quem pediu menos movimento: o fundo fica parado no primeiro quadro */
 @media (prefers-reduced-motion:reduce){
-  .fundo-tema::before,.fundo-tema::after{animation:none!important}
+  .fundo-tema canvas{animation:none}
 }
