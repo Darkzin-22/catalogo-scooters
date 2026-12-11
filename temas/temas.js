@@ -1,5 +1,6 @@
-/* Os 12 visuais do site: lista, troca de visual e os efeitos animados desenhados em canvas
-   (partículas, estrelas, brasas, bolhas, poeira dourada e circuitos). As cores e o resto do fundo estão no temas.css.
+/* Os 22 visuais do site: lista, troca de visual e os efeitos animados desenhados em canvas
+   (partículas, estrelas, brasas, bolhas, poeira dourada, circuitos, fogo, chuva de código, rastros de luz e tempestade).
+   As cores e o resto do fundo estão no temas.css.
    No site: Temas.inicial() no <head> aplica o visual guardado no aparelho (ou ?tema=id para ver sem salvar). */
 (function (raiz) {
   const lista = [
@@ -14,6 +15,16 @@
     { id: 'ouro', nome: 'Ouro Black', descricao: 'Preto e dourado, brilho de joia passando, poeira dourada e títulos elegantes.', cor: '#060504', fonte: 'Playfair+Display:wght@600;700;800;900' },
     { id: 'eletrico', nome: 'Elétrico', descricao: 'Verde-limão com circuitos acendendo e pequenos raios.', cor: '#040704', fonte: 'Chakra+Petch:wght@500;600;700' },
     { id: 'synthwave', nome: 'Synthwave', descricao: 'Pôr do sol retrô roxo e rosa, sol listrado e grade no chão.', cor: '#13002e', fonte: 'Exo+2:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800;1,900' },
+    { id: 'inferno', nome: 'Inferno', descricao: 'Preto com chamas vermelhas subindo do pé da tela, faíscas e brilho de fogo.', cor: '#070302', fonte: 'Teko:wght@500;600;700' },
+    { id: 'lava', nome: 'Lava', descricao: 'Rocha preta com rachaduras de lava vermelha pulsando e calor se mexendo.', cor: '#080303', fonte: 'Antonio:wght@500;600;700' },
+    { id: 'laser', nome: 'Laser', descricao: 'Preto futurista com feixes de laser vermelho cruzando a tela.', cor: '#030203', fonte: 'Orbitron:wght@500;600;700;800;900' },
+    { id: 'hud', nome: 'HUD Vermelho', descricao: 'Tela de nave: radar vermelho girando, anéis, mira, grade fina e linha de varredura.', cor: '#040203', fonte: 'Oxanium:wght@500;600;700;800' },
+    { id: 'codigo', nome: 'Código Vermelho', descricao: 'Chuva de código vermelho caindo no fundo preto, estilo hacker.', cor: '#020202', fonte: 'JetBrains+Mono:wght@500;600;700;800' },
+    { id: 'tempestade', nome: 'Tempestade', descricao: 'Nuvens escuras, chuva fina e raios vermelhos iluminando o céu.', cor: '#050506', fonte: 'Saira+Condensed:wght@500;600;700;800;900' },
+    { id: 'eclipse', nome: 'Eclipse', descricao: 'Eclipse com coroa vermelha brilhando no alto, raios de luz girando e estrelas.', cor: '#020102', fonte: 'Syne:wght@500;600;700;800' },
+    { id: 'velocidade', nome: 'Velocidade', descricao: 'Rastros de luz vermelha passando rápido, como faróis numa estrada à noite.', cor: '#040304', fonte: 'Saira:ital,wght@1,500;1,600;1,700;1,800;1,900' },
+    { id: 'fogo-azul', nome: 'Fogo Azul', descricao: 'Chamas azuis subindo no fundo escuro, com faíscas claras.', cor: '#01040a', fonte: 'Kanit:wght@500;600;700;800' },
+    { id: 'holograma', nome: 'Holograma', descricao: 'Grade hexagonal ciano, anéis de projeção e varredura de holograma.', cor: '#010708', fonte: 'Sarpanch:wght@500;600;700;800' },
     { id: 'claro', nome: 'Claro Premium', descricao: 'Fundo claro com sombras suaves, estilo vitrine de loja de tecnologia, detalhes em vermelho.', cor: '#f5f5f7' }
   ];
   const porId = Object.fromEntries(lista.map(t => [t.id, t]));
@@ -51,6 +62,72 @@
     g.fillRect(0, 0, 64, 64);
     brilhos.set(cor, c);
     return c;
+  }
+
+  /* traço de luz com a ponta forte à esquerda e a cauda sumindo à direita (rastros do visual Velocidade) */
+  const tracos = new Map();
+  function traco(cor) {
+    if (tracos.has(cor)) return tracos.get(cor);
+    const c = document.createElement('canvas');
+    c.width = 256; c.height = 8;
+    const g = c.getContext('2d');
+    const l = g.createLinearGradient(0, 0, 256, 0);
+    l.addColorStop(0, `rgba(${cor},1)`);
+    l.addColorStop(0.12, `rgba(${cor},.7)`);
+    l.addColorStop(1, `rgba(${cor},0)`);
+    g.fillStyle = l;
+    g.fillRect(0, 2, 256, 4);
+    g.globalAlpha = 0.35;
+    g.fillRect(0, 0, 256, 8);
+    tracos.set(cor, c);
+    return c;
+  }
+
+  /* fogo: chamas que nascem no pé da tela, sobem, mudam de cor e somem; faíscas sobem mais rápido.
+     As medidas acompanham a altura da tela, para a miniatura do painel ficar igual ao site. */
+  function fogo(cores) {
+    return {
+      cria(w, h, f) {
+        const base = Math.min(h, 1000);
+        const chama = (vida = 0) => {
+          const p = { x: sorteia(-30, w + 30), y: h + sorteia(0.02, 0.05) * base, r: sorteia(0.02, 0.045) * base, vy: sorteia(0.002, 0.0045) * base, dura: sorteia(55, 115), vida };
+          p.y -= p.vy * p.dura * vida;
+          return p;
+        };
+        const faisca = (y) => ({ x: sorteia(0, w), y: y ?? h + sorteia(0, 0.04) * base, r: sorteia(0.0012, 0.003) * base, vy: sorteia(0.0015, 0.0038) * base, fase: sorteia(0, 6.3) });
+        const n = Math.round(Math.max(60, Math.min(220, w / 6)) * f);
+        return {
+          chama, faisca,
+          chamas: Array.from({ length: n }, () => chama(Math.random())),
+          faiscas: Array.from({ length: Math.round(n / 4) }, () => faisca(sorteia(h * 0.3, h)))
+        };
+      },
+      passo(ctx, e, w, h, dt, t) {
+        ctx.globalCompositeOperation = 'lighter';
+        for (const p of e.chamas) {
+          p.vida += dt / p.dura;
+          p.y -= p.vy * dt;
+          /* o balanço depende da posição: chamas vizinhas se mexem juntas e formam línguas de fogo */
+          p.x += Math.sin(t / 420 + p.x * 0.012) * 0.7 * p.vida * dt;
+          if (p.vida >= 1) Object.assign(p, e.chama());
+          const v = p.vida;
+          ctx.globalAlpha = Math.pow(Math.max(0, 1 - v), 0.8) * 0.6;
+          const s = p.r * (3.2 - v * 2.2) * 2;
+          ctx.drawImage(brilho(v < 0.25 ? cores.centro : v < 0.6 ? cores.meio : cores.borda), p.x - s / 2, p.y - s / 2, s, s);
+        }
+        for (const p of e.faiscas) {
+          p.y -= p.vy * dt;
+          p.x += Math.sin(t / 260 + p.fase) * 0.7 * dt;
+          if (p.y < h * 0.2) Object.assign(p, e.faisca());
+          const sobe = Math.min(1, (h - p.y) / (h * 0.8));
+          ctx.globalAlpha = Math.max(0, (1 - sobe) * (0.55 + 0.45 * Math.sin(t / 90 + p.fase)));
+          const s = p.r * 5;
+          ctx.drawImage(brilho(cores.faisca), p.x - s / 2, p.y - s / 2, s, s);
+        }
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.globalAlpha = 1;
+      }
+    };
   }
 
   function motor(canvas, efeito) {
@@ -273,6 +350,118 @@
           ctx.drawImage(img, f[0] - 20, f[1] - 20, 40, 40);
           ctx.globalAlpha = 1;
         }
+      }
+    },
+
+    inferno: fogo({ centro: '255,214,120', meio: '255,110,20', borda: '215,28,8', faisca: '255,170,70' }),
+    'fogo-azul': fogo({ centro: '200,240,255', meio: '60,150,255', borda: '40,60,215', faisca: '130,205,255' }),
+
+    /* chuva de código: cada coluna desce com um rastro de letras que vai apagando; a primeira letra é mais clara */
+    codigo: {
+      cria(w, h, f) {
+        const tam = w < 600 ? 13 : 16;
+        const linhas = Math.ceil(h / tam) + 1;
+        const simbolos = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホ0123456789ABCDEF<>/{}[]=+*#$';
+        const letra = () => simbolos[Math.floor(Math.random() * simbolos.length)];
+        const coluna = (x, espalha) => ({ x, y: espalha ? sorteia(-linhas * 0.5, linhas) : -sorteia(1, linhas * 0.5), vel: sorteia(0.12, 0.36), len: Math.floor(sorteia(8, 24)), letras: Array.from({ length: 32 }, letra) });
+        const colunas = [];
+        for (let x = 3, i = 0; x < w; x += tam + 3, i++) if (f === 1 || i % 2 === 0) colunas.push(coluna(x, true));
+        return { tam, linhas, letra, coluna, colunas };
+      },
+      passo(ctx, e, w, h, dt) {
+        ctx.font = `${e.tam}px 'JetBrains Mono',ui-monospace,Consolas,monospace`;
+        ctx.textBaseline = 'top';
+        for (const c of e.colunas) {
+          c.y += c.vel * dt;
+          if (Math.random() < 0.05 * dt) c.letras[Math.floor(Math.random() * c.letras.length)] = e.letra();
+          const cabeca = Math.floor(c.y);
+          ctx.fillStyle = '#ff2a2a';
+          for (let k = 1; k < c.len; k++) {
+            const linha = cabeca - k;
+            if (linha < 0 || linha > e.linhas) continue;
+            ctx.globalAlpha = (1 - k / c.len) * 0.75;
+            ctx.fillText(c.letras[linha % c.letras.length], c.x, linha * e.tam);
+          }
+          if (cabeca >= 0 && cabeca <= e.linhas) {
+            ctx.globalAlpha = 0.85;
+            ctx.fillStyle = '#ffd0d0';
+            ctx.fillText(c.letras[cabeca % c.letras.length], c.x, cabeca * e.tam);
+          }
+          if (cabeca - c.len > e.linhas) Object.assign(c, e.coluna(c.x, false));
+        }
+        ctx.globalAlpha = 1;
+      }
+    },
+
+    /* rastros de luz correndo da direita para a esquerda, mais juntos no meio da tela (como uma estrada vista de lado) */
+    velocidade: {
+      cria(w, h, f) {
+        const cores = ['255,40,40', '255,40,40', '255,40,40', '255,95,60', '255,235,235'];
+        const rastro = (x) => ({
+          x: x ?? w + sorteia(0, w * 0.4),
+          y: h * 0.5 + (Math.random() < 0.5 ? -1 : 1) * Math.pow(Math.random(), 1.7) * h * 0.55,
+          len: sorteia(0.06, 0.24) * w, esp: sorteia(1, 3), vel: sorteia(0.008, 0.022) * w,
+          cor: cores[Math.floor(Math.random() * cores.length)]
+        });
+        return { rastro, rs: Array.from({ length: Math.round(64 * f) }, () => rastro(sorteia(-w * 0.2, w))) };
+      },
+      passo(ctx, e, w, h, dt) {
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.globalAlpha = 0.6;
+        for (const r of e.rs) {
+          r.x -= r.vel * dt;
+          if (r.x + r.len < 0) Object.assign(r, e.rastro());
+          ctx.drawImage(traco(r.cor), r.x, r.y - r.esp, r.len, r.esp * 2);
+        }
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.globalAlpha = 1;
+      }
+    },
+
+    /* chuva fina caindo inclinada e, de vez em quando, um raio vermelho com galho e clarão */
+    tempestade: {
+      cria(w, h, f) {
+        const gota = (y) => ({ x: sorteia(-w * 0.2, w), y: y ?? -sorteia(0, h * 0.3), vel: sorteia(0.012, 0.02) * h, len: sorteia(0.012, 0.03) * h });
+        return { gota, gotas: Array.from({ length: Math.round(Math.max(40, Math.min(160, w / 8)) * f) }, () => gota(sorteia(0, h))), atual: null, proximo: sorteia(1200, 3000) };
+      },
+      faz(w, h) {
+        const passo = h / 22;
+        let x = sorteia(w * 0.1, w * 0.9), y = 0;
+        const fim = sorteia(h * 0.45, h * 0.8), pts = [[x, y]];
+        while (y < fim) { x += sorteia(-0.8, 0.8) * passo; y += passo * sorteia(0.6, 1.2); pts.push([x, y]); }
+        const i = 2 + Math.floor(Math.random() * Math.max(1, pts.length - 4));
+        const galho = [pts[i]], dir = Math.random() < 0.5 ? -1 : 1;
+        let [gx, gy] = pts[i];
+        for (let k = 0; k < 5; k++) { gx += dir * sorteia(0.3, 1) * passo; gy += passo * sorteia(0.5, 1); galho.push([gx, gy]); }
+        return { pts, galho };
+      },
+      passo(ctx, e, w, h, dt, t) {
+        ctx.strokeStyle = 'rgba(200,205,220,.22)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        for (const g of e.gotas) {
+          g.y += g.vel * dt; g.x += g.vel * 0.25 * dt;
+          if (g.y > h) Object.assign(g, e.gota());
+          ctx.moveTo(g.x, g.y); ctx.lineTo(g.x - g.len * 0.25, g.y - g.len);
+        }
+        ctx.stroke();
+        if (!dt) return;
+        if (!e.atual && t > e.proximo) e.atual = { ...this.faz(w, h), ini: t };
+        const r = e.atual;
+        if (!r) return;
+        const p = (t - r.ini) / 420;
+        if (p >= 1) { e.atual = null; e.proximo = t + sorteia(2500, 6500); return; }
+        const forca = p < 0.15 || (p > 0.3 && p < 0.45) ? 1 : 0.35 * (1 - p);
+        ctx.globalAlpha = 0.12 * forca;
+        ctx.fillStyle = '#ff2a2a';
+        ctx.fillRect(0, 0, w, h);
+        ctx.globalAlpha = forca;
+        const linha = (pts) => { ctx.beginPath(); pts.forEach((q, j) => (j ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]))); ctx.stroke(); };
+        for (const [larg, cor] of [[7, 'rgba(255,40,40,.3)'], [2.4, '#ff4a4a'], [1, '#fff']]) {
+          ctx.lineWidth = larg; ctx.strokeStyle = cor;
+          linha(r.pts); linha(r.galho);
+        }
+        ctx.globalAlpha = 1;
       }
     }
   };

@@ -1,4 +1,4 @@
-/* Os 12 visuais do site. Cada visual muda só a aparência: cores, letras dos títulos, cartões e o fundo animado.
+/* Os 22 visuais do site. Cada visual muda só a aparência: cores, letras dos títulos, cartões e o fundo animado.
    As regras valem para qualquer elemento com data-tema (o painel usa isso nas miniaturas), não só para a página.
    Sem data-tema, vale o Showroom Preto (o visual original). */
 
@@ -534,6 +534,451 @@ html[data-tema]:not([data-tema="showroom"]){background:var(--fundo)}
 [data-tema="claro"] .sw{box-shadow:inset 0 0 0 1px rgba(0,0,0,.18),inset 0 -6px 10px rgba(0,0,0,.15)}
 [data-tema="claro"] .m-cores i{box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
 [data-tema="claro"] .copiar{color:var(--texto)}
+
+/* ======================================================================
+   Visuais 13 a 22 (a maioria preto e vermelho; Fogo Azul e Holograma em outras cores)
+   ====================================================================== */
+
+/* ===================== 13. Inferno ===================== */
+[data-tema="inferno"]{
+  --fundo:#070302;
+  --superficie:rgba(18,7,4,.88);
+  --superficie-2:rgba(26,10,6,.86);
+  --superficie-3:rgba(38,14,8,.86);
+  --linha:rgba(255,90,40,.2);
+  --texto-2:#c8aea5;
+  --acento:#e3170a;
+  --acento-claro:#ff4d1f;
+  --acento-rgb:227,23,10;
+  --acento-claro-rgb:255,77,31;
+  --acento-escuro:#8f0e05;
+  --acento-meio:#c2140a;
+  --acento-fundo:#7a0c04;
+  --link:#ffb05c;
+  --fonte-titulo:'Teko','Inter Tight',Arial,sans-serif;
+  --raio-k:.5;
+  --cartao-borda:rgba(255,90,40,.22);
+  --cartao-borda-forte:rgba(255,110,50,.65);
+  --cartao-contorno:rgba(255,90,40,.12);
+  --cartao-sombra:0 24px 50px -28px rgba(255,50,0,.55);
+  --nav-fundo:rgba(8,3,2,.9);
+  --nav-borda:rgba(255,90,40,.18);
+  --barra-fundo:rgba(12,4,3,.96);
+  --janela-fundo:#170806;
+  --galeria-fundo:radial-gradient(ellipse 70% 55% at 50% 45%,#3d120a,#0a0302 80%);
+  --miniatura-fundo:radial-gradient(circle at 50% 40%,#3d120a,#0a0302 75%);
+  --ficha-linha:rgba(255,90,40,.14);
+  --divisa:rgba(255,90,40,.12);
+}
+[data-tema="inferno"] .fundo-tema{background:linear-gradient(180deg,#050202 35%,#160503 80%,#2a0702)}
+[data-tema="inferno"] .fundo-tema::before{left:-10%;right:-10%;bottom:-18%;height:55%;
+  background:radial-gradient(50% 60% at 50% 100%,rgba(255,70,0,.55),rgba(210,20,0,.22) 50%,transparent 75%);
+  transform-origin:50% 100%;animation:fogo-pulsa 1.4s ease-in-out infinite alternate;will-change:transform,opacity}
+[data-tema="inferno"] .fundo-tema::after{inset:0;background:radial-gradient(ellipse 90% 70% at 50% 35%,transparent 45%,rgba(0,0,0,.55))}
+@keyframes fogo-pulsa{0%{transform:scale(1,1);opacity:.8}40%{opacity:1}100%{transform:scale(1.05,1.15);opacity:.9}}
+[data-tema="inferno"] .showroom h1,[data-tema="inferno"] .h2,[data-tema="inferno"] .painel h2{text-transform:uppercase;letter-spacing:.01em;text-shadow:0 0 26px rgba(255,60,0,.35)}
+
+/* ===================== 14. Lava ===================== */
+[data-tema="lava"]{
+  --fundo:#080303;
+  --superficie:rgba(20,8,6,.9);
+  --superficie-2:rgba(28,11,8,.88);
+  --superficie-3:rgba(40,15,10,.88);
+  --linha:rgba(255,80,20,.2);
+  --texto-2:#c4aaa0;
+  --acento:#e2240b;
+  --acento-claro:#ff5a1f;
+  --acento-rgb:226,36,11;
+  --acento-claro-rgb:255,90,31;
+  --acento-escuro:#8a1505;
+  --acento-meio:#b81c08;
+  --acento-fundo:#6e1003;
+  --link:#ffa04d;
+  --fonte-titulo:'Antonio','Inter Tight',Arial,sans-serif;
+  --raio-k:.45;
+  --cartao-borda:rgba(255,90,30,.22);
+  --cartao-borda-forte:rgba(255,110,40,.6);
+  --cartao-contorno:rgba(255,90,30,.1);
+  --cartao-sombra:0 24px 50px -30px rgba(255,60,0,.5);
+  --nav-fundo:rgba(9,4,3,.9);
+  --nav-borda:rgba(255,90,30,.16);
+  --barra-fundo:rgba(14,6,4,.96);
+  --janela-fundo:#1a0905;
+  --galeria-fundo:radial-gradient(ellipse 70% 55% at 50% 45%,#401408,#0b0403 80%);
+  --miniatura-fundo:radial-gradient(circle at 50% 40%,#401408,#0b0403 75%);
+  --ficha-linha:rgba(255,90,30,.14);
+  --divisa:rgba(255,90,30,.12);
+}
+[data-tema="lava"] .fundo-tema{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='r'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .3 0 0 0 0 .25 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23r)'/%3E%3C/svg%3E") 0 0/180px 180px,radial-gradient(ellipse 90% 70% at 50% 60%,#1a0805,#080303 75%)}
+[data-tema="lava"] .fundo-tema::before{inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' fill='none' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M0 88L38 96L70 78L112 100L150 90L192 112L240 88M76 0L84 34L70 78M112 100L120 146L98 182L110 214L76 240M150 90L172 138L214 156L240 150M0 150L26 166L58 160L98 182M192 112L206 60L188 24L196 0M214 156L204 200L196 240M26 166L18 206L34 240M34 0L30 22L44 40' stroke='%23ff2200' stroke-opacity='.14' stroke-width='10'/%3E%3Cpath d='M0 88L38 96L70 78L112 100L150 90L192 112L240 88M76 0L84 34L70 78M112 100L120 146L98 182L110 214L76 240M150 90L172 138L214 156L240 150M0 150L26 166L58 160L98 182M192 112L206 60L188 24L196 0M214 156L204 200L196 240M26 166L18 206L34 240M34 0L30 22L44 40' stroke='%23ff3d00' stroke-opacity='.35' stroke-width='4'/%3E%3Cpath d='M0 88L38 96L70 78L112 100L150 90L192 112L240 88M76 0L84 34L70 78M112 100L120 146L98 182L110 214L76 240M150 90L172 138L214 156L240 150M0 150L26 166L58 160L98 182M192 112L206 60L188 24L196 0M214 156L204 200L196 240M26 166L18 206L34 240M34 0L30 22L44 40' stroke='%23ffb070' stroke-opacity='.7' stroke-width='1.4'/%3E%3C/svg%3E") 0 0/240px 240px;
+  -webkit-mask-image:radial-gradient(ellipse 85% 75% at 50% 60%,#000 30%,transparent 85%);mask-image:radial-gradient(ellipse 85% 75% at 50% 60%,#000 30%,transparent 85%);
+  animation:lava-pulsa 3.2s ease-in-out infinite alternate;will-change:opacity}
+[data-tema="lava"] .fundo-tema::after{inset:-25%;
+  background:radial-gradient(28% 22% at 30% 70%,rgba(255,60,0,.16),transparent 70%),radial-gradient(26% 20% at 72% 40%,rgba(220,20,0,.14),transparent 70%);
+  animation:lava-calor 16s ease-in-out infinite alternate;will-change:transform}
+@keyframes lava-pulsa{from{opacity:.3}to{opacity:.85}}
+@keyframes lava-calor{from{transform:translate3d(-4%,2%,0) scale(1)}to{transform:translate3d(4%,-3%,0) scale(1.1)}}
+[data-tema="lava"] .showroom h1,[data-tema="lava"] .h2,[data-tema="lava"] .painel h2{text-transform:uppercase;letter-spacing:0}
+
+/* ===================== 15. Laser ===================== */
+[data-tema="laser"]{
+  --fundo:#030203;
+  --superficie:rgba(10,6,8,.9);
+  --superficie-2:rgba(16,9,12,.88);
+  --superficie-3:rgba(26,12,16,.88);
+  --linha:rgba(255,40,55,.22);
+  --texto-2:#b3a6aa;
+  --acento:#ff1f2d;
+  --acento-claro:#ff4d58;
+  --acento-rgb:255,31,45;
+  --acento-claro-rgb:255,77,88;
+  --acento-escuro:#9c0a14;
+  --acento-meio:#d0101d;
+  --acento-fundo:#800812;
+  --link:#ff8a92;
+  --fonte-titulo:'Orbitron','Inter Tight',Arial,sans-serif;
+  --raio-k:.3;
+  --cartao-borda:rgba(255,40,55,.28);
+  --cartao-borda-forte:#ff1f2d;
+  --cartao-contorno:rgba(255,40,55,.16);
+  --cartao-sombra:0 0 28px -10px rgba(255,31,45,.55);
+  --nav-fundo:rgba(3,2,3,.9);
+  --nav-borda:rgba(255,40,55,.22);
+  --barra-fundo:rgba(6,3,5,.96);
+  --janela-fundo:#110709;
+  --galeria-fundo:radial-gradient(ellipse 70% 55% at 50% 45%,#3a0a12,#050203 80%);
+  --miniatura-fundo:radial-gradient(circle at 50% 40%,#3a0a12,#050203 75%);
+  --ficha-linha:rgba(255,40,55,.16);
+  --divisa:rgba(255,40,55,.14);
+}
+[data-tema="laser"] .fundo-tema{background:
+  linear-gradient(rgba(255,40,55,.035) 1px,transparent 1px) 0 0/100% 48px,
+  linear-gradient(90deg,rgba(255,40,55,.035) 1px,transparent 1px) 0 0/48px 100%,
+  radial-gradient(ellipse 80% 60% at 50% 50%,#12050a,#030203 75%)}
+[data-tema="laser"] .fundo-tema::before{top:-20%;bottom:-20%;left:-700px;right:-100px;
+  background:repeating-linear-gradient(115deg,transparent 0 200px,rgba(255,31,45,.08) 200px 213px,rgba(255,70,80,.9) 213px 215px,rgba(255,31,45,.08) 215px 228px,transparent 228px 480px);
+  animation:laser-ida 7s linear infinite;will-change:transform}
+[data-tema="laser"] .fundo-tema::after{top:-20%;bottom:-20%;left:-100px;right:-800px;opacity:.55;
+  background:repeating-linear-gradient(65deg,transparent 0 300px,rgba(255,31,45,.07) 300px 312px,rgba(255,90,100,.85) 312px 313.5px,rgba(255,31,45,.07) 313.5px 326px,transparent 326px 620px);
+  animation:laser-volta 11s linear infinite;will-change:transform}
+@keyframes laser-ida{from{transform:translate3d(0,0,0)}to{transform:translate3d(529.6px,0,0)}}
+@keyframes laser-volta{from{transform:translate3d(0,0,0)}to{transform:translate3d(-684.1px,0,0)}}
+[data-tema="laser"] .showroom h1,[data-tema="laser"] .h2,[data-tema="laser"] .painel h2{letter-spacing:0;text-shadow:0 0 18px rgba(255,31,45,.4)}
+[data-tema="laser"] .h2{font-size:clamp(28px,4.2vw,58px)}
+[data-tema="laser"] .showroom h1{font-size:clamp(30px,4.6vw,62px)}
+[data-tema="laser"] .painel h2{font-size:clamp(34px,4.8vw,68px)}
+/* a Orbitron é larga: no celular a frase da barra de baixo fica menor para o botão caber inteiro */
+[data-tema="laser"] .barra b{font-size:14px}
+
+/* ===================== 16. HUD Vermelho ===================== */
+[data-tema="hud"]{
+  --fundo:#040203;
+  --superficie:rgba(12,5,6,.9);
+  --superficie-2:rgba(18,7,9,.88);
+  --superficie-3:rgba(28,10,13,.88);
+  --linha:rgba(255,45,55,.2);
+  --texto-2:#b8a9ab;
+  --acento:#f01d2b;
+  --acento-claro:#ff4b55;
+  --acento-rgb:240,29,43;
+  --acento-claro-rgb:255,75,85;
+  --acento-escuro:#940a14;
+  --acento-meio:#c8121e;
+  --acento-fundo:#7c0811;
+  --link:#ff9aa0;
+  --fonte-titulo:'Oxanium','Inter Tight',Arial,sans-serif;
+  --raio-k:.25;
+  --cartao-borda:rgba(255,45,55,.26);
+  --cartao-borda-forte:rgba(255,75,85,.75);
+  --cartao-contorno:rgba(255,45,55,.14);
+  --cartao-sombra:0 18px 40px -26px rgba(255,30,40,.5);
+  --nav-fundo:rgba(4,2,3,.9);
+  --nav-borda:rgba(255,45,55,.2);
+  --barra-fundo:rgba(8,3,4,.96);
+  --janela-fundo:#120607;
+  --galeria-fundo:radial-gradient(ellipse 70% 55% at 50% 45%,#34090e,#060203 80%);
+  --miniatura-fundo:radial-gradient(circle at 50% 40%,#34090e,#060203 75%);
+  --ficha-linha:rgba(255,45,55,.16);
+  --divisa:rgba(255,45,55,.14);
+}
+[data-tema="hud"] .fundo-tema{background:
+  linear-gradient(rgba(255,45,55,.55),rgba(255,45,55,.55)) left 4% top 12%/56px 2px no-repeat,linear-gradient(rgba(255,45,55,.55),rgba(255,45,55,.55)) left 4% top 12%/2px 56px no-repeat,linear-gradient(rgba(255,45,55,.55),rgba(255,45,55,.55)) right 4% top 12%/56px 2px no-repeat,linear-gradient(rgba(255,45,55,.55),rgba(255,45,55,.55)) right 4% top 12%/2px 56px no-repeat,
+  linear-gradient(rgba(255,45,55,.55),rgba(255,45,55,.55)) left 4% bottom 6%/56px 2px no-repeat,linear-gradient(rgba(255,45,55,.55),rgba(255,45,55,.55)) left 4% bottom 6%/2px 56px no-repeat,linear-gradient(rgba(255,45,55,.55),rgba(255,45,55,.55)) right 4% bottom 6%/56px 2px no-repeat,linear-gradient(rgba(255,45,55,.55),rgba(255,45,55,.55)) right 4% bottom 6%/2px 56px no-repeat,
+  linear-gradient(90deg,transparent calc(50% - .5px),rgba(255,45,55,.14) 0 calc(50% + .5px),transparent 0),
+  linear-gradient(transparent calc(50% - .5px),rgba(255,45,55,.14) 0 calc(50% + .5px),transparent 0),
+  linear-gradient(rgba(255,45,55,.04) 1px,transparent 1px) 0 0/100% 32px,
+  linear-gradient(90deg,rgba(255,45,55,.04) 1px,transparent 1px) 0 0/32px 100%,
+  radial-gradient(ellipse 80% 70% at 50% 50%,#120507,#040203 75%)}
+[data-tema="hud"] .fundo-tema::before{left:50%;top:50%;width:150%;aspect-ratio:1;border-radius:50%;
+  background:
+    conic-gradient(from 0deg,transparent 0 290deg,rgba(255,40,50,.22) 357deg,rgba(255,110,120,.55) 359.5deg,transparent 360deg),
+    repeating-radial-gradient(circle,transparent 0 calc(6% - 1px),rgba(255,45,55,.16) calc(6% - 1px) 6%);
+  -webkit-mask-image:radial-gradient(circle,#000 25%,transparent 68%);mask-image:radial-gradient(circle,#000 25%,transparent 68%);
+  animation:hud-radar 7s linear infinite;will-change:transform}
+[data-tema="hud"] .fundo-tema::after{left:0;right:0;top:-10%;height:10%;
+  background:linear-gradient(180deg,transparent,rgba(255,45,55,.08) 75%,rgba(255,90,100,.45) 99%,transparent);
+  animation:hud-varre 5.5s linear infinite;will-change:transform}
+@keyframes hud-radar{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes hud-varre{to{transform:translate3d(0,1100%,0)}}
+[data-tema="hud"] .showroom h1,[data-tema="hud"] .h2,[data-tema="hud"] .painel h2{text-transform:uppercase;letter-spacing:.01em}
+
+/* ===================== 17. Código Vermelho ===================== */
+[data-tema="codigo"]{
+  --fundo:#020202;
+  --superficie:rgba(8,4,4,.92);
+  --superficie-2:rgba(14,6,6,.9);
+  --superficie-3:rgba(22,8,8,.9);
+  --linha:rgba(255,40,40,.2);
+  --texto-2:#b0a4a4;
+  --acento:#e8121b;
+  --acento-claro:#ff3b3b;
+  --acento-rgb:232,18,27;
+  --acento-claro-rgb:255,59,59;
+  --acento-escuro:#8e0a10;
+  --acento-meio:#c40e16;
+  --acento-fundo:#6f070c;
+  --link:#ff7b7b;
+  --fonte-titulo:'JetBrains Mono',ui-monospace,Consolas,monospace;
+  --raio-k:.2;
+  --cartao-borda:rgba(255,40,40,.24);
+  --cartao-borda-forte:rgba(255,59,59,.7);
+  --cartao-contorno:rgba(255,40,40,.12);
+  --cartao-sombra:0 0 26px -12px rgba(255,30,30,.5);
+  --nav-fundo:rgba(2,2,2,.92);
+  --nav-borda:rgba(255,40,40,.18);
+  --barra-fundo:rgba(5,3,3,.96);
+  --janela-fundo:#0e0606;
+  --galeria-fundo:radial-gradient(ellipse 70% 55% at 50% 45%,#2e0808,#040202 80%);
+  --miniatura-fundo:radial-gradient(circle at 50% 40%,#2e0808,#040202 75%);
+  --ficha-linha:rgba(255,40,40,.14);
+  --divisa:rgba(255,40,40,.12);
+}
+[data-tema="codigo"] .fundo-tema{background:repeating-linear-gradient(0deg,rgba(255,255,255,.02) 0 1px,transparent 1px 3px),#020202}
+[data-tema="codigo"] .fundo-tema::before{inset:0;z-index:1;background:radial-gradient(ellipse 75% 65% at 50% 45%,rgba(2,2,2,.1),rgba(2,2,2,.6))}
+[data-tema="codigo"] .showroom h1,[data-tema="codigo"] .h2,[data-tema="codigo"] .painel h2{letter-spacing:-.03em}
+[data-tema="codigo"] .h2{font-size:clamp(28px,4vw,56px)}
+[data-tema="codigo"] .showroom h1{font-size:clamp(30px,4.4vw,60px)}
+[data-tema="codigo"] .painel h2{font-size:clamp(34px,4.8vw,68px)}
+
+/* ===================== 18. Tempestade ===================== */
+[data-tema="tempestade"]{
+  --fundo:#050506;
+  --superficie:rgba(14,14,18,.88);
+  --superficie-2:rgba(20,20,26,.86);
+  --superficie-3:rgba(30,30,38,.86);
+  --linha:rgba(200,200,230,.14);
+  --texto-2:#a9abb6;
+  --acento:#e01e2a;
+  --acento-claro:#ff4650;
+  --acento-rgb:224,30,42;
+  --acento-claro-rgb:255,70,80;
+  --acento-escuro:#8c0f17;
+  --acento-meio:#b8151f;
+  --acento-fundo:#6e0c13;
+  --link:#ff8f96;
+  --fonte-titulo:'Saira Condensed','Inter Tight',Arial,sans-serif;
+  --raio-k:.6;
+  --cartao-borda:rgba(200,200,230,.16);
+  --cartao-borda-forte:rgba(255,70,80,.6);
+  --cartao-contorno:rgba(255,255,255,.06);
+  --cartao-sombra:0 24px 50px -30px rgba(0,0,0,.8);
+  --nav-fundo:rgba(6,6,8,.88);
+  --barra-fundo:rgba(10,10,13,.96);
+  --janela-fundo:#121217;
+  --galeria-fundo:radial-gradient(ellipse 70% 55% at 50% 45%,#23232c,#060608 80%);
+  --miniatura-fundo:radial-gradient(circle at 50% 40%,#23232c,#060608 75%);
+  --ficha-linha:rgba(200,200,230,.12);
+  --divisa:rgba(200,200,230,.1);
+}
+[data-tema="tempestade"] .fundo-tema{background:linear-gradient(180deg,#0d0e13,#050506 60%,#0a0405)}
+[data-tema="tempestade"] .fundo-tema::before{left:-30%;right:-30%;top:-15%;height:70%;
+  background:
+    radial-gradient(30% 40% at 20% 30%,rgba(70,70,86,.5),transparent 70%),
+    radial-gradient(34% 44% at 55% 20%,rgba(56,56,70,.55),transparent 70%),
+    radial-gradient(28% 36% at 82% 35%,rgba(66,62,78,.45),transparent 70%),
+    radial-gradient(40% 30% at 50% 70%,rgba(120,12,16,.2),transparent 70%);
+  animation:tempestade-nuvens 38s ease-in-out infinite alternate;will-change:transform}
+[data-tema="tempestade"] .fundo-tema::after{left:-30%;right:-30%;top:5%;height:60%;opacity:.7;
+  background:radial-gradient(26% 36% at 35% 40%,rgba(40,40,50,.6),transparent 70%),radial-gradient(30% 34% at 70% 55%,rgba(34,34,44,.55),transparent 70%);
+  animation:tempestade-nuvens 52s ease-in-out infinite alternate-reverse;will-change:transform}
+@keyframes tempestade-nuvens{from{transform:translate3d(-6%,0,0)}to{transform:translate3d(6%,2%,0)}}
+[data-tema="tempestade"] .showroom h1,[data-tema="tempestade"] .h2,[data-tema="tempestade"] .painel h2{text-transform:uppercase;letter-spacing:0}
+
+/* ===================== 19. Eclipse ===================== */
+[data-tema="eclipse"]{
+  --fundo:#020102;
+  --superficie:rgba(10,5,6,.86);
+  --superficie-2:rgba(16,8,9,.84);
+  --superficie-3:rgba(26,12,13,.84);
+  --linha:rgba(255,80,60,.16);
+  --texto-2:#b9aaa8;
+  --acento:#e3241b;
+  --acento-claro:#ff5240;
+  --acento-rgb:227,36,27;
+  --acento-claro-rgb:255,82,64;
+  --acento-escuro:#8e1510;
+  --acento-meio:#c01d16;
+  --acento-fundo:#701009;
+  --link:#ffab8f;
+  --fonte-titulo:'Syne','Inter Tight',Arial,sans-serif;
+  --raio-k:1.1;
+  --cartao-borda:rgba(255,80,60,.18);
+  --cartao-borda-forte:rgba(255,82,64,.55);
+  --cartao-contorno:rgba(255,80,60,.1);
+  --cartao-sombra:0 24px 60px -32px rgba(255,40,20,.55);
+  --nav-fundo:rgba(3,1,2,.86);
+  --barra-fundo:rgba(6,3,4,.96);
+  --janela-fundo:#100707;
+  --galeria-fundo:radial-gradient(ellipse 70% 55% at 50% 45%,#2f0d0a,#040102 80%);
+  --miniatura-fundo:radial-gradient(circle at 50% 40%,#2f0d0a,#040102 75%);
+  --ficha-linha:rgba(255,80,60,.14);
+  --divisa:rgba(255,80,60,.1);
+}
+[data-tema="eclipse"] .fundo-tema{background:
+  radial-gradient(circle,rgba(255,255,255,.7) 0 1px,transparent 1.6px) 0 0/113px 97px,
+  radial-gradient(circle,rgba(255,255,255,.4) 0 .8px,transparent 1.3px) 41px 23px/71px 83px,
+  radial-gradient(circle,rgba(255,190,170,.55) 0 1px,transparent 1.6px) 17px 61px/157px 139px,
+  radial-gradient(ellipse 70% 60% at 50% 42%,#1a0506,#020102 70%)}
+[data-tema="eclipse"] .fundo-tema::before{left:50%;top:6%;height:72%;aspect-ratio:1;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,rgba(255,70,40,.16) 0 1.5deg,transparent 1.5deg 7deg);
+  -webkit-mask-image:radial-gradient(circle closest-side,transparent 52%,#000 58%,transparent 100%);mask-image:radial-gradient(circle closest-side,transparent 52%,#000 58%,transparent 100%);
+  animation:eclipse-gira 90s linear infinite;will-change:transform}
+[data-tema="eclipse"] .fundo-tema::after{left:50%;top:19%;height:46%;aspect-ratio:1;
+  background:radial-gradient(circle closest-side,#000 0 70%,rgba(255,215,190,.95) 71.5%,rgba(255,70,35,.9) 73.5%,rgba(225,25,15,.4) 79%,rgba(160,10,10,.14) 88%,transparent 100%);
+  animation:eclipse-pulsa 6s ease-in-out infinite alternate;will-change:transform,opacity}
+@keyframes eclipse-gira{from{transform:translateX(-50%) rotate(0deg)}to{transform:translateX(-50%) rotate(360deg)}}
+@keyframes eclipse-pulsa{from{transform:translateX(-50%) scale(1);opacity:.85}to{transform:translateX(-50%) scale(1.035);opacity:1}}
+[data-tema="eclipse"] .showroom h1,[data-tema="eclipse"] .h2,[data-tema="eclipse"] .painel h2{letter-spacing:-.03em}
+/* a Syne é larga: nomes dos modelos um pouco menores para "Doska DSK-7" caber numa linha */
+[data-tema="eclipse"] .modelo b{font-size:clamp(17px,1.65vw,23px);letter-spacing:-.04em}
+/* no celular, "mensagem." não cabia no quadro final com a Syne */
+@media (max-width:520px){[data-tema="eclipse"] .final .h2{font-size:28px!important;letter-spacing:-.045em}}
+
+/* ===================== 20. Velocidade ===================== */
+[data-tema="velocidade"]{
+  --fundo:#040304;
+  --superficie:rgba(12,7,8,.88);
+  --superficie-2:rgba(18,9,11,.86);
+  --superficie-3:rgba(28,12,15,.86);
+  --linha:rgba(255,50,50,.18);
+  --texto-2:#b6a8aa;
+  --acento:#ef1c24;
+  --acento-claro:#ff4a4f;
+  --acento-rgb:239,28,36;
+  --acento-claro-rgb:255,74,79;
+  --acento-escuro:#900d12;
+  --acento-meio:#c8131a;
+  --acento-fundo:#760a0f;
+  --link:#ff9b9e;
+  --fonte-titulo:'Saira','Inter Tight',Arial,sans-serif;
+  --raio-k:.5;
+  --cartao-borda:rgba(255,50,50,.2);
+  --cartao-borda-forte:rgba(255,74,79,.65);
+  --cartao-contorno:rgba(255,50,50,.1);
+  --cartao-sombra:0 20px 46px -28px rgba(255,30,30,.55);
+  --nav-fundo:rgba(4,3,4,.9);
+  --barra-fundo:rgba(8,5,6,.96);
+  --janela-fundo:#120809;
+  --galeria-fundo:radial-gradient(ellipse 70% 55% at 50% 45%,#350b0e,#050304 80%);
+  --miniatura-fundo:radial-gradient(circle at 50% 40%,#350b0e,#050304 75%);
+  --ficha-linha:rgba(255,50,50,.14);
+  --divisa:rgba(255,50,50,.12);
+}
+[data-tema="velocidade"] .fundo-tema{background:linear-gradient(180deg,#040304 0%,#0d0506 42%,#1a0608 50%,#0d0506 58%,#040304 100%)}
+[data-tema="velocidade"] .fundo-tema::before{left:-10%;right:-10%;top:30%;height:40%;
+  background:radial-gradient(ellipse 60% 50% at 50% 50%,rgba(255,30,30,.16),transparent 70%);
+  animation:velocidade-brilho 2.8s ease-in-out infinite alternate;will-change:opacity}
+[data-tema="velocidade"] .fundo-tema::after{inset:0;z-index:1;background:linear-gradient(90deg,rgba(4,3,4,.7),transparent 18% 82%,rgba(4,3,4,.7))}
+@keyframes velocidade-brilho{from{opacity:.6}to{opacity:1}}
+[data-tema="velocidade"] .showroom h1,[data-tema="velocidade"] .h2,[data-tema="velocidade"] .painel h2{text-transform:uppercase;font-style:italic;letter-spacing:-.01em}
+
+/* ===================== 21. Fogo Azul ===================== */
+[data-tema="fogo-azul"]{
+  --fundo:#01040a;
+  --superficie:rgba(4,12,26,.86);
+  --superficie-2:rgba(6,16,34,.84);
+  --superficie-3:rgba(10,24,50,.84);
+  --linha:rgba(80,160,255,.2);
+  --texto-2:#a3b2c8;
+  --acento:#1f6bff;
+  --acento-claro:#4da3ff;
+  --acento-rgb:31,107,255;
+  --acento-claro-rgb:77,163,255;
+  --acento-escuro:#0f3fa8;
+  --acento-meio:#1a55d8;
+  --acento-fundo:#0c348c;
+  --link:#8fd0ff;
+  --fonte-titulo:'Kanit','Inter Tight',Arial,sans-serif;
+  --raio-k:.9;
+  --cartao-borda:rgba(80,160,255,.22);
+  --cartao-borda-forte:rgba(77,163,255,.6);
+  --cartao-contorno:rgba(80,160,255,.12);
+  --cartao-sombra:0 24px 50px -28px rgba(30,110,255,.55);
+  --nav-fundo:rgba(1,4,10,.88);
+  --nav-borda:rgba(80,160,255,.16);
+  --barra-fundo:rgba(3,8,18,.96);
+  --janela-fundo:#071226;
+  --galeria-fundo:radial-gradient(ellipse 70% 55% at 50% 45%,#0c2a5c,#020610 80%);
+  --miniatura-fundo:radial-gradient(circle at 50% 40%,#0c2a5c,#020610 75%);
+  --ficha-linha:rgba(80,160,255,.14);
+  --divisa:rgba(80,160,255,.12);
+}
+[data-tema="fogo-azul"] .fundo-tema{background:linear-gradient(180deg,#01030a 35%,#03102a 80%,#061a44)}
+[data-tema="fogo-azul"] .fundo-tema::before{left:-10%;right:-10%;bottom:-18%;height:55%;
+  background:radial-gradient(50% 60% at 50% 100%,rgba(40,120,255,.5),rgba(30,50,220,.2) 50%,transparent 75%);
+  transform-origin:50% 100%;animation:fogo-pulsa 1.6s ease-in-out infinite alternate;will-change:transform,opacity}
+[data-tema="fogo-azul"] .fundo-tema::after{inset:0;background:radial-gradient(ellipse 90% 70% at 50% 35%,transparent 45%,rgba(0,0,0,.55))}
+[data-tema="fogo-azul"] .showroom h1,[data-tema="fogo-azul"] .h2,[data-tema="fogo-azul"] .painel h2{text-shadow:0 0 26px rgba(40,120,255,.35)}
+
+/* ===================== 22. Holograma ===================== */
+[data-tema="holograma"]{
+  --fundo:#010708;
+  --superficie:rgba(3,18,20,.88);
+  --superficie-2:rgba(4,24,27,.86);
+  --superficie-3:rgba(6,34,38,.86);
+  --linha:rgba(0,230,240,.22);
+  --texto-2:#9fc0c3;
+  --acento:#13dfe9;
+  --acento-claro:#5ff6ff;
+  --acento-rgb:19,223,233;
+  --acento-claro-rgb:95,246,255;
+  --acento-escuro:#0a7f86;
+  --acento-meio:#0fb3bc;
+  --acento-fundo:#086a70;
+  --sobre-acento:#001b1e;
+  --sobre-acento-texto:#001b1e;
+  --link:#5ff6ff;
+  --fonte-titulo:'Sarpanch','Inter Tight',Arial,sans-serif;
+  --raio-k:.3;
+  --cartao-borda:rgba(0,230,240,.26);
+  --cartao-borda-forte:#2ff0fa;
+  --cartao-contorno:rgba(0,230,240,.14);
+  --cartao-sombra:0 0 30px -12px rgba(0,230,240,.5);
+  --novo-fundo:#001b1e;
+  --novo-texto:#5ff6ff;
+  --pilula-clara-fundo:#001b1e;
+  --pilula-clara-texto:#5ff6ff;
+  --nav-fundo:rgba(1,7,8,.9);
+  --nav-borda:rgba(0,230,240,.2);
+  --barra-fundo:rgba(2,12,14,.96);
+  --janela-fundo:#04191b;
+  --galeria-fundo:radial-gradient(ellipse 70% 55% at 50% 45%,#0a3a3e,#010809 80%);
+  --miniatura-fundo:radial-gradient(circle at 50% 40%,#0a3a3e,#010809 75%);
+  --ficha-linha:rgba(0,230,240,.14);
+  --divisa:rgba(0,230,240,.14);
+}
+[data-tema="holograma"] .fundo-tema{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' fill='none' stroke='%2313dfe9' stroke-opacity='.16' stroke-width='1'%3E%3Cpath d='M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100'/%3E%3C/svg%3E") 0 0/56px 100px,radial-gradient(ellipse 80% 70% at 50% 45%,#03181b,#010708 75%)}
+[data-tema="holograma"] .fundo-tema::before{left:0;right:0;top:-18%;height:18%;
+  background:linear-gradient(180deg,transparent,rgba(19,223,233,.07) 60%,rgba(95,246,255,.35) 98%,transparent);
+  animation:holo-varre 6.5s linear infinite;will-change:transform}
+[data-tema="holograma"] .fundo-tema::after{left:50%;bottom:-16%;width:120%;height:42%;border-radius:50%;
+  background:repeating-radial-gradient(ellipse at 50% 50%,transparent 0 16px,rgba(19,223,233,.2) 16px 18px);
+  -webkit-mask-image:radial-gradient(ellipse closest-side,#000 20%,transparent 100%);mask-image:radial-gradient(ellipse closest-side,#000 20%,transparent 100%);
+  animation:holo-pulsa 4s ease-in-out infinite alternate;will-change:transform,opacity}
+@keyframes holo-varre{to{transform:translate3d(0,660%,0)}}
+@keyframes holo-pulsa{from{transform:translateX(-50%) scale(.96);opacity:.55}to{transform:translateX(-50%) scale(1.04);opacity:1}}
+[data-tema="holograma"] .carne h2 span{background:#001b1e;color:#5ff6ff}
+[data-tema="holograma"] .showroom h1,[data-tema="holograma"] .h2,[data-tema="holograma"] .painel h2{text-transform:uppercase;letter-spacing:.01em;text-shadow:0 0 22px rgba(19,223,233,.3)}
 
 /* sem animação para quem pediu menos movimento */
 @media (prefers-reduced-motion:reduce){
