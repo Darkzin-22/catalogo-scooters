@@ -162,7 +162,9 @@
 
     /* cores e fotos: vêm do painel/fotos.js quando ele estiver carregado */
     const caixaCores = f.querySelector('[data-cores]');
-    const editor = Painel.editorCores ? Painel.editorCores(caixaCores, { produto: base, aoMudar: () => { sujo = true; } }) : null;
+    const estado = () => JSON.stringify([valores(), base.cor_capa || 0, base.cores]);
+    let salvo = estado();
+    const editor = Painel.editorCores ? Painel.editorCores(caixaCores, { produto: base, aoMudar: () => { sujo = estado() !== salvo; } }) : null;
     if (!editor) caixaCores.querySelector('p').textContent = 'As fotos são editadas depois de salvar.';
 
     if (aoVoltar) f.querySelector('[data-voltar]').addEventListener('click', () => { if (podeSair()) { sujo = false; aoVoltar(); } });
@@ -181,18 +183,22 @@
       const botao = f.querySelector('[data-salvar]');
       if (botao.disabled) return;
       if (Painel.fotosOcupadas && Painel.fotosOcupadas()) { Painel.aviso('Espere a foto terminar de enviar.', 'erro'); return; }
+      if (editor && !editor.validar()) return;
+      caixaCores.inert = true;
       botao.disabled = true;
       const texto = botao.textContent;
       botao.textContent = 'Salvando…';
       try {
         const linha = lerFormulario(valores(), base);
         await aoSalvar(linha, base);
+        salvo = estado();
         sujo = false;
         if (editor) editor.depoisDeSalvar();
         if (!novo) { Object.assign(base, linha); f.querySelector('h3').textContent = linha.nome; }
       } catch (err) {
         Painel.aviso(err.message || 'Não foi possível salvar.', 'erro');
       } finally {
+        caixaCores.inert = false;
         botao.textContent = texto;
         atualiza();
       }
@@ -202,7 +208,7 @@
 
   /* ---------- aba Produtos ---------- */
   function montaProdutos(secao) {
-    secao.innerHTML = '<h2>Produtos</h2><p class="fraco">Toque em um produto para mudar preços, fotos e ficha técnica.</p><div data-corpo><p class="carregando">Carregando…</p></div>';
+    secao.innerHTML = '<h2>Produtos</h2><p class="fraco">Toque no modelo para editar. Use “Adicionar cor” para cadastrar outra versão com o mesmo preço e ficha técnica.</p><div data-corpo><p class="carregando">Carregando…</p></div>';
     const corpo = secao.querySelector('[data-corpo]');
 
     function lista() {
@@ -215,9 +221,11 @@
               <span class="item-foto">${capa(p) ? `<img src="${esc(Painel.srcFoto(capa(p)))}" alt="" loading="lazy">` : ''}</span>
               <span class="item-texto"><b>${esc(p.nome)}</b>
                 <span>${Regras.brl(p.preco)} à vista · ${p.parcelas_carne}x de ${Regras.brl(Regras.parcelaCarne(p.preco_prazo, p.parcelas_carne))}</span>
+                <span class="item-cores">${(p.cores || []).map(c => `<i title="${esc(c.nome)}" style="background:${esc(c.amostra)}"></i>`).join('')}${p.cores?.length || 0} ${p.cores?.length === 1 ? 'cor' : 'cores'}</span>
                 <span class="selos">${p.visivel ? '' : '<i class="selo">Escondido</i>'}${p.novidade ? '<i class="selo novo">Novidade</i>' : ''}</span>
               </span>
             </button>
+            <button type="button" class="botao claro pequeno item-add-cor" data-adicionar-cor="${esc(p.id)}" aria-label="Adicionar cor a ${esc(p.nome)}">+ Adicionar cor</button>
             <span class="item-ordem">
               <button type="button" class="botao claro pequeno" data-mover="${esc(p.id)}" data-dir="-1" aria-label="Subir ${esc(p.nome)}"${i === 0 ? ' disabled' : ''}>↑</button>
               <button type="button" class="botao claro pequeno" data-mover="${esc(p.id)}" data-dir="1" aria-label="Descer ${esc(p.nome)}"${i === doGrupo.length - 1 ? ' disabled' : ''}>↓</button>
@@ -226,7 +234,7 @@
       }).join('') || '<p class="fraco">Nenhum produto ainda. Use "Novo item".</p>';
     }
 
-    function edita(id) {
+    function edita(id, adicionarCor = false) {
       const p = produtos.find(x => x.id === id);
       if (!p) return lista();
       corpo.innerHTML = '';
@@ -234,7 +242,7 @@
         aoVoltar: () => { carrega().then(lista); lista(); },
         aoSalvar: async linha => {
           await Painel.api.salvaProduto(linha);
-          Object.assign(p, linha);
+          Object.assign(p, linha, { cores: JSON.parse(JSON.stringify(linha.cores)) });
           Painel.aviso(Painel.demo ? 'Salvo! (demonstração)' : 'Salvo! Já está no site.', 'ok');
         },
         aoApagar: async base => {
@@ -244,10 +252,13 @@
           lista();
         }
       }));
-      window.scrollTo(0, 0);
+      if (adicionarCor) corpo.querySelector('[data-nova-cor]')?.click();
+      else window.scrollTo(0, 0);
     }
 
     corpo.addEventListener('click', async e => {
+      const add = e.target.closest('[data-adicionar-cor]');
+      if (add) return edita(add.dataset.adicionarCor, true);
       const ed = e.target.closest('[data-editar]');
       if (ed) return edita(ed.dataset.editar);
       const mv = e.target.closest('[data-mover]');

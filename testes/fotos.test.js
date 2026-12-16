@@ -47,3 +47,49 @@ test('foto nova ganha o próximo nome de ângulo', () => {
   assert.equal(F.proximoAngulo({ fotos: [] }), 'Foto 1');
   assert.equal(F.proximoAngulo({ fotos: [{ angulo: 'Frente' }, { angulo: 'Foto 2' }] }), 'Foto 3');
 });
+
+test('a nova cor pertence ao mesmo modelo e preserva a capa, a ficha e os valores', () => {
+  const P = require('../painel/produtos.js');
+  const R = require('../js/regras.js');
+  const base = {
+    id: 'r-14', ordem: 10, cor_capa: 1,
+    cores: [
+      { nome: 'Branca', amostra: '#ffffff', fotos: [{ angulo: 'Frente', graus: 0, src: 'a.webp' }] },
+      { nome: 'Carbono', amostra: 'linear-gradient(45deg,#333,#111)', fotos: [{ angulo: 'Lado', src: 'b.webp' }] }
+    ]
+  };
+  const originais = structuredClone(base.cores);
+  const campos = { nome: 'R-14', tipo: 'Scooter', categoria: 'scooters', preco: '7.999,99', preco_prazo: '10.999,99', parcelas_carne: 18, visivel: true, ficha: 'Banco com encosto' };
+  const antes = structuredClone(P.lerFormulario(campos, base));
+  const nova = F.adicionaCor(base);
+  nova.nome = 'Azul';
+  nova.amostra = F.amostraPixel([0, 17, 148, 255]);
+  for (const src of ['c.webp', 'd.webp']) nova.fotos.push({ src, angulo: F.proximoAngulo(nova), recorte: true });
+  assert.equal(F.erroCor(base.cores, nova, true), '');
+  F.moveFoto(nova, 1, -1);
+  const depois = P.lerFormulario(campos, base);
+  assert.deepEqual(depois, { ...antes, cores: [...originais, nova] });
+  const publico = R.normalizaProduto(depois, {});
+  assert.equal(publico.cor_capa, 1);
+  assert.equal(publico.cores[2].amostra, '#001194');
+  assert.deepEqual(publico.cores[2].fotos.map(f => f.src), ['d.webp', 'c.webp']);
+  F.apagaCor(base, 2);
+  assert.deepEqual(P.lerFormulario(campos, base), antes);
+});
+
+test('cor nova exige nome único no modelo e ao menos uma foto', () => {
+  const p = { cores: [{ nome: 'Verde sálvia', fotos: [{ src: 'antiga.webp' }] }] };
+  const cor = F.adicionaCor(p);
+  assert.match(F.erroCor(p.cores, cor, true), /nome/);
+  cor.nome = '  VERDE   SÁLVIA  ';
+  assert.match(F.erroCor(p.cores, cor, true), /já existe/);
+  cor.nome = 'Azul';
+  assert.match(F.erroCor(p.cores, cor, true), /foto/);
+  cor.fotos.push({ src: 'nova.webp' });
+  assert.equal(F.erroCor(p.cores, cor, true), '');
+});
+
+test('a amostra ignora pontos transparentes e mantém os zeros do código da cor', () => {
+  assert.equal(F.amostraPixel([255, 255, 255, 0]), null);
+  assert.equal(F.amostraPixel([1, 0, 255, 255]), '#0100ff');
+});
