@@ -1,6 +1,6 @@
 {
  "config": {
-  "tema": "orla",
+  "tema": "comercio",
   "taxa_cartao": 0.179,
   "parcelas_cartao": 21
  },
@@ -382,53 +382,6 @@
    ]
   },
   {
-   "id": "moto-off-road",
-   "nome": "Off-Road",
-   "tipo": "Moto elétrica infantil",
-   "categoria": "infantil",
-   "ordem": 40,
-   "visivel": true,
-   "novidade": false,
-   "cor_capa": 0,
-   "preco": 249999,
-   "preco_prazo": 329999,
-   "parcelas_carne": 10,
-   "cores": [
-    {
-     "nome": "Vermelha",
-     "fotos": [
-      {
-       "src": "fotos/recorte/1cd395fe-8e64-44df-908b-fcf8f37101b3.webp",
-       "angulo": "Principal",
-       "recorte": true
-      }
-     ],
-     "amostra": "#c9222b"
-    },
-    {
-     "nome": "Branca e verde",
-     "fotos": [
-      {
-       "src": "fotos/recorte/73814e6c-409d-4168-9b24-f71e86423419.webp",
-       "angulo": "Principal",
-       "recorte": true
-      }
-     ],
-     "amostra": "linear-gradient(135deg,#f3f3f3 50%,#4fcf3a 50%)"
-    }
-   ],
-   "especificacoes": [
-    "Motor elétrico: 350 W",
-    "Velocidade máxima: aproximadamente 20 a 25 km/h",
-    "Autonomia: aproximadamente 10 a 15 km",
-    "Capacidade de carga: aproximadamente 50 a 80 kg",
-    "Suspensão integrada",
-    "Suspensão dianteira",
-    "Amortecimento traseiro",
-    "Freio a disco traseiro"
-   ]
-  },
-  {
    "id": "doska-dsk-7",
    "nome": "Doska DSK-7",
    "tipo": "Scooter elétrica",
@@ -508,6 +461,53 @@
    ]
   },
   {
+   "id": "moto-off-road",
+   "nome": "Off-Road",
+   "tipo": "Moto elétrica infantil",
+   "categoria": "infantil",
+   "ordem": 40,
+   "visivel": true,
+   "novidade": false,
+   "cor_capa": 0,
+   "preco": 249999,
+   "preco_prazo": 329999,
+   "parcelas_carne": 10,
+   "cores": [
+    {
+     "nome": "Vermelha",
+     "fotos": [
+      {
+       "src": "fotos/recorte/1cd395fe-8e64-44df-908b-fcf8f37101b3.webp",
+       "angulo": "Principal",
+       "recorte": true
+      }
+     ],
+     "amostra": "#c9222b"
+    },
+    {
+     "nome": "Branca e verde",
+     "fotos": [
+      {
+       "src": "fotos/recorte/73814e6c-409d-4168-9b24-f71e86423419.webp",
+       "angulo": "Principal",
+       "recorte": true
+      }
+     ],
+     "amostra": "linear-gradient(135deg,#f3f3f3 50%,#4fcf3a 50%)"
+    }
+   ],
+   "especificacoes": [
+    "Motor elétrico: 350 W",
+    "Velocidade máxima: aproximadamente 20 a 25 km/h",
+    "Autonomia: aproximadamente 10 a 15 km",
+    "Capacidade de carga: aproximadamente 50 a 80 kg",
+    "Suspensão integrada",
+    "Suspensão dianteira",
+    "Amortecimento traseiro",
+    "Freio a disco traseiro"
+   ]
+  },
+  {
    "id": "mini-moto",
    "nome": "Mini Moto",
    "tipo": "Moto elétrica infantil",
@@ -576,86 +576,6 @@
     "Estrutura dobrável",
     "Freio dianteiro: eletrônico",
     "Freio traseiro: a disco"
-   ]
-  },
-  {
-   "id": "carrinho-drift",
-   "nome": "Drift",
-   "tipo": "Carrinho elétrico infantil",
-   "categoria": "infantil",
-   "ordem": 70,
-   "visivel": true,
-   "novidade": false,
-   "cor_capa": 0,
-   "preco": 149999,
-   "preco_prazo": 189999,
-   "parcelas_carne": 10,
-   "cores": [
-    {
-     "nome": "Roxo galáxia",
-     "fotos": [
-      {
-       "src": "fotos/recorte/2cbac7bd-ed35-4ceb-a74c-cce03eb99597.webp",
-       "angulo": "Principal",
-       "recorte": true
-      }
-     ],
-     "amostra": "linear-gradient(135deg,#7b3fe4,#e94fb0)"
-    },
-    {
-     "nome": "Rosa",
-     "fotos": [
-      {
-       "src": "fotos/recorte/70a9a76e-c5d6-4f03-9636-6bd90be1c790.webp",
-       "angulo": "Principal",
-       "recorte": true
-      }
-     ],
-     "amostra": "#f06aa8"
-    },
-    {
-     "nome": "Fogo",
-     "fotos": [
-      {
-       "src": "fotos/recorte/6fded1b0-b679-470e-b86c-c881c60e2c90.webp",
-       "angulo": "Principal",
-       "recorte": true
-      }
-     ],
-     "amostra": "linear-gradient(135deg,#ff8a1a,#d61f1f 60%,#2a57ff)"
-    },
-    {
-     "nome": "Azul",
-     "fotos": [
-      {
-       "src": "fotos/recorte/2c3c70aa-d403-4bd4-a5b9-439c33a44efb.webp",
-       "angulo": "Principal",
-       "recorte": true
-      }
-     ],
-     "amostra": "#1f45d6"
-    },
-    {
-     "nome": "Preto",
-     "fotos": [
-      {
-       "src": "fotos/recorte/94b2554e-aa2c-4a97-9c84-a9ff1a753947.webp",
-       "angulo": "Principal",
-       "recorte": true
-      }
-     ],
-     "amostra": "#15151a"
-    }
-   ],
-   "especificacoes": [
-    "Motor elétrico: 350 W",
-    "Velocidade máxima: até 15 km/h",
-    "Duração da bateria: aproximadamente 1 hora e 30 minutos",
-    "Tempo de recarga: aproximadamente 2 a 3 horas",
-    "Rodas traseiras giratórias para drift",
-    "Banco esportivo ergonômico",
-    "Pedaleiras reforçadas",
-    "Chassi metálico resistente"
    ]
   }
  ]
