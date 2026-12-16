@@ -1,16 +1,136 @@
 {
  "config": {
-  "tema": "metropole",
+  "tema": "orla",
   "taxa_cartao": 0.179,
   "parcelas_cartao": 21
  },
  "produtos": [
   {
+   "id": "bot-x26",
+   "nome": "BOT X26",
+   "tipo": "Scooter elétrica",
+   "categoria": "scooters",
+   "ordem": 0,
+   "visivel": true,
+   "novidade": true,
+   "cor_capa": 0,
+   "preco": 899999,
+   "preco_prazo": 1249999,
+   "parcelas_carne": 18,
+   "cores": [
+    {
+     "nome": "Nova cor",
+     "fotos": [
+      {
+       "src": "fotos/enviadas/novo-nova-cor-1797367329396.webp",
+       "angulo": "Foto 3",
+       "recorte": true
+      },
+      {
+       "src": "fotos/enviadas/novo-nova-cor-1797367258684.webp",
+       "angulo": "Foto 2",
+       "recorte": true
+      },
+      {
+       "src": "fotos/enviadas/novo-nova-cor-1797367396912.webp",
+       "angulo": "Foto 4",
+       "recorte": true
+      },
+      {
+       "src": "fotos/enviadas/novo-nova-cor-1797367461511.webp",
+       "angulo": "Foto 5",
+       "recorte": true
+      },
+      {
+       "src": "fotos/enviadas/novo-nova-cor-1797367504591.webp",
+       "angulo": "Foto 6",
+       "recorte": true
+      },
+      {
+       "src": "fotos/enviadas/novo-nova-cor-1797367577245.webp",
+       "angulo": "Foto 8",
+       "recorte": true
+      },
+      {
+       "src": "fotos/enviadas/novo-nova-cor-1797367547003.webp",
+       "angulo": "Foto 7",
+       "recorte": true
+      }
+     ],
+     "amostra": "#888888"
+    }
+   ],
+   "especificacoes": [
+    "- Motor de 1000W",
+    "- Velocidade de até 32 km/h",
+    "- Autonomia de até 60 km",
+    "- Suporta até 200 kg",
+    "- Freios a disco dianteiro e traseiro",
+    "- Suspensão dianteira e traseira",
+    "- Painel digital",
+    "- Bluetooth",
+    "- Alarme antifurto",
+    "- Marcha ré",
+    "- Banco duplo com encosto",
+    "- 1 ano de garantia no motor e na bateria",
+    "- Assistência técnica própria"
+   ]
+  },
+  {
+   "id": "r-14",
+   "nome": "R-14",
+   "tipo": "Scooter elétrica",
+   "categoria": "scooters",
+   "ordem": 10,
+   "visivel": true,
+   "novidade": false,
+   "cor_capa": 0,
+   "preco": 799999,
+   "preco_prazo": 1099999,
+   "parcelas_carne": 18,
+   "cores": [
+    {
+     "nome": "Vermelha",
+     "fotos": [
+      {
+       "src": "fotos/recorte/5cd67e0d-7821-4b92-94a5-66e207e5e290.webp",
+       "angulo": "Principal",
+       "recorte": true
+      }
+     ],
+     "amostra": "#b3121c"
+    },
+    {
+     "nome": "Carbono",
+     "fotos": [
+      {
+       "src": "fotos/recorte/3ff6d581-f9dd-4e2b-a808-c3bc49cd7a7f.webp",
+       "angulo": "Principal",
+       "recorte": true
+      }
+     ],
+     "amostra": "#2d2d31"
+    },
+    {
+     "nome": "Branca",
+     "fotos": [
+      {
+       "src": "fotos/recorte/11c182a0-0ea9-47c5-b22d-64c3ac158db3.webp",
+       "angulo": "Principal",
+       "recorte": true
+      }
+     ],
+     "amostra": "#f1f1f1"
+    }
+   ],
+   "especificacoes": []
+  },
+  {
    "id": "x26-mochi",
    "nome": "X26 Mochi",
    "tipo": "Scooter elétrica",
    "categoria": "scooters",
-   "ordem": 0,
+   "ordem": 20,
    "visivel": true,
    "novidade": false,
    "cor_capa": 0,
@@ -227,60 +347,11 @@
    ]
   },
   {
-   "id": "r-14",
-   "nome": "R-14",
-   "tipo": "Scooter elétrica",
-   "categoria": "scooters",
-   "ordem": 10,
-   "visivel": true,
-   "novidade": true,
-   "cor_capa": 0,
-   "preco": 799999,
-   "preco_prazo": 1099999,
-   "parcelas_carne": 18,
-   "cores": [
-    {
-     "nome": "Vermelha",
-     "fotos": [
-      {
-       "src": "fotos/recorte/5cd67e0d-7821-4b92-94a5-66e207e5e290.webp",
-       "angulo": "Principal",
-       "recorte": true
-      }
-     ],
-     "amostra": "#b3121c"
-    },
-    {
-     "nome": "Carbono",
-     "fotos": [
-      {
-       "src": "fotos/recorte/3ff6d581-f9dd-4e2b-a808-c3bc49cd7a7f.webp",
-       "angulo": "Principal",
-       "recorte": true
-      }
-     ],
-     "amostra": "#2d2d31"
-    },
-    {
-     "nome": "Branca",
-     "fotos": [
-      {
-       "src": "fotos/recorte/11c182a0-0ea9-47c5-b22d-64c3ac158db3.webp",
-       "angulo": "Principal",
-       "recorte": true
-      }
-     ],
-     "amostra": "#f1f1f1"
-    }
-   ],
-   "especificacoes": []
-  },
-  {
    "id": "sy-jet",
    "nome": "SY-Jet",
    "tipo": "Scooter elétrica",
    "categoria": "scooters",
-   "ordem": 20,
+   "ordem": 30,
    "visivel": true,
    "novidade": false,
    "cor_capa": 0,
@@ -311,11 +382,58 @@
    ]
   },
   {
+   "id": "moto-off-road",
+   "nome": "Off-Road",
+   "tipo": "Moto elétrica infantil",
+   "categoria": "infantil",
+   "ordem": 40,
+   "visivel": true,
+   "novidade": false,
+   "cor_capa": 0,
+   "preco": 249999,
+   "preco_prazo": 329999,
+   "parcelas_carne": 10,
+   "cores": [
+    {
+     "nome": "Vermelha",
+     "fotos": [
+      {
+       "src": "fotos/recorte/1cd395fe-8e64-44df-908b-fcf8f37101b3.webp",
+       "angulo": "Principal",
+       "recorte": true
+      }
+     ],
+     "amostra": "#c9222b"
+    },
+    {
+     "nome": "Branca e verde",
+     "fotos": [
+      {
+       "src": "fotos/recorte/73814e6c-409d-4168-9b24-f71e86423419.webp",
+       "angulo": "Principal",
+       "recorte": true
+      }
+     ],
+     "amostra": "linear-gradient(135deg,#f3f3f3 50%,#4fcf3a 50%)"
+    }
+   ],
+   "especificacoes": [
+    "Motor elétrico: 350 W",
+    "Velocidade máxima: aproximadamente 20 a 25 km/h",
+    "Autonomia: aproximadamente 10 a 15 km",
+    "Capacidade de carga: aproximadamente 50 a 80 kg",
+    "Suspensão integrada",
+    "Suspensão dianteira",
+    "Amortecimento traseiro",
+    "Freio a disco traseiro"
+   ]
+  },
+  {
    "id": "doska-dsk-7",
    "nome": "Doska DSK-7",
    "tipo": "Scooter elétrica",
    "categoria": "scooters",
-   "ordem": 30,
+   "ordem": 40,
    "visivel": true,
    "novidade": false,
    "cor_capa": 2,
@@ -387,53 +505,6 @@
     "Bluetooth",
     "Alarme",
     "Suspensão e amortecedores"
-   ]
-  },
-  {
-   "id": "moto-off-road",
-   "nome": "Off-Road",
-   "tipo": "Moto elétrica infantil",
-   "categoria": "infantil",
-   "ordem": 40,
-   "visivel": true,
-   "novidade": false,
-   "cor_capa": 0,
-   "preco": 249999,
-   "preco_prazo": 329999,
-   "parcelas_carne": 10,
-   "cores": [
-    {
-     "nome": "Vermelha",
-     "fotos": [
-      {
-       "src": "fotos/recorte/1cd395fe-8e64-44df-908b-fcf8f37101b3.webp",
-       "angulo": "Principal",
-       "recorte": true
-      }
-     ],
-     "amostra": "#c9222b"
-    },
-    {
-     "nome": "Branca e verde",
-     "fotos": [
-      {
-       "src": "fotos/recorte/73814e6c-409d-4168-9b24-f71e86423419.webp",
-       "angulo": "Principal",
-       "recorte": true
-      }
-     ],
-     "amostra": "linear-gradient(135deg,#f3f3f3 50%,#4fcf3a 50%)"
-    }
-   ],
-   "especificacoes": [
-    "Motor elétrico: 350 W",
-    "Velocidade máxima: aproximadamente 20 a 25 km/h",
-    "Autonomia: aproximadamente 10 a 15 km",
-    "Capacidade de carga: aproximadamente 50 a 80 kg",
-    "Suspensão integrada",
-    "Suspensão dianteira",
-    "Amortecimento traseiro",
-    "Freio a disco traseiro"
    ]
   },
   {
