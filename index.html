@@ -26,7 +26,7 @@
 <script>Temas.inicial();</script>
 <style>
 /* Layout: showroom em preto. No topo, as scooters (abas com miniatura), a foto grande sem fundo num palco iluminado
-   e, ao lado, cores e todas as formas de parcelamento. Depois a X26 girando 360° com a rolagem, os infantis e o
+   e, ao lado, cores e todas as formas de parcelamento. Depois a BOT X26 com giro automático, os infantis e o
    patinete, e como comprar. Cada informação aparece uma vez só. Vermelho só em parcela, botão e destaque. */
 :root{
   --nav:52px;
@@ -170,30 +170,42 @@ main{overflow-x:clip}
 .carne .pilula{margin-top:8px;justify-self:start}
 @media (max-width:820px){.carne-grid{grid-template-columns:minmax(0,1fr)}}
 
-/* ====== X26 em 360° ====== */
-.giro{position:relative;height:520vh;border-top:1px solid var(--divisa)}
-.giro-tela{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--nav));height:calc(100vh - var(--nav));height:calc(100svh - var(--nav));display:grid;grid-template-rows:auto 1fr auto;align-items:center;padding-block:clamp(22px,4.5vh,48px) clamp(18px,3.5vh,36px);overflow:hidden}
-.giro-tela::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 45% 40% at 50% 60%,rgba(var(--acento-rgb),.16),transparent 70%);pointer-events:none}
+/* ====== BOT X26 em 360° ====== */
+.giro{position:relative;scroll-margin-top:calc(var(--nav) + env(safe-area-inset-top,0px));border-block:1px solid var(--divisa);text-align:center;isolation:isolate;padding:clamp(28px,5vh,62px) 0;overflow:hidden}
+.giro::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 48% 55% at 50% 51%,rgba(var(--acento-rgb),.23),transparent 90%),linear-gradient(transparent,rgba(6,4,10,.34) 80%,var(--nav-fundo));pointer-events:none}
 .giro .h2{font-size:clamp(32px,4.6vw,60px)}
-.giro-palco{position:relative;height:100%;width:min(100%,760px);margin:0 auto;min-height:0;isolation:isolate}
-.giro-palco img{opacity:0;will-change:opacity,transform;backface-visibility:hidden}
-.giro-palco .sombra{position:absolute;left:22%;right:22%;bottom:9%;height:6%;border-radius:50%;z-index:-1;background:radial-gradient(closest-side,rgba(0,0,0,var(--sombra-a)),transparent)}
-.giro-palco .chao{position:absolute;left:6%;right:6%;bottom:5%;height:16%;border-radius:50%;z-index:-2;border:1px solid rgba(255,255,255,.07);background:radial-gradient(closest-side,rgba(255,255,255,.05),transparent)}
-.giro-base{position:relative;display:flex;align-items:center;justify-content:center;gap:clamp(16px,3vw,36px);flex-wrap:wrap}
-.mostrador{position:relative;width:76px;height:76px;flex:none}
-.mostrador svg{width:100%;height:100%;transform:rotate(-90deg)}
-.mostrador circle{fill:none;stroke-width:4}
-.mostrador .fundo{stroke:var(--linha)}
-.mostrador .arco{stroke:var(--acento-claro);stroke-linecap:round;stroke-dasharray:201;stroke-dashoffset:201}
-.mostrador span{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--fonte-titulo);font-weight:700;font-size:17px;font-variant-numeric:tabular-nums}
-.giro-legenda{margin:0;min-height:2.5em;max-width:30ch;font-family:var(--fonte-titulo);font-weight:600;font-size:clamp(17px,1.8vw,22px);line-height:1.22;color:var(--texto-2);text-wrap:balance}
-.giro-legenda b{color:var(--texto);font-weight:600}
-.giro-cores{display:grid;justify-items:center;gap:8px}
-.giro-cores small{font-size:13px;color:var(--texto-2)}
-.dica{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);font-size:12px;color:var(--texto-2);display:flex;gap:6px;align-items:center;opacity:.8;transition:opacity .4s}
-.dica i{width:14px;height:22px;border:1.5px solid var(--texto-2);border-radius:8px;position:relative}
-.dica i::after{content:"";position:absolute;left:50%;top:4px;width:2px;height:5px;margin-left:-1px;border-radius:2px;background:var(--texto-2);animation:rolinho 1.6s ease-in-out infinite}
-@keyframes rolinho{to{transform:translateY(8px);opacity:0}}
+.giro .h2 span{color:var(--acento-claro)}
+.giro-palco{position:relative;isolation:isolate;margin:clamp(12px,2.5vh,28px) auto 0;width:min(100%,90vh,900px);width:min(100%,90svh,900px);aspect-ratio:1.5}
+.giro-palco img{opacity:0;transition:opacity .15s ease-in-out;pointer-events:none;user-select:none}
+.giro-palco img.ativa{opacity:1}
+/* As sombras acompanham os pontos de contato dos pneus em cada vista. */
+.giro-palco .sombra{position:absolute;height:100%;aspect-ratio:1;left:50%;transform:translateX(-50%);--x:50%;--y:87%;--z:79%;background:radial-gradient(ellipse 15% 3% at var(--x) var(--y),#000 10%,transparent),radial-gradient(ellipse 15% 3% at calc(100% - var(--x)) var(--z),#000,transparent),radial-gradient(ellipse 48% 9% at 50% 83%,rgba(0,0,0,.65),transparent)}
+.giro-palco[data-vista="45"] .sombra{--x:30%;--z:69%}
+.giro-palco[data-vista="315"] .sombra{--x:71%;--z:67%}
+.giro-palco[data-vista="90"] .sombra{--x:16%;--y:83%;--z:84%}
+.giro-palco[data-vista="270"] .sombra{--x:86%;--y:86%;--z:86%}
+.giro-palco .chao{position:absolute;inset:61% 2% 2%;mask-image:linear-gradient(transparent,rgba(0,0,0,.55) 26%,black 70%);border-radius:50%;border:1px solid rgba(var(--acento-claro-rgb),.65);box-shadow:0 6px 26px -8px rgba(var(--acento-rgb),.44),inset 0 -4px 18px -6px rgba(var(--acento-rgb),.55);background:radial-gradient(closest-side,rgba(10,7,13,.92),rgba(26,11,18,.86) 78%,rgba(var(--acento-rgb),.15))}
+.giro-palco .chao::after{content:"";position:absolute;inset:8% 2%;border-radius:50%;border:1px solid rgba(255,255,255,.12)}
+.giro-legenda{min-height:1.47em;margin:12px auto 16px;font-size:15px;font-weight:500;color:var(--texto-2);font-variant-numeric:tabular-nums}
+.giro-legenda b{color:var(--texto)}
+.giro-controles{display:flex;justify-content:center;gap:14px;align-items:center}
+.giro-controles button{display:grid;place-items:center;position:relative;border:1px solid var(--cartao-borda);background:var(--superficie-2);padding:0;width:46px;height:46px;border-radius:50%;transition:background .2s,border-color .2s}
+.giro-controles button:hover{background:var(--superficie-3);border-color:var(--acento-claro)}
+.giro-controles svg{width:21px;height:21px}
+.giro-controles #giro-play{width:52px;height:52px;color:var(--sobre-acento);background:var(--acento);border:0}
+.giro-controles #giro-play:hover{background:var(--acento-claro)}
+.giro-controles .anel-tempo{position:absolute;inset:-5px;width:62px;height:62px;transform:rotate(-90deg);pointer-events:none}
+.anel-tempo circle{fill:none;stroke:var(--acento-claro);stroke-width:2;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100}
+@media (max-width:680px){
+  .giro-palco{aspect-ratio:1.17;width:min(100%,max(300px,calc(106svh - 328px)))}
+  .giro-palco img{width:94%;left:3%}
+  .giro::before{background:radial-gradient(ellipse 80% 50% at 50% 48%,rgba(var(--acento-rgb),.26),transparent 90%),linear-gradient(transparent,rgba(6,4,10,.34) 80%,var(--nav-fundo))}
+}
+@media (max-height:700px){
+  .giro{padding-block:20px}
+  .giro .h2{font-size:clamp(28px,min(9.2vw,7vh),48px)}
+  .giro-legenda{margin:6px auto 12px}
+}
 
 /* ====== infantis e patinete ====== */
 .grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:48px}
@@ -305,10 +317,6 @@ dialog[open] .janela{animation:janela .5s var(--ease) both}
   .m-sel{left:8px}.m-novo{right:8px}
   .grade{grid-template-columns:minmax(0,1fr)}
   .pagar li b{font-size:21px}
-  .giro{height:440vh}
-  .giro-tela{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
-  .mostrador{width:60px;height:60px}
-  .mostrador span{font-size:14px}
   .ficha dl{grid-template-columns:minmax(0,1fr)}
   .d-info{padding:28px 20px 24px}
   .barra{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:85;align-items:center;justify-content:space-between;gap:12px;padding:10px var(--gr) calc(10px + env(safe-area-inset-bottom,0px)) var(--gl);background:var(--barra-fundo);border-top:1px solid var(--nav-borda);transform:translateY(110%);transition:transform .45s var(--ease)}
@@ -371,15 +379,22 @@ dialog[open] .janela{animation:janela .5s var(--ease) both}
   </section>
 
   <section class="giro" id="giro" aria-labelledby="giro-titulo">
-    <div class="giro-tela">
-      <div class="wrap centro"><p class="olho">X26 Mochi em 360°</p><h2 class="h2" id="giro-titulo">Role a tela e gire a scooter.</h2></div>
-      <div class="giro-palco" id="giro-palco"><div class="chao"></div><div class="sombra"></div></div>
-      <div class="wrap giro-base">
-        <div class="mostrador" aria-hidden="true"><svg viewBox="0 0 76 76"><circle class="fundo" cx="38" cy="38" r="32"/><circle class="arco" id="giro-arco" cx="38" cy="38" r="32"/></svg><span id="giro-graus">0°</span></div>
-        <p class="giro-legenda" id="giro-legenda"><b>Frente marcante.</b> Farol redondo, piscas e faróis auxiliares.</p>
-        <div class="giro-cores"><div class="amostras" id="giro-cores" role="group" aria-label="Cor da scooter no giro"></div><small id="giro-cor">Prata</small></div>
-      </div>
-      <div class="dica" id="dica" aria-hidden="true"><i></i>Role para girar</div>
+    <h2 class="h2" id="giro-titulo">BOT X26 <span>em 360°</span></h2>
+    <div class="giro-palco" id="giro-palco" role="img" aria-label="Scooter elétrica BOT X26">
+      <div class="chao"></div><div class="sombra"></div>
+    </div>
+    <p class="giro-legenda" id="giro-legenda"></p>
+    <div class="giro-controles" id="giro-controles" role="group" aria-label="Controles do giro" hidden>
+      <button type="button" id="giro-ant" aria-label="Ângulo anterior" title="Ângulo anterior">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <button type="button" id="giro-play" aria-label="Pausar giro" title="Pausar giro">
+        <svg class="anel-tempo" viewBox="0 0 62 62" aria-hidden="true"><circle id="giro-tempo" cx="31" cy="31" r="29" pathLength="100"/></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="giro-icone" d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg>
+      </button>
+      <button type="button" id="giro-prox" aria-label="Próximo ângulo" title="Próximo ângulo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
     </div>
   </section>
 
@@ -516,37 +531,90 @@ $('s-ver').addEventListener('click',()=>abrirDetalhe(sm.id,sk));
 $('palco').addEventListener('click',()=>{cliqueFoto(sm,sk,foto(sm,sk),'palco');abrirDetalhe(sm.id,sk);});
 (()=>{let x0=null;const p=$('palco');p.addEventListener('pointerdown',e=>{x0=e.clientX});p.addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)<50)return;const n=modelos.filter(m=>m.categoria==='scooters').length;mostraModelo((si+(dx<0?1:-1)+n)%n);p.dataset.arrastou='1';setTimeout(()=>delete p.dataset.arrastou,60);});p.addEventListener('click',e=>{if(p.dataset.arrastou)e.stopImmediatePropagation();},true);})();
 
-/* ====== X26 em 360°: as fotos são posicionadas pelo ângulo em que foram tiradas e se misturam conforme a rolagem ====== */
-const LEG=[[0,'<b>Frente marcante.</b> Farol redondo, piscas e faróis auxiliares.'],[30,'<b>Postura firme.</b> Garfo cromado e pneu dianteiro largo.'],[70,'<b>Perfil robusto.</b> Banco longo e encosto para o garupa.'],[115,'<b>Traseira completa.</b> Lanterna, piscas e placa de autopropelido.'],[245,'<b>Do outro lado.</b> Pneus largos e acabamento em quatro cores.'],[300,'<b>Volta completa.</b> Escolha a sua cor e faça a simulação.']];
-let gm=null,gk=0,quadros=[];
+/* ====== BOT X26 em 360° ====== */
 function montaGiro(){
-  gm=modelos.find(m=>m.id==='x26-mochi');if(!gm||!gm.cores.some(c=>(c.fotos||[]).some(f=>typeof f.graus==='number'))){$('giro').hidden=true;document.querySelector('.nav a[href="#giro"]')?.parentElement.remove();return;}
-  gk=Math.max(0,gm.cores.findIndex(c=>c.nome==='Prata'));
-  $('giro-cores').innerHTML=amostras(gm,gk);giroCor(gk);
-}
-function giroCor(k){
-  gk=k;const c=gm.cores[k];quadros=c.fotos.filter(f=>typeof f.graus==='number').sort((a,b)=>a.graus-b.graus);
-  const palco=$('giro-palco');palco.querySelectorAll('img').forEach(i=>i.remove());
-  palco.insertAdjacentHTML('beforeend',quadros.map(f=>`<img class="livre" src="${esc(f.src)}" alt="X26 Mochi ${esc(c.nome.toLowerCase())}, ${f.graus} graus" loading="eager">`).join(''));
-  $('giro-cores').querySelectorAll('.sw').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===k));$('giro-cor').textContent=c.nome;
-  prevA=prevB=-1;palco.querySelectorAll('img').forEach(i=>{if(i.decode)i.decode().catch(()=>{});});alvoGiro();desenhaGiro(gAtual);
-}
-$('giro-cores').addEventListener('click',e=>{const b=e.target.closest('.sw');if(b){giroCor(+b.dataset.k);escolheuCor(gm,+b.dataset.k);}});
-let gAlvo=0,gAtual=0,gLoop=0,prevA=-1,prevB=-1,grauTxt=-1;
-/* a rolagem só define o ângulo alvo; a scooter desliza até ele com suavidade */
-function alvoGiro(){const r=$('giro').getBoundingClientRect(),tot=r.height-innerHeight;if(tot<=0)return;gAlvo=Math.min(1,Math.max(0,-r.top/tot))*360;if(!gLoop)gLoop=requestAnimationFrame(passoGiro);}
-function passoGiro(){gLoop=0;const d=gAlvo-gAtual;gAtual=(calmo||Math.abs(d)<.08)?gAlvo:gAtual+d*.16;desenhaGiro(gAtual);if(gAtual!==gAlvo)gLoop=requestAnimationFrame(passoGiro);}
-function desenhaGiro(g){
-  if(!quadros.length)return;const imgs=$('giro-palco').querySelectorAll('img'),n=quadros.length;
-  let a=n-1;for(let i=0;i<n;i++)if(quadros[i].graus<=g)a=i;
-  const b=(a+1)%n,ga=quadros[a].graus,gb=quadros[b].graus+(b<=a?360:0),gg=g<ga?g+360:g,t0=Math.min(1,Math.max(0,(gg-ga)/(gb-ga))),t=Math.min(1,Math.max(0,(t0-.3)/.4)),s=t*t*(3-2*t);
-  [prevA,prevB].forEach(i=>{if(i>=0&&i!==a&&i!==b&&imgs[i])imgs[i].style.opacity=0;});
-  imgs[a].style.opacity=1-s;imgs[a].style.transform=`translate3d(${(-s*6).toFixed(2)}%,0,0)`;
-  if(b!==a){imgs[b].style.opacity=s;imgs[b].style.transform=`translate3d(${((1-s)*6).toFixed(2)}%,0,0)`;}
-  prevA=a;prevB=b;
-  const gr=Math.round(g);if(gr!==grauTxt){grauTxt=gr;$('giro-graus').textContent=gr+'°';$('giro-arco').style.strokeDashoffset=(201*(1-g/360)).toFixed(1);}
-  let leg=LEG[0][1];for(const [lim,txt] of LEG)if(g>=lim)leg=txt;if($('giro-legenda').dataset.v!==leg){$('giro-legenda').dataset.v=leg;$('giro-legenda').innerHTML=leg;}
-  $('dica').style.opacity=g>12?0:.8;
+  const modelo=modelos.find(m=>m.id==='bot-x26');
+  const secao=$('giro'), palco=$('giro-palco'), play=$('giro-play');
+  const ocultar=()=>{
+    secao.hidden=true;
+    document.querySelector('.nav a[href="#giro"]')?.parentElement.remove();
+  };
+  if(!modelo){ocultar();return;}
+
+  // A galeria da BOT não traz graus. O identificador da foto é igual no Supabase
+  // e na cópia local, mesmo se o painel reordenar as fotos. O close do guidão fica só na galeria.
+  const vistas=new Map([
+    ['1797367396912',[0,'Frente']],
+    ['1797367461511',[45,'Diagonal esquerda']],
+    ['1797367504591',[90,'Lateral esquerda']],
+    ['1797367547003',[180,'Traseira']],
+    ['1797367258684',[270,'Lateral direita']],
+    ['1797367329396',[315,'Diagonal direita']]
+  ]);
+  const fotos=cor(modelo,modelo.cor_capa).fotos||[];
+  const quadros=[];
+  for(const f of fotos){
+    const id=f.src?.match(/(\d+)\.webp(?:[?#]|$)/i)?.[1];
+    const vista=vistas.get(id);
+    const graus=Number.isFinite(f.graus)?f.graus:vista?.[0];
+    if(!f.src||graus==null||quadros.some(q=>q.graus===graus))continue;
+    quadros.push({graus,descricao:vista?.[1]||f.angulo||'BOT X26',src:f.src});
+  }
+  if(quadros.length<2){ocultar();return;}
+  quadros.sort((a,b)=>a.graus-b.graus);
+
+  const intervalo=1550, movimento=matchMedia('(prefers-reduced-motion: reduce)');
+  let pausado=movimento.matches, visivel=false, atual=null, timer, anel;
+  function mostrar(q){
+    atual?.img.classList.remove('ativa');
+    atual=q;
+    palco.dataset.vista=q.graus;
+    q.img.classList.add('ativa');
+    $('giro-legenda').innerHTML='<b>'+q.graus+'°</b> · '+esc(q.descricao);
+  }
+  function avancar(passo){
+    const prontas=quadros.filter(q=>q.pronta);
+    if(prontas.length>1)mostrar(prontas[(prontas.indexOf(atual)+passo+prontas.length)%prontas.length]);
+    agendar();
+  }
+  function agendar(){
+    clearTimeout(timer);
+    anel?.cancel();
+    if(pausado||!visivel||document.hidden||$('giro-controles').hidden)return;
+    timer=setTimeout(()=>avancar(1),intervalo);
+    if(!movimento.matches)anel=$('giro-tempo').animate?.({strokeDashoffset:[100,0]},{duration:intervalo});
+  }
+  function pausar(valor){
+    pausado=valor;
+    play.title=pausado?'Iniciar giro':'Pausar giro';
+    play.setAttribute('aria-label',play.title);
+    $('giro-icone').setAttribute('d',pausado?'M6 3l15 9L6 21z':'M5 3h5v18H5zM14 3h5v18h-5z');
+    agendar();
+  }
+  play.onclick=()=>pausar(!pausado);
+  $('giro-ant').onclick=()=>{pausar(true);avancar(-1);};
+  $('giro-prox').onclick=()=>{pausar(true);avancar(1);};
+  pausar(pausado);
+  movimento.addEventListener?.('change',e=>{if(e.matches)pausar(true);});
+  document.addEventListener('visibilitychange',agendar);
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(([e])=>{visivel=e.isIntersecting;agendar();}).observe(palco);
+  }else visivel=true;
+
+  // Exibe somente fotos carregadas, inclusive quando a conexão estiver lenta.
+  let carregadas=0, falhas=0;
+  for(const q of quadros){
+    const img=q.img=new Image();
+    img.className='livre';img.alt='';img.loading='lazy';img.decoding='async';
+    img.onload=()=>{
+      q.pronta=true;
+      if(++carregadas===1)mostrar(q);
+      if(carregadas===2){$('giro-controles').hidden=false;agendar();}
+    };
+    img.onerror=()=>{if(++falhas===quadros.length)ocultar();};
+    img.src=q.src;
+    palco.append(img);
+  }
 }
 
 /* ====== infantis e patinete ====== */
@@ -587,8 +655,8 @@ $('detalhe').addEventListener('click',e=>{if(e.target===$('detalhe')||e.target.c
 
 /* ====== rolagem ====== */
 let pedido=false;
-function aoRolar(){if(pedido)return;pedido=true;requestAnimationFrame(()=>{pedido=false;const h=document.documentElement,max=h.scrollHeight-h.clientHeight;$('progresso').style.transform=`scaleX(${max>0?h.scrollTop/max:0})`;alvoGiro();$('barra').classList.toggle('mostra',scrollY>500);});}
-addEventListener('scroll',aoRolar,{passive:true});addEventListener('resize',alvoGiro);
+function aoRolar(){if(pedido)return;pedido=true;requestAnimationFrame(()=>{pedido=false;const h=document.documentElement,max=h.scrollHeight-h.clientHeight;$('progresso').style.transform=`scaleX(${max>0?h.scrollTop/max:0})`;$('barra').classList.toggle('mostra',scrollY>500);});}
+addEventListener('scroll',aoRolar,{passive:true});
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const alvo=document.querySelector(a.getAttribute('href'));if(alvo){e.preventDefault();alvo.scrollIntoView({behavior:calmo?'auto':'smooth'});}});
 $('copiar').onclick=async()=>{const b=$('copiar');try{await navigator.clipboard.writeText('(42) 9825-4273');b.textContent='Número copiado';}catch{const r=document.createRange();r.selectNodeContents($('numero'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selecionado';}setTimeout(()=>{b.textContent='Copiar número'},2500);};
 
