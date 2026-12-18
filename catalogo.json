@@ -1,6 +1,6 @@
 {
  "config": {
-  "tema": "comercio",
+  "tema": "circuito",
   "taxa_cartao": 0.179,
   "parcelas_cartao": 21
  },
@@ -19,7 +19,7 @@
    "parcelas_carne": 18,
    "cores": [
     {
-     "nome": "Nova cor",
+     "nome": "CARBONO",
      "fotos": [
       {
        "src": "fotos/enviadas/novo-nova-cor-1797367329396.webp",
@@ -58,6 +58,47 @@
       }
      ],
      "amostra": "#888888"
+    },
+    {
+     "nome": "EUA",
+     "fotos": [
+      {
+       "src": "fotos/enviadas/bot-x26-cor-1797527153164.webp",
+       "angulo": "Foto 1",
+       "recorte": true
+      },
+      {
+       "src": "fotos/enviadas/bot-x26-cor-1797527173765.webp",
+       "angulo": "Foto 2",
+       "recorte": true
+      },
+      {
+       "src": "fotos/enviadas/bot-x26-cor-1797527193340.webp",
+       "angulo": "Foto 3",
+       "recorte": true
+      },
+      {
+       "src": "fotos/enviadas/bot-x26-cor-1797527213275.webp",
+       "angulo": "Foto 4",
+       "recorte": true
+      },
+      {
+       "src": "fotos/enviadas/bot-x26-cor-1797527233356.webp",
+       "angulo": "Foto 5",
+       "recorte": true
+      },
+      {
+       "src": "fotos/enviadas/bot-x26-cor-1797527257009.webp",
+       "angulo": "Foto 6",
+       "recorte": true
+      },
+      {
+       "src": "fotos/enviadas/bot-x26-cor-1797527280873.webp",
+       "angulo": "Foto 7",
+       "recorte": true
+      }
+     ],
+     "amostra": "#2856e2"
     }
    ],
    "especificacoes": [
