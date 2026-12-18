@@ -25,9 +25,7 @@
 <script src="temas/fundos.js" defer></script>
 <script>Temas.inicial();</script>
 <style>
-/* Layout: showroom em preto. No topo, as scooters (abas com miniatura), a foto grande sem fundo num palco iluminado
-   e, ao lado, cores e todas as formas de parcelamento. Depois o giro do catálogo, os infantis e o
-   patinete, e como comprar. Cada informação aparece uma vez só. Vermelho só em parcela, botão e destaque. */
+/* Vitrine única. Os modelos infantis e os patinetes ficam no fim da lista. */
 :root{
   --nav:52px;
   --ease:cubic-bezier(.22,.8,.2,1);
@@ -76,7 +74,10 @@ main{overflow-x:clip}
 .nav .pilula{min-height:30px;padding:6px 14px;font-size:13px}
 
 /* fotos sem fundo no palco */
-.livre{position:absolute;left:5%;top:4%;width:90%;height:84%;object-fit:contain;object-position:50% 100%}
+.livre{position:absolute;display:block;left:5%;top:4%;width:90%;height:84%;pointer-events:none}
+.livre>img,.livre>svg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;user-select:none}
+.livre>svg{overflow:visible}
+.livre.espelhar>img,.livre.espelhar>svg{transform:scaleX(-1)}
 
 /* ====== showroom (topo) ====== */
 .showroom{position:relative;isolation:isolate;padding-block:clamp(34px,5vw,60px) clamp(60px,8vw,100px);overflow:hidden}
@@ -88,15 +89,17 @@ main{overflow-x:clip}
 .showroom h1 .r{color:var(--acento-claro)}
 @keyframes palavra{from{opacity:0;transform:translate3d(0,32px,0)}to{opacity:1;transform:none}}
 @keyframes sobe{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
-.linha{position:relative;display:grid;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr));gap:14px;margin-top:30px;max-width:calc(var(--cols,4) * 300px);margin-inline:auto}
-.modelo{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:0 10px 18px;border-radius:calc(24px * var(--raio-k));border:1.5px solid var(--cartao-borda);background:var(--cartao-fundo);box-shadow:var(--cartao-sombra);text-align:center;transition:transform .4s var(--ease),border-color .3s,box-shadow .3s;animation:sobe .8s var(--ease) both;animation-delay:calc(.3s + var(--i) * .1s)}
+.linha{position:relative;display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:clamp(12px,1.5vw,20px);margin-top:30px;max-width:calc(var(--cols,3) * 360px);margin-inline:auto}
+.modelo{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:0 10px 18px;border-radius:calc(24px * var(--raio-k));border:1.5px solid var(--cartao-borda);background:var(--cartao-fundo);box-shadow:var(--cartao-sombra);text-align:center;transition:transform .4s var(--ease),border-color .3s,box-shadow .3s;animation:sobe .8s var(--ease) both;animation-delay:calc(.16s + var(--i) * .055s)}
 .modelo:hover{transform:translate3d(0,-6px,0);border-color:var(--cartao-borda-forte)}
 .modelo[aria-selected="true"]{border-color:var(--acento-claro);box-shadow:0 0 24px rgba(var(--acento-claro-rgb),.17),inset 0 0 22px rgba(var(--acento-claro-rgb),.09)}
-.m-foto{position:relative;display:block;width:100%;aspect-ratio:1/.9;isolation:isolate}
+.m-foto{position:relative;display:block;width:100%;aspect-ratio:1/.78;isolation:isolate}
 .m-foto .sombra{position:absolute;left:22%;right:22%;bottom:8%;height:7%;border-radius:50%;z-index:-1;background:radial-gradient(closest-side,rgba(0,0,0,var(--sombra-a)),transparent)}
-.modelo:hover .m-foto img{transform:translate3d(0,-4px,0) scale(1.03)}
-.m-foto img{transition:transform .5s var(--ease)}
-.modelo b{font-family:var(--fonte-titulo);font-weight:800;font-size:clamp(20px,2vw,27px);line-height:1.05;letter-spacing:-.025em}
+.modelo:hover .m-foto .livre{transform:translate3d(0,-4px,0) scale(1.03)}
+.m-foto .livre{transition:transform .5s var(--ease)}
+.modelo b{font-family:var(--fonte-titulo);font-weight:800;font-size:clamp(20px,2vw,27px);line-height:1.05;letter-spacing:-.025em;text-wrap:balance;overflow-wrap:anywhere}
+.modelo .m-longo{font-size:clamp(16px,1.65vw,22px)}
+.m-tipo{font-size:13px;font-weight:600;color:var(--texto-2)}
 .m-preco{font-size:13.5px;line-height:1.3;color:var(--texto-2)}
 .m-preco strong{display:block;font-family:var(--fonte-titulo);font-weight:700;font-size:clamp(16px,1.5vw,19px);color:var(--acento-claro)}
 .m-cores{display:flex;flex-wrap:wrap;max-width:100%;justify-content:center;gap:6px;margin-top:6px}
@@ -112,11 +115,11 @@ main{overflow-x:clip}
 .palco .anel{position:absolute;left:12%;right:12%;bottom:7%;height:13%;border-radius:50%;z-index:-1;border:1.5px solid rgba(var(--acento-claro-rgb),.8);box-shadow:0 0 22px rgba(var(--acento-claro-rgb),.45),inset 0 0 16px rgba(var(--acento-claro-rgb),.3);animation:pulsa 3.2s ease-in-out infinite;will-change:opacity}
 @keyframes pulsa{50%{opacity:.4}}
 .palco .sombra{position:absolute;left:20%;right:20%;bottom:9%;height:6%;border-radius:50%;z-index:-1;background:radial-gradient(closest-side,rgba(0,0,0,var(--sombra-a)),transparent)}
-.palco img.livre{transition:opacity .35s ease;will-change:transform,opacity;backface-visibility:hidden}
-.palco img.sai-esq{animation:sai-esq .6s var(--ease) forwards}
-.palco img.sai-dir{animation:sai-dir .6s var(--ease) forwards}
-.palco img.entra-dir{animation:entra-dir .8s var(--ease) both}
-.palco img.entra-esq{animation:entra-esq .8s var(--ease) both}
+.palco .livre{transition:opacity .35s ease;will-change:transform,opacity;backface-visibility:hidden}
+.palco .sai-esq{animation:sai-esq .6s var(--ease) forwards}
+.palco .sai-dir{animation:sai-dir .6s var(--ease) forwards}
+.palco .entra-dir{animation:entra-dir .8s var(--ease) both}
+.palco .entra-esq{animation:entra-esq .8s var(--ease) both}
 @keyframes sai-esq{to{opacity:0;transform:translate3d(-40%,0,0) scale(.94)}}
 @keyframes sai-dir{to{opacity:0;transform:translate3d(40%,0,0) scale(.94)}}
 @keyframes entra-dir{from{opacity:0;transform:translate3d(40%,0,0) scale(.94)}}
@@ -125,6 +128,7 @@ main{overflow-x:clip}
 .painel .tag{margin:0;font-family:var(--fonte-titulo);font-weight:600;font-size:16px;color:var(--acento-claro)}
 [data-tema] .painel .tag{text-shadow:0 1px 8px rgba(0,0,0,.86)}
 .painel h2{margin:-10px 0 0;font-family:var(--fonte-titulo);font-weight:800;font-size:clamp(48px,6.4vw,92px);line-height:.95;letter-spacing:-.045em;overflow:hidden;padding-bottom:.06em}
+.painel h2:has(.extenso){font-size:clamp(30px,4vw,54px);line-height:1.05;text-wrap:balance;overflow-wrap:anywhere}
 .painel h2 span{display:inline-block}
 .painel h2 span.anima{animation:nome .7s var(--ease) both}
 @keyframes nome{from{transform:translateY(100%);opacity:0}}
@@ -183,9 +187,9 @@ main{overflow-x:clip}
 .giro-palco:focus-visible{outline:2px solid var(--acento-claro);outline-offset:-4px;border-radius:20px}
 .giro-palco:disabled{cursor:default}
 .giro-fotos{position:absolute;inset:0;isolation:isolate;pointer-events:none}
-.giro-fotos img{mix-blend-mode:plus-lighter;user-select:none;animation-duration:.82s;animation-timing-function:cubic-bezier(.37,0,.63,1);animation-fill-mode:both}
-.giro-fotos img+img{animation-name:giro-entra}
-.giro-fotos img.saindo{opacity:0;animation-name:giro-sai}
+.giro-fotos>.livre{mix-blend-mode:plus-lighter;user-select:none;animation-duration:.82s;animation-timing-function:cubic-bezier(.37,0,.63,1);animation-fill-mode:both}
+.giro-fotos>.livre+.livre{animation-name:giro-entra}
+.giro-fotos>.livre.saindo{opacity:0;animation-name:giro-sai}
 @keyframes giro-entra{from{opacity:0}to{opacity:1}}
 @keyframes giro-sai{from{opacity:1}to{opacity:0}}
 .giro-palco .sombra{position:absolute;inset:76% 16% 5%;background:radial-gradient(ellipse closest-side,#000 8%,rgba(0,0,0,.66) 50%,transparent)}
@@ -193,29 +197,13 @@ main{overflow-x:clip}
 .giro-palco .chao::after{content:"";position:absolute;inset:8% 2%;border-radius:50%;border:1px solid rgba(255,255,255,.12)}
 @media (max-width:680px){
   .giro-palco{aspect-ratio:1.12;width:min(100%,max(280px,calc(105svh - 205px)))}
-  .giro-palco img{width:94%;left:3%}
+  .giro-palco .livre{width:94%;left:3%}
   .giro::before{background:radial-gradient(ellipse 80% 50% at 50% 48%,rgba(var(--acento-rgb),.26),transparent 90%),linear-gradient(transparent,rgba(6,4,10,.34) 80%,var(--nav-fundo))}
 }
 @media (max-height:700px){.giro{padding-block:20px}}
 @media (prefers-reduced-motion:reduce){.giro .h2 span[aria-hidden="false"]{transition-delay:0s}}
 
-/* ====== infantis e patinete ====== */
-.grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:48px}
-.produto{position:relative;display:flex;flex-direction:column;border-radius:calc(28px * var(--raio-k));background:var(--cartao-fundo);box-shadow:var(--cartao-sombra),inset 0 0 0 1px var(--cartao-contorno);min-width:0;transition:transform .5s var(--ease)}
-.produto::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 34px 70px -30px rgba(var(--acento-rgb),.55);opacity:0;transition:opacity .45s;pointer-events:none}
-.produto:hover::after{opacity:1}
-.produto:hover{transform:translate3d(0,-8px,0)}
-.p-foto{position:relative;aspect-ratio:1/1;isolation:isolate;cursor:zoom-in}
-.p-foto .sombra{position:absolute;left:22%;right:22%;bottom:9%;height:6%;border-radius:50%;z-index:-1;background:radial-gradient(closest-side,rgba(0,0,0,var(--sombra-a)),transparent)}
-.produto:hover .p-foto img{transform:scale(1.05) translateY(-4px)}
-.p-foto img{transition:opacity .35s,transform .6s var(--ease)}
-.p-corpo{display:grid;gap:8px;padding:4px 20px 24px;justify-items:center;text-align:center;flex:1;align-content:start}
 .p-tipo{margin:0;font-size:13px;font-weight:600;color:var(--acento-claro)}
-.p-nome{margin:0;font-family:var(--fonte-titulo);font-weight:700;font-size:24px;letter-spacing:-.02em;line-height:1.1}
-.p-precos{margin:2px 0 0;display:grid;gap:1px;font-size:15px;color:var(--texto-2)}
-.p-precos .r{color:var(--texto);font-family:var(--fonte-titulo);font-weight:700;font-size:20px}
-.p-precos .r em{font-style:normal;color:var(--acento-claro)}
-.p-acoes{display:grid;gap:10px;justify-items:center;margin-top:8px}
 
 /* ====== como comprar ====== */
 .passos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:48px 0 0;padding:0;list-style:none}
@@ -245,7 +233,6 @@ main{overflow-x:clip}
 @supports (animation-timeline:view()){
   @media (prefers-reduced-motion:no-preference){
     .revela{animation:revela linear both;animation-timeline:view();animation-range:entry 5% cover 28%}
-    .grade .produto{animation:carta linear both;animation-timeline:view();animation-range:entry 0% cover calc(22% + var(--i,0) * 5%)}
     .passos li{animation:carta linear both;animation-timeline:view();animation-range:entry 0% cover calc(22% + var(--i,0) * 5%)}
   }
 }
@@ -267,7 +254,7 @@ dialog[open] .janela{animation:janela .5s var(--ease) both}
 .d-galeria{position:relative;display:grid;align-content:center;background:var(--galeria-fundo)}
 .d-principal{position:relative;height:min(64vh,600px);touch-action:pan-y;isolation:isolate}
 .d-principal .sombra{position:absolute;left:20%;right:20%;bottom:9%;height:6%;border-radius:50%;z-index:-1;background:radial-gradient(closest-side,rgba(0,0,0,var(--sombra-a)),transparent)}
-.d-principal img{transition:opacity .3s}
+.d-principal .livre{transition:opacity .3s}
 .d-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:40px;height:40px;border-radius:50%;border:0;background:var(--botao-vidro);display:grid;place-items:center}
 .d-nav svg{width:18px;height:18px}
 .d-nav.ant{left:12px}.d-nav.prox{right:12px}
@@ -275,7 +262,7 @@ dialog[open] .janela{animation:janela .5s var(--ease) both}
 .miniaturas{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:0 14px 16px}
 .miniaturas button{width:52px;height:52px;padding:3px;border-radius:12px;border:1px solid var(--linha);background:var(--miniatura-fundo)}
 .miniaturas button[aria-pressed="true"]{border-color:var(--texto)}
-.miniaturas img{width:100%;height:100%;object-fit:contain}
+.miniaturas .livre{display:block;position:relative;inset:auto;width:100%;height:100%}
 .d-info{display:grid;gap:16px;align-content:start;padding:40px 32px 28px;overflow:auto}
 .d-info h2{margin:-8px 0 0;font-family:var(--fonte-titulo);font-weight:800;font-size:clamp(32px,3.4vw,44px);letter-spacing:-.03em;line-height:1.05}
 .d-info .pilula{width:100%}
@@ -289,25 +276,36 @@ dialog[open] .janela{animation:janela .5s var(--ease) both}
 .d-rodape{margin:0;font-size:12px;color:var(--texto-fraco)}
 
 /* responsivo */
+@media (min-width:681px) and (max-width:1180px){
+  .m-foto{margin-top:26px}
+}
 @media (max-width:1000px){
   .nav ul{display:none}
   .sala{grid-template-columns:minmax(0,1fr)}
   .palco{width:min(100%,560px);margin:0 auto;aspect-ratio:1/.92}
-  .grade{grid-template-columns:repeat(2,minmax(0,1fr))}
   .passos{grid-template-columns:minmax(0,1fr)}
   .janela{grid-template-columns:minmax(0,1fr);overflow:auto}
   .d-principal{height:auto;aspect-ratio:1/1;max-height:60vh}
   .d-info{overflow:visible}
 }
-@media (max-width:820px){.linha{grid-template-columns:repeat(min(var(--cols,4),2),minmax(0,1fr))}}
+@media (max-width:820px){
+  .linha{grid-template-columns:repeat(min(var(--cols,3),2),minmax(0,1fr))}
+  .linha .modelo:last-child:nth-child(odd):not(:only-child){grid-column:1/-1;width:calc(50% - 6px);justify-self:center}
+  .m-foto{aspect-ratio:1/.99}
+}
 @media (max-width:680px){
   body{font-size:16px}
   .linha{gap:10px}
   .modelo{padding:0 6px 14px;border-radius:20px}
+  .modelo b{font-size:clamp(17px,4.6vw,20px)}
+  .modelo .m-longo{font-size:clamp(13px,3.6vw,17px)}
+  .m-tipo{font-size:12px}
+  .m-foto{margin-top:18px}
+  .m-foto>.livre{height:76%;top:13%}
   .m-preco{font-size:12px}
   .m-sel,.m-novo{top:8px;font-size:10.5px;padding:3px 8px}
   .m-sel{left:8px}.m-novo{right:8px}
-  .grade{grid-template-columns:minmax(0,1fr)}
+  .modelo[aria-selected="true"] .m-novo{display:none}
   .pagar li b{font-size:21px}
   .ficha dl{grid-template-columns:minmax(0,1fr)}
   .d-info{padding:28px 20px 24px}
@@ -332,9 +330,8 @@ dialog[open] .janela{animation:janela .5s var(--ease) both}
   <div class="wrap">
     <a class="logo" href="#inicio" aria-label="Lojão do Queima, início"><img src="logo.png" width="249" height="150" alt="Lojão do Queima, Lojas Grupo DC"></a>
     <ul>
-      <li><a href="#inicio">Scooters</a></li>
+      <li><a href="#inicio">Modelos</a></li>
       <li><a href="#giro">360°</a></li>
-      <li><a href="#infantil">Infantil e patinete</a></li>
       <li><a href="#comprar">Como comprar</a></li>
     </ul>
     <a class="pilula" href="https://wa.me/554298254273?text=Ol%C3%A1%20gostaria%20de%20abrir%20um%20credi%C3%A1rio" target="_blank" rel="noopener">Abrir cadastro</a>
@@ -344,9 +341,9 @@ dialog[open] .janela{animation:janela .5s var(--ease) both}
 <main>
   <section class="showroom" id="inicio" aria-labelledby="titulo">
     <div class="wrap">
-      <h1 id="titulo"><span class="p" style="--i:0">Escolha</span> <span class="p" style="--i:1">a</span> <span class="p" style="--i:2">sua</span> <span class="p r" style="--i:3">scooter.</span></h1>
+      <h1 id="titulo"><span class="p" style="--i:0">Escolha</span> <span class="p" style="--i:1">seu</span> <span class="p r" style="--i:2">modelo.</span></h1>
       <p class="carne-hero"><b>Parcele em até 18x</b> no carnezinho da loja.</p>
-      <div class="linha" id="linha" role="tablist" aria-label="Nossas scooters"></div>
+      <div class="linha" id="linha" role="tablist" aria-label="Modelos do catálogo"></div>
       <div class="sala">
         <div class="palco" id="palco" title="Ver mais fotos"><div class="luz"></div><div class="anel"></div><div class="sombra"></div></div>
         <div class="painel" aria-live="polite">
@@ -378,14 +375,7 @@ dialog[open] .janela{animation:janela .5s var(--ease) both}
     </button>
   </section>
 
-  <section class="secao" id="infantil" aria-labelledby="inf-titulo">
-    <div class="wrap">
-      <div class="centro"><p class="olho revela">Infantil e patinete</p><h2 class="h2 revela" id="inf-titulo">Diversão elétrica.</h2></div>
-      <div class="grade" id="grade"></div>
-    </div>
-  </section>
-
-  <section class="secao" id="comprar" aria-labelledby="comp-titulo" style="padding-top:0">
+  <section class="secao" id="comprar" aria-labelledby="comp-titulo">
     <div class="wrap">
       <div class="centro"><p class="olho revela">Como comprar</p><h2 class="h2 revela" id="comp-titulo">Parcele em até 18x no carnezinho da loja.</h2><p class="sub revela">Ou em até 21x no cartão de crédito. À vista sai pelo menor preço.</p></div>
       <ol class="passos">
@@ -418,7 +408,7 @@ dialog[open] .janela{animation:janela .5s var(--ease) both}
     <button class="fechar" type="button" data-fechar aria-label="Fechar">×</button>
     <div class="d-galeria">
       <div class="d-principal" id="d-principal"><div class="sombra"></div>
-        <img id="d-img" class="livre" alt="">
+        <span id="d-img" class="livre"></span>
         <button class="d-nav ant" type="button" id="d-ant" aria-label="Foto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
         <button class="d-nav prox" type="button" id="d-prox" aria-label="Próxima foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
         <span class="d-contador" id="d-contador" hidden></span>
@@ -436,10 +426,29 @@ dialog[open] .janela{animation:janela .5s var(--ease) both}
   </div>
 </dialog>
 
+<svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none">
+  <defs>
+    <radialGradient id="halo-led">
+      <stop stop-color="#fff"/>
+      <stop offset=".22" stop-color="#e4f7ff" stop-opacity=".68"/>
+      <stop offset=".42" stop-color="#97d6ff" stop-opacity=".34"/>
+      <stop offset=".72" stop-color="#689cff" stop-opacity=".1"/>
+      <stop offset="1" stop-color="#5ba4ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lente-led">
+      <stop stop-color="#fff"/>
+      <stop offset=".51" stop-color="#fff"/>
+      <stop offset=".78" stop-color="#e7f8ff" stop-opacity=".85"/>
+      <stop offset=".91" stop-color="#c5e9ff" stop-opacity=".74"/>
+      <stop offset="1" stop-color="#97d9ff" stop-opacity=".04"/>
+    </radialGradient>
+  </defs>
+</svg>
 <script src="config.js"></script>
 <script src="js/regras.js"></script>
 <script src="js/dados.js"></script>
-<script src="js/giro.js"></script>
+<script src="js/vitrine.js"></script>
+<script src="js/giro.js?v=farol"></script>
 <script src="js/estatisticas.js"></script>
 <script>
 const $=id=>document.getElementById(id);
@@ -453,19 +462,28 @@ const msgModelo=(m,k)=>`Quero fazer uma simulação\nModelo: ${m.categoria==='sc
 const foto=(m,k=0,a=0)=>{const fs=cor(m,k).fotos||[];return fs[a]||fs[0]||null;};
 const alt=(m,k)=>`${m.tipo} ${m.nome}`+(cor(m,k).nome?`, cor ${cor(m,k).nome}`:'');
 const amostras=(m,ativa,mini='')=>m.cores.map((c,k)=>`<button type="button" class="sw ${mini}" data-k="${k}" style="--sw:${esc(c.amostra)}" aria-label="${esc(c.nome)}" title="${esc(c.nome)}" aria-pressed="${k===ativa}"></button>`).join('');
-/* troca a foto com um apagar/acender; vale sempre o último clique, mesmo com cliques rápidos */
-function troca(img,f,t){
-  if(!img||!f)return;
-  if((img.dataset.alvo??img.getAttribute('src'))===f.src)return;
-  img.dataset.alvo=f.src;clearTimeout(img._troca);img.style.opacity=0;
-  img._troca=setTimeout(()=>{
-    img.alt=t;
-    if(img.getAttribute('src')===f.src){img.style.opacity=1;return;}
-    img.onload=img.onerror=()=>{if(img.dataset.alvo===f.src)img.style.opacity=1;};
-    img.src=f.src;
-  },170);
+/* Troca a foto junto com a luz. Um carregamento atrasado não substitui a última escolha. */
+function troca(camada,f,t,alinhar=false){
+  if(!camada||!f||camada.dataset.alvo===f.src)return;
+  zeraTroca(camada);
+  camada.dataset.alvo=f.src;
+  const img=new Image();
+  img.alt=t;
+  img.onload=()=>{
+    if(camada.dataset.alvo!==f.src)return;
+    const aplicar=()=>{
+      if(camada.dataset.alvo!==f.src)return;
+      Vitrine.colocar(camada,img,alinhar);
+      camada.style.opacity=1;
+    };
+    if(calmo||!camada.firstChild)return aplicar();
+    camada.style.opacity=0;
+    camada._troca=setTimeout(aplicar,175);
+  };
+  img.onerror=()=>{if(camada.dataset.alvo===f.src){zeraTroca(camada);camada.replaceChildren();}};
+  img.src=f.src;
 }
-function zeraTroca(img){clearTimeout(img._troca);delete img.dataset.alvo;}
+function zeraTroca(camada){clearTimeout(camada._troca);delete camada.dataset.alvo;camada.style.opacity=1;}
 function contaValores(raiz){if(calmo)return;raiz.querySelectorAll('[data-valor]').forEach(el=>{const fim=+el.dataset.valor,t0=performance.now();const p=t=>{const q=Math.min(1,(t-t0)/900),e=1-Math.pow(1-q,4);el.textContent=brl(Math.round(fim*e));if(q<1)requestAnimationFrame(p);else el.textContent=brl(fim);};requestAnimationFrame(p);});}
 let modelos=[],configSite=null;
 
@@ -476,20 +494,39 @@ const pagamentos=m=>`<li class="cred"><span>Carnezinho da loja · em até ${m.cr
   <li><span>À vista</span><b data-valor="${m.preco}">${brl(m.preco)}</b></li>
   <li><span>A prazo</span><b data-valor="${m.preco_prazo}">${brl(m.preco_prazo)}</b></li>`;
 function montaShowroom(){
-  const sc=modelos.filter(m=>m.categoria==='scooters');
-  if(!sc.length){document.querySelector('.sala').hidden=true;$('linha').hidden=true;return;}
-  $('linha').style.setProperty('--cols',Math.min(sc.length,4));
-  $('linha').innerHTML=sc.map((m,i)=>{const k=m.cor_capa||0,f=foto(m,k);return `<button type="button" class="modelo" role="tab" data-i="${i}" aria-selected="${i===0}" style="--i:${i}"><span class="m-sel">Selecionada</span>${m.novidade?'<span class="m-novo">Novidade</span>':''}<span class="m-foto"><span class="sombra"></span>${f?`<img class="livre" src="${esc(f.src)}" alt="${esc(alt(m,k))}">`:''}</span><b>${esc(m.nome)}</b><span class="m-preco"><strong>${m.crediario.parcelas}x ${brl(m.crediario.valor)}</strong>no carnezinho · ${brl(m.preco)} à vista</span><span class="m-cores" aria-label="${m.cores.length} ${m.cores.length===1?'cor':'cores'}">${m.cores.map((c,j)=>`<i data-k="${j}" style="--sw:${esc(c.amostra)}" title="${esc(c.nome)}"></i>`).join('')}</span></button>`;}).join('');
+  if(!modelos.length){document.querySelector('.sala').hidden=true;$('linha').hidden=true;return;}
+  $('linha').style.setProperty('--cols',Math.min(modelos.length,3));
+  $('linha').innerHTML=modelos.map((m,i)=>{
+    const k=m.cor_capa||0;
+    return `<button type="button" class="modelo" role="tab" data-id="${esc(m.id)}" data-i="${i}" data-k="${k}" aria-selected="${i===0}" style="--i:${i}">
+      <span class="m-sel" aria-hidden="true">Selecionado</span>${m.novidade?'<span class="m-novo">Novidade</span>':''}
+      <span class="m-foto"><span class="sombra"></span></span>
+      ${m.categoria==='scooters'?'':`<span class="m-tipo">${esc(m.tipo)}</span>`}
+      <b class="${m.nome.length>18?'m-longo':''}">${esc(m.nome)}</b>
+      <span class="m-preco"><strong>${m.crediario.parcelas}x ${brl(m.crediario.valor)}</strong>no carnezinho · ${brl(m.preco)} à vista</span>
+      <span class="m-cores" aria-label="${m.cores.length} ${m.cores.length===1?'cor':'cores'}">${m.cores.map((c,j)=>`<i data-k="${j}" style="--sw:${esc(c.amostra)}" title="${esc(c.nome)}"></i>`).join('')}</span>
+    </button>`;
+  }).join('');
+  $('linha').querySelectorAll('.m-foto').forEach((alvo,i)=>fotoCapa(alvo,modelos[i],modelos[i].cor_capa||0));
   mostraModelo(0,true);
-  sc.forEach(m=>m.cores.forEach(c=>{if(!c.fotos||!c.fotos[0])return;const i=new Image();i.decoding='async';i.src=c.fotos[0].src;}));
 }
-function imgPalco(m,k,cls=''){const f=foto(m,k);return f?`<img class="livre ${cls}" src="${esc(f.src)}" alt="${esc(alt(m,k))}">`:'';}
+function fotoCapa(alvo,m,k,classe=''){
+  const f=Vitrine.capa(m,k);
+  if(!f)return;
+  const img=new Image();
+  img.alt=alt(m,k);
+  img.src=f.src;
+  const quadro=Vitrine.quadro(img,true);
+  quadro.dataset.alvo=f.src;
+  if(classe)quadro.classList.add(classe);
+  alvo.append(quadro);
+}
 function mostraModelo(i,primeira){
-  const sc=modelos.filter(m=>m.categoria==='scooters');const dir=i>=si?'dir':'esq';si=i;sm=sc[i];sk=sm.cor_capa||0;
+  const dir=i>=si?'dir':'esq';si=i;sm=modelos[i];sk=sm.cor_capa||0;
   $('linha').querySelectorAll('.modelo').forEach(b=>b.setAttribute('aria-selected',+b.dataset.i===i));
   /* todas as fotos que ainda estão no palco saem; antes só a mais antiga saía, e com cliques rápidos as outras ficavam empilhadas */
   const palco=$('palco');
-  palco.querySelectorAll('img').forEach(velha=>{
+  palco.querySelectorAll('.livre').forEach(velha=>{
     if(primeira){velha.remove();return;}
     if(velha.dataset.saindo)return;
     velha.dataset.saindo='1';zeraTroca(velha);
@@ -497,50 +534,47 @@ function mostraModelo(i,primeira){
     velha.classList.remove('entra-dir','entra-esq');velha.classList.add(dir==='dir'?'sai-esq':'sai-dir');
     setTimeout(()=>velha.remove(),600);
   });
-  palco.insertAdjacentHTML('beforeend',imgPalco(sm,sk,primeira?'':'entra-'+dir));
+  fotoCapa(palco,sm,sk,primeira?'':'entra-'+dir);
   $('s-tag').textContent=`${sm.tipo} · ${sm.cores.length} ${sm.cores.length===1?'cor':'cores'}`;
-  const nome=$('s-nome');nome.textContent=sm.nome;nome.classList.remove('anima');void nome.offsetWidth;if(!primeira)nome.classList.add('anima');
+  const nome=$('s-nome');nome.textContent=sm.nome;nome.classList.toggle('extenso',sm.nome.length>18);nome.classList.remove('anima');void nome.offsetWidth;if(!primeira)nome.classList.add('anima');
   $('s-cores').innerHTML=amostras(sm,sk);$('s-cor').textContent=cor(sm,sk).nome;
   $('s-pagar').innerHTML=pagamentos(sm);if(!primeira)contaValores($('s-pagar'));
   $('s-simular').href=zap(msgModelo(sm,sk));
-  if(!primeira)E('modelo',sm.id,{produto:sm.id});fotoV(sm,sk,foto(sm,sk));
+  if(!primeira)E('modelo',sm.id,{produto:sm.id});fotoV(sm,sk,Vitrine.capa(sm,sk));
 }
-function mostraCor(k){sk=k;const palco=$('palco'),img=palco.querySelector('img:not([data-saindo])'),f=foto(sm,k);if(!f){if(img)img.remove();}else if(!img){palco.insertAdjacentHTML('beforeend',imgPalco(sm,k));}else troca(img,f,alt(sm,k));$('s-cores').querySelectorAll('.sw').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===k));$('s-cor').textContent=cor(sm,k).nome;$('s-simular').href=zap(msgModelo(sm,k));escolheuCor(sm,k);fotoV(sm,k,f);}
+function mostraCor(k){
+  sk=k;
+  const palco=$('palco'),camada=palco.querySelector('.livre:not([data-saindo])'),f=Vitrine.capa(sm,k);
+  if(!f)camada?.remove();
+  else if(!camada)fotoCapa(palco,sm,k);
+  else troca(camada,f,alt(sm,k),true);
+  $('s-cores').querySelectorAll('.sw').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===k));
+  $('s-cor').textContent=cor(sm,k).nome;
+  $('s-simular').href=zap(msgModelo(sm,k));
+  escolheuCor(sm,k);fotoV(sm,k,f);
+}
 $('linha').addEventListener('click',e=>{const b=e.target.closest('.modelo');if(!b)return;if(+b.dataset.i!==si)mostraModelo(+b.dataset.i);const sw=e.target.closest('.m-cores i');if(sw&&+sw.dataset.k!==sk)mostraCor(+sw.dataset.k);const r=document.querySelector('.sala').getBoundingClientRect();if(r.top>innerHeight*.45||r.bottom<80)window.scrollTo({top:scrollY+r.top-64,behavior:calmo?'auto':'smooth'});});
 $('s-cores').addEventListener('click',e=>{const b=e.target.closest('.sw');if(b)mostraCor(+b.dataset.k);});
 $('s-ver').addEventListener('click',()=>abrirDetalhe(sm.id,sk));
-$('palco').addEventListener('click',()=>{cliqueFoto(sm,sk,foto(sm,sk),'palco');abrirDetalhe(sm.id,sk);});
-(()=>{let x0=null;const p=$('palco');p.addEventListener('pointerdown',e=>{x0=e.clientX});p.addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)<50)return;const n=modelos.filter(m=>m.categoria==='scooters').length;mostraModelo((si+(dx<0?1:-1)+n)%n);p.dataset.arrastou='1';setTimeout(()=>delete p.dataset.arrastou,60);});p.addEventListener('click',e=>{if(p.dataset.arrastou)e.stopImmediatePropagation();},true);})();
+$('palco').addEventListener('click',()=>{cliqueFoto(sm,sk,Vitrine.capa(sm,sk),'palco');abrirDetalhe(sm.id,sk);});
+(()=>{let x0=null;const p=$('palco');p.addEventListener('pointerdown',e=>{x0=e.clientX});p.addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)<50)return;const n=modelos.length;mostraModelo((si+(dx<0?1:-1)+n)%n);p.dataset.arrastou='1';setTimeout(()=>delete p.dataset.arrastou,60);});p.addEventListener('click',e=>{if(p.dataset.arrastou)e.stopImmediatePropagation();},true);})();
 
-
-/* ====== infantis e patinete ====== */
-function montaGrade(){
-  $('grade').innerHTML=modelos.filter(m=>m.categoria!=='scooters').map((m,i)=>{const k=m.cor_capa||0;return `<article class="produto" data-id="${m.id}" data-k="${k}" style="--i:${i}">
-    <div class="p-foto" data-ver><div class="sombra"></div>${imgPalco(m,k).replace('<img','<img loading="lazy"')}</div>
-    <div class="p-corpo">
-      <div class="amostras" role="group" aria-label="Cores de ${esc(m.nome)}" style="gap:10px;justify-content:center">${amostras(m,k,'mini')}</div>
-      <p class="p-tipo">${esc(m.tipo)}</p><h3 class="p-nome">${esc(m.nome)}</h3>
-      <div class="p-precos"><span class="r"><em>${m.crediario.parcelas}x</em> de ${brl(m.crediario.valor)}</span><span>no carnezinho · ${m.cartao.parcelas}x de ${brl(m.cartao.valor)} no cartão</span><span>${brl(m.preco)} à vista</span></div>
-      <div class="p-acoes"><a class="pilula pequena" data-simular href="${zap(msgModelo(m,k))}" target="_blank" rel="noopener">Quero fazer uma simulação</a><button type="button" class="link" data-ver>Fotos e ficha técnica</button></div>
-    </div></article>`;}).join('');
-}
-$('grade').addEventListener('click',e=>{
-  const art=e.target.closest('.produto');if(!art)return;const m=modelos.find(x=>x.id===art.dataset.id);
-  const sw=e.target.closest('.sw');if(sw){const k=+sw.dataset.k;art.dataset.k=k;art.querySelectorAll('.sw').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===k));troca(art.querySelector('.p-foto img'),foto(m,k),alt(m,k));art.querySelector('[data-simular]').href=zap(msgModelo(m,k));escolheuCor(m,k);fotoV(m,k,foto(m,k));return;}
-  if(e.target.closest('.p-foto'))cliqueFoto(m,+art.dataset.k,foto(m,+art.dataset.k),'cartao');
-  if(e.target.closest('[data-ver]'))abrirDetalhe(m.id,+art.dataset.k);
-});
 
 /* ====== janela: mais fotos e ficha técnica ====== */
 let dm=null,dk=0,da=0;
-function dFoto(a){const fs=cor(dm,dk).fotos||[];if(!fs.length){zeraTroca($('d-img'));$('d-img').removeAttribute('src');$('d-contador').hidden=true;return;}da=(a+fs.length)%fs.length;const f=fs[da];fotoV(dm,dk,f);troca($('d-img'),f,`${alt(dm,dk)}, ${f.angulo.toLowerCase()}`);$('d-fotos').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===da));$('d-contador').hidden=fs.length<2;$('d-contador').textContent=`${f.angulo} · ${da+1} de ${fs.length}`;}
-function dCor(k){dk=k;const c=cor(dm,k),fs=c.fotos||[],multi=fs.length>1;$('d-cor').textContent=c.nome;$('d-simular').href=zap(msgModelo(dm,k));$('d-amostras').querySelectorAll('.sw').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===k));$('d-ant').hidden=!multi;$('d-prox').hidden=!multi;$('d-fotos').hidden=!multi;$('d-fotos').innerHTML=multi?fs.map((f,i)=>`<button type="button" data-a="${i}" aria-pressed="${i===0}" aria-label="Foto: ${esc(f.angulo)}" title="${esc(f.angulo)}"><img src="${esc(f.src)}" alt="" loading="lazy"></button>`).join(''):'';dFoto(0);}
+function dFoto(a){const fs=cor(dm,dk).fotos||[];if(!fs.length){zeraTroca($('d-img'));$('d-img').replaceChildren();$('d-contador').hidden=true;return;}da=(a+fs.length)%fs.length;const f=fs[da];fotoV(dm,dk,f);troca($('d-img'),f,`${alt(dm,dk)}, ${(f.angulo||'Foto').toLowerCase()}`,fs.length===1);$('d-fotos').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===da));$('d-contador').hidden=fs.length<2;$('d-contador').textContent=`${f.angulo} · ${da+1} de ${fs.length}`;}
+function dCor(k){dk=k;const c=cor(dm,k),fs=c.fotos||[],multi=fs.length>1;$('d-cor').textContent=c.nome;$('d-simular').href=zap(msgModelo(dm,k));$('d-amostras').querySelectorAll('.sw').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===k));$('d-ant').hidden=!multi;$('d-prox').hidden=!multi;$('d-fotos').hidden=!multi;$('d-fotos').innerHTML=multi?fs.map((f,i)=>`<button type="button" data-a="${i}" aria-pressed="${i===0}" aria-label="Foto: ${esc(f.angulo)}" title="${esc(f.angulo)}"></button>`).join(''):'';
+  $('d-fotos').querySelectorAll('button').forEach((b,i)=>{
+    const img=new Image();img.alt='';img.loading='lazy';img.src=fs[i].src;b.append(Vitrine.quadro(img));
+  });
+  dFoto(0);
+}
 const ficha=m=>(m.especificacoes||[]).map(t=>{const i=t.indexOf(':');return i>0?`<div><dt>${esc(t.slice(0,i))}</dt><dd>${esc(t.slice(i+1).trim())}</dd></div>`:`<div class="item"><dt>${esc(t)}</dt></div>`;}).join('');
 function abrirDetalhe(id,k=0){
   dm=modelos.find(m=>m.id===id);if(!dm)return;
   $('d-tipo').textContent=`${dm.tipo} · ${dm.cores.length} ${dm.cores.length===1?'cor':'cores'}`;$('d-nome').textContent=dm.nome;
   $('d-amostras').innerHTML=amostras(dm,k);$('d-specs').innerHTML=ficha(dm);$('d-ficha').hidden=!(dm.especificacoes||[]).length;
-  zeraTroca($('d-img'));$('d-img').removeAttribute('src');$('d-img').style.opacity=1;dCor(k);
+  zeraTroca($('d-img'));$('d-img').replaceChildren();$('d-img').style.opacity=1;dCor(k);
   if(!$('detalhe').open)$('detalhe').showModal();
 }
 $('d-amostras').addEventListener('click',e=>{const b=e.target.closest('.sw');if(b){dCor(+b.dataset.k);escolheuCor(dm,+b.dataset.k);}});
@@ -569,14 +603,14 @@ function ligaEstatisticas(){
   if(!window.Estat||!('IntersectionObserver' in window))return;
   estatOn=true;
   try{Estat.iniciar({tema:document.documentElement.dataset.tema||Temas.padrao});}catch(e){estatOn=false;return;}
-  if(sm)fotoV(sm,sk,foto(sm,sk));
+  if(sm)fotoV(sm,sk,Vitrine.capa(sm,sk));
   /* até onde o cliente chegou: cada parte conta quando o topo dela passa de três quartos da tela */
-  const partes={inicio:'#inicio',carne:'.carne',giro:'#giro',infantil:'#infantil',comprar:'#comprar',rodape:'.rodape'};
+  const partes={inicio:'#inicio',carne:'.carne',giro:'#giro',comprar:'#comprar',rodape:'.rodape'};
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){E('secao',e.target.dataset.parte,null,{umaVez:true});io.unobserve(e.target);}}),{rootMargin:'0px 0px -25% 0px'});
   for(const [nome,sel] of Object.entries(partes)){const el=document.querySelector(sel);if(el&&!el.hidden){el.dataset.parte=nome;io.observe(el);}}
   /* foto dos cartões conta como vista quando o cartão aparece na tela */
-  const ioC=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const m=modelos.find(x=>x.id===e.target.dataset.id);if(m){const k=+e.target.dataset.k;fotoV(m,k,foto(m,k));}}),{threshold:.5});
-  document.querySelectorAll('#grade .produto').forEach(a=>ioC.observe(a));
+  const ioC=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const m=modelos.find(x=>x.id===e.target.dataset.id);if(m){const k=+e.target.dataset.k;fotoV(m,k,Vitrine.capa(m,k));}}),{threshold:.5});
+  document.querySelectorAll('#linha .modelo').forEach(a=>ioC.observe(a));
   /* quanto rolou e quanto tempo ficou: enviados quando o cliente sai ou troca de aplicativo */
   let rolou=0,saiu=false;const t0=Date.now();
   const mede=()=>{const h=document.documentElement.scrollHeight;if(h)rolou=Math.max(rolou,Math.min(100,Math.round((scrollY+innerHeight)/h*100)));};
@@ -590,17 +624,16 @@ function ligaEstatisticas(){
     let d={botao:'cadastro'};
     if(a.id==='s-simular'&&sm)d={produto:sm.id,cor:cor(sm,sk).nome};
     else if(a.id==='d-simular'&&dm)d={produto:dm.id,cor:cor(dm,dk).nome};
-    else if(a.matches('[data-simular]')){const art=a.closest('.produto'),m=art&&modelos.find(x=>x.id===art.dataset.id);if(m)d={produto:m.id,cor:cor(m,+art.dataset.k).nome};}
     E('whatsapp',d.produto||'cadastro',d);
     try{Estat.enviar();}catch(e){}
   },true);
 }
 async function iniciar(){
-  try{const cat=await Dados.carregaCatalogo();modelos=cat.modelos;configSite=cat.config;if(!Temas.previa&&cat.origem==='supabase'){Temas.aplica(configSite.tema);Temas.guarda(configSite.tema);}else if(!Temas.previa&&!document.documentElement.hasAttribute('data-tema')){Temas.aplica(configSite.tema);}}catch{$('palco').insertAdjacentHTML('beforeend','<p style="padding:40px;text-align:center">Não foi possível carregar os modelos. Atualize a página.</p>');return;}
+  try{const cat=await Dados.carregaCatalogo();modelos=Vitrine.ordenar(cat.modelos);configSite=cat.config;if(!Temas.previa&&cat.origem==='supabase'){Temas.aplica(configSite.tema);Temas.guarda(configSite.tema);}else if(!Temas.previa&&!document.documentElement.hasAttribute('data-tema')){Temas.aplica(configSite.tema);}}catch{$('palco').insertAdjacentHTML('beforeend','<p style="padding:40px;text-align:center">Não foi possível carregar os modelos. Atualize a página.</p>');return;}
   montaShowroom();
   if(window.Giro)Giro.montar(modelos);
   else{$('giro').hidden=true;document.querySelector('.nav a[href="#giro"]')?.parentElement.remove();}
-  montaGrade();aoRolar();ligaEstatisticas();
+  aoRolar();ligaEstatisticas();
 }
 iniciar();
 </script>

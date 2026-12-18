@@ -1,17 +1,19 @@
 /* Galeria automática. A ordem do mostrador não altera o cadastro nem a galeria de compra. */
 (function (raiz) {
-  // A série antiga da BOT Carbono é a única que está fora de ordem e não tem graus.
-  const ordemCarbono = [
-    '1797367504591', '1797367461511', '1797367396912', '1797367329396',
-    '1797367258684', '1797367547003', '1797367577245'
-  ];
+  // A BOT não tem graus e a ordem do cadastro varia entre as cores.
+  // Do perfil esquerdo ao direito, depois traseira e painel, sem alterar a galeria.
+  const ordemBot = new Map();
+  for (const serie of [
+    ['1797367504591','1797367461511','1797367396912','1797367329396','1797367258684','1797367547003','1797367577245'],
+    ['1797527153164','1797527173765','1797527193340','1797527213275','1797527233356','1797527257009','1797527280873'],
+    ['1797616681015','1797616658762','1797616637283','1797616614907','1797616592142','1797616704916','1797616727717']
+  ]) serie.forEach((id, i) => ordemBot.set(id, i));
 
   function ordemFoto(foto) {
     // Começa pelo perfil esquerdo, passa pela frente e termina nos detalhes.
     if (Number.isFinite(foto.graus)) return (foto.graus + 90) % 360;
     const id = foto.src.match(/(\d+)\.webp(?:[?#]|$)/i)?.[1];
-    const pos = ordemCarbono.indexOf(id);
-    return pos < 0 ? Infinity : pos;
+    return ordemBot.get(id) ?? Infinity;
   }
 
   function sequencia(modelos) {
@@ -95,7 +97,7 @@
       carregando = true;
       const item = fila[indice];
       const img = new Image();
-      img.className = 'livre';
+      if (!raiz.Vitrine) img.className = 'livre';
       img.alt = '';
       img.decoding = 'async';
       img.onerror = () => {
@@ -110,7 +112,8 @@
         try { await img.decode?.(); } catch { /* alguns navegadores já exibem a imagem */ }
         if (!img.naturalWidth) return img.onerror();
         carregando = false;
-        proxima = { ...item, img };
+        const quadro = raiz.Vitrine ? raiz.Vitrine.quadro(img, item.quantidade === 1) : img;
+        proxima = { ...item, img: quadro };
         if (!atual || (venceu && ativo())) exibir();
       };
       img.src = item.foto.src;
