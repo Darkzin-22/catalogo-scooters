@@ -63,13 +63,13 @@
      "nome": "EUA",
      "fotos": [
       {
-       "src": "fotos/enviadas/bot-x26-cor-1797527153164.webp",
-       "angulo": "Foto 1",
+       "src": "fotos/enviadas/bot-x26-cor-1797527173765.webp",
+       "angulo": "Foto 2",
        "recorte": true
       },
       {
-       "src": "fotos/enviadas/bot-x26-cor-1797527173765.webp",
-       "angulo": "Foto 2",
+       "src": "fotos/enviadas/bot-x26-cor-1797527153164.webp",
+       "angulo": "Foto 1",
        "recorte": true
       },
       {
@@ -78,13 +78,13 @@
        "recorte": true
       },
       {
-       "src": "fotos/enviadas/bot-x26-cor-1797527213275.webp",
-       "angulo": "Foto 4",
+       "src": "fotos/enviadas/bot-x26-cor-1797527233356.webp",
+       "angulo": "Foto 5",
        "recorte": true
       },
       {
-       "src": "fotos/enviadas/bot-x26-cor-1797527233356.webp",
-       "angulo": "Foto 5",
+       "src": "fotos/enviadas/bot-x26-cor-1797527213275.webp",
+       "angulo": "Foto 4",
        "recorte": true
       },
       {
@@ -99,6 +99,47 @@
       }
      ],
      "amostra": "#2856e2"
+    },
+    {
+     "nome": "PRETO",
+     "fotos": [
+      {
+       "src": "fotos/enviadas/bot-x26-preto-1797616592142.webp",
+       "angulo": "Foto 1",
+       "recorte": true
+      },
+      {
+       "src": "fotos/enviadas/bot-x26-preto-1797616614907.webp",
+       "angulo": "Foto 2",
+       "recorte": true
+      },
+      {
+       "src": "fotos/enviadas/bot-x26-preto-1797616637283.webp",
+       "angulo": "Foto 3",
+       "recorte": true
+      },
+      {
+       "src": "fotos/enviadas/bot-x26-preto-1797616658762.webp",
+       "angulo": "Foto 4",
+       "recorte": true
+      },
+      {
+       "src": "fotos/enviadas/bot-x26-preto-1797616681015.webp",
+       "angulo": "Foto 5",
+       "recorte": true
+      },
+      {
+       "src": "fotos/enviadas/bot-x26-preto-1797616704916.webp",
+       "angulo": "Foto 6",
+       "recorte": true
+      },
+      {
+       "src": "fotos/enviadas/bot-x26-preto-1797616727717.webp",
+       "angulo": "Foto 7",
+       "recorte": true
+      }
+     ],
+     "amostra": "#000000"
     }
    ],
    "especificacoes": [
