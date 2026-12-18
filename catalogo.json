@@ -13,7 +13,7 @@
    "ordem": 0,
    "visivel": true,
    "novidade": true,
-   "cor_capa": 0,
+   "cor_capa": 1,
    "preco": 899999,
    "preco_prazo": 1249999,
    "parcelas_carne": 18,
@@ -423,6 +423,53 @@
    ]
   },
   {
+   "id": "moto-off-road",
+   "nome": "Off-Road",
+   "tipo": "Moto elétrica infantil",
+   "categoria": "infantil",
+   "ordem": 40,
+   "visivel": true,
+   "novidade": false,
+   "cor_capa": 0,
+   "preco": 249999,
+   "preco_prazo": 329999,
+   "parcelas_carne": 10,
+   "cores": [
+    {
+     "nome": "Vermelha",
+     "fotos": [
+      {
+       "src": "fotos/recorte/1cd395fe-8e64-44df-908b-fcf8f37101b3.webp",
+       "angulo": "Principal",
+       "recorte": true
+      }
+     ],
+     "amostra": "#c9222b"
+    },
+    {
+     "nome": "Branca e verde",
+     "fotos": [
+      {
+       "src": "fotos/recorte/73814e6c-409d-4168-9b24-f71e86423419.webp",
+       "angulo": "Principal",
+       "recorte": true
+      }
+     ],
+     "amostra": "linear-gradient(135deg,#f3f3f3 50%,#4fcf3a 50%)"
+    }
+   ],
+   "especificacoes": [
+    "Motor elétrico: 350 W",
+    "Velocidade máxima: aproximadamente 20 a 25 km/h",
+    "Autonomia: aproximadamente 10 a 15 km",
+    "Capacidade de carga: aproximadamente 50 a 80 kg",
+    "Suspensão integrada",
+    "Suspensão dianteira",
+    "Amortecimento traseiro",
+    "Freio a disco traseiro"
+   ]
+  },
+  {
    "id": "doska-dsk-7",
    "nome": "Doska DSK-7",
    "tipo": "Scooter elétrica",
@@ -502,50 +549,109 @@
    ]
   },
   {
-   "id": "moto-off-road",
-   "nome": "Off-Road",
-   "tipo": "Moto elétrica infantil",
-   "categoria": "infantil",
-   "ordem": 40,
+   "id": "triciclo-eletrico-sy-doska",
+   "nome": "TRICICLO ELÉTRICO SY-DOSKA",
+   "tipo": "Scooter elétrica",
+   "categoria": "scooters",
+   "ordem": 50,
    "visivel": true,
-   "novidade": false,
-   "cor_capa": 0,
-   "preco": 249999,
-   "preco_prazo": 329999,
-   "parcelas_carne": 10,
+   "novidade": true,
+   "cor_capa": 1,
+   "preco": 999999,
+   "preco_prazo": 1299999,
+   "parcelas_carne": 18,
    "cores": [
     {
-     "nome": "Vermelha",
+     "nome": "PRATA",
      "fotos": [
       {
-       "src": "fotos/recorte/1cd395fe-8e64-44df-908b-fcf8f37101b3.webp",
-       "angulo": "Principal",
+       "src": "fotos/enviadas/novo-cor-1797610692009.webp",
+       "angulo": "Foto 1",
+       "recorte": true
+      },
+      {
+       "src": "fotos/enviadas/novo-cor-1797610715391.webp",
+       "angulo": "Foto 2",
+       "recorte": true
+      },
+      {
+       "src": "fotos/enviadas/novo-cor-1797610737663.webp",
+       "angulo": "Foto 3",
+       "recorte": true
+      },
+      {
+       "src": "fotos/enviadas/novo-cor-1797610760274.webp",
+       "angulo": "Foto 4",
+       "recorte": true
+      },
+      {
+       "src": "fotos/enviadas/novo-cor-1797610781956.webp",
+       "angulo": "Foto 5",
+       "recorte": true
+      },
+      {
+       "src": "fotos/enviadas/novo-cor-1797610811319.webp",
+       "angulo": "Foto 6",
+       "recorte": true
+      },
+      {
+       "src": "fotos/enviadas/novo-cor-1797610832878.webp",
+       "angulo": "Foto 7",
        "recorte": true
       }
      ],
-     "amostra": "#c9222b"
+     "amostra": "#bfbfbf"
     },
     {
-     "nome": "Branca e verde",
+     "nome": "VERMELHO",
      "fotos": [
       {
-       "src": "fotos/recorte/73814e6c-409d-4168-9b24-f71e86423419.webp",
-       "angulo": "Principal",
+       "src": "fotos/enviadas/triciclo-eletrico-sy-doska-vermelho-1797613592528.webp",
+       "angulo": "Foto 1",
+       "recorte": true
+      },
+      {
+       "src": "fotos/enviadas/triciclo-eletrico-sy-doska-vermelho-1797613613833.webp",
+       "angulo": "Foto 2",
+       "recorte": true
+      },
+      {
+       "src": "fotos/enviadas/triciclo-eletrico-sy-doska-vermelho-1797613635172.webp",
+       "angulo": "Foto 3",
+       "recorte": true
+      },
+      {
+       "src": "fotos/enviadas/triciclo-eletrico-sy-doska-vermelho-1797613656488.webp",
+       "angulo": "Foto 4",
+       "recorte": true
+      },
+      {
+       "src": "fotos/enviadas/triciclo-eletrico-sy-doska-vermelho-1797613677830.webp",
+       "angulo": "Foto 5",
+       "recorte": true
+      },
+      {
+       "src": "fotos/enviadas/triciclo-eletrico-sy-doska-vermelho-1797613699567.webp",
+       "angulo": "Foto 6",
+       "recorte": true
+      },
+      {
+       "src": "fotos/enviadas/triciclo-eletrico-sy-doska-vermelho-1797613720949.webp",
+       "angulo": "Foto 7",
        "recorte": true
       }
      ],
-     "amostra": "linear-gradient(135deg,#f3f3f3 50%,#4fcf3a 50%)"
+     "amostra": "#ff0000"
     }
    ],
    "especificacoes": [
-    "Motor elétrico: 350 W",
-    "Velocidade máxima: aproximadamente 20 a 25 km/h",
-    "Autonomia: aproximadamente 10 a 15 km",
-    "Capacidade de carga: aproximadamente 50 a 80 kg",
-    "Suspensão integrada",
-    "Suspensão dianteira",
-    "Amortecimento traseiro",
-    "Freio a disco traseiro"
+    "Marca\tDOSKA Electric",
+    "Motor\t1000W",
+    "Bateria\t48V – 20Ah",
+    "Autonomia\t35 a 45 km",
+    "Velocidade máxima    32 km/h",
+    "Capacidade de carga\t150 a 200 kg",
+    "Tempo de recarga\t4 a 8 horas"
    ]
   },
   {
