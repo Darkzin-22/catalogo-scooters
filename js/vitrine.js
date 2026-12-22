@@ -123,14 +123,20 @@
     else img.addEventListener('load', () => acender(camada, img), { once: true });
   }
 
-  function quadro(img, alinhar = false) {
+  // O aviso vale para todas as cores dos modelos indicados.
+  const semEstoque = new Set(['sy-jet', 'r-14']);
+  function esgotado(modelo) {
+    return semEstoque.has(modelo?.id);
+  }
+
+  function quadro(img, alinhar = false, modelo) {
     const camada = document.createElement('span');
-    camada.className = 'livre';
+    camada.className = esgotado(modelo) ? 'livre esgotado' : 'livre';
     colocar(camada, img, alinhar);
     return camada;
   }
 
-  const Vitrine = { ordenar, capa, lente, quadro, colocar };
+  const Vitrine = { ordenar, capa, lente, esgotado, quadro, colocar };
   if (typeof module !== 'undefined' && module.exports) module.exports = Vitrine;
   if (raiz) raiz.Vitrine = Vitrine;
 })(typeof window === 'undefined' ? null : window);

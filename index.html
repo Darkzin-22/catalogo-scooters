@@ -78,6 +78,18 @@ main{overflow-x:clip}
 .livre>img,.livre>svg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;user-select:none}
 .livre>svg{overflow:visible}
 .livre.espelhar>img,.livre.espelhar>svg{transform:scaleX(-1)}
+/* A faixa acompanha a foto sem espelhar as letras nem bloquear os controles. */
+.livre.esgotado{container-type:size}
+.livre.esgotado::after{
+  content:"ESGOTADO";content:"ESGOTADO" / "";
+  position:absolute;z-index:1;left:50%;top:51%;transform:translate(-50%,-50%) rotate(-23deg);
+  box-sizing:border-box;width:98%;max-width:132cqh;padding:.12em 0;
+  background:linear-gradient(120deg,#bb001c,#ea0026 48%,#b9001e);color:#fff;
+  border-block:.065em solid #fff;box-shadow:0 0 0 .06em #ab001d,0 .1em .34em #1800098c;
+  font:900 clamp(14px,3vw,42px)/1.08 "Arial Black",Arial,sans-serif;
+  font-size:min(14cqw,18cqh);letter-spacing:.018em;text-align:center;white-space:nowrap;
+  text-shadow:0 .04em .05em #70001880;pointer-events:none
+}
 
 /* ====== showroom (topo) ====== */
 .showroom{position:relative;isolation:isolate;padding-block:clamp(34px,5vw,60px) clamp(60px,8vw,100px);overflow:hidden}
@@ -447,8 +459,8 @@ dialog[open] .janela{animation:janela .5s var(--ease) both}
 <script src="config.js"></script>
 <script src="js/regras.js"></script>
 <script src="js/dados.js"></script>
-<script src="js/vitrine.js"></script>
-<script src="js/giro.js?v=farol"></script>
+<script src="js/vitrine.js?v=estoque1"></script>
+<script src="js/giro.js?v=estoque1"></script>
 <script src="js/estatisticas.js"></script>
 <script>
 const $=id=>document.getElementById(id);
@@ -460,7 +472,7 @@ const zap=t=>`https://wa.me/554298254273?text=${encodeURIComponent(t)}`;
 const cor=(m,k=0)=>m.cores[k]||m.cores[0]||{nome:'',amostra:'#3a3a3e',fotos:[]};
 const msgModelo=(m,k)=>`Quero fazer uma simulação\nModelo: ${m.categoria==='scooters'?m.nome:m.tipo+' '+m.nome}`+(cor(m,k).nome?`\nCor: ${cor(m,k).nome}`:'');
 const foto=(m,k=0,a=0)=>{const fs=cor(m,k).fotos||[];return fs[a]||fs[0]||null;};
-const alt=(m,k)=>`${m.tipo} ${m.nome}`+(cor(m,k).nome?`, cor ${cor(m,k).nome}`:'');
+const alt=(m,k)=>`${m.tipo} ${m.nome}`+(cor(m,k).nome?`, cor ${cor(m,k).nome}`:'')+(Vitrine.esgotado(m)?', esgotado':'');
 const amostras=(m,ativa,mini='')=>m.cores.map((c,k)=>`<button type="button" class="sw ${mini}" data-k="${k}" style="--sw:${esc(c.amostra)}" aria-label="${esc(c.nome)}" title="${esc(c.nome)}" aria-pressed="${k===ativa}"></button>`).join('');
 /* Troca a foto junto com a luz. Um carregamento atrasado não substitui a última escolha. */
 function troca(camada,f,t,alinhar=false){
@@ -516,7 +528,7 @@ function fotoCapa(alvo,m,k,classe=''){
   const img=new Image();
   img.alt=alt(m,k);
   img.src=f.src;
-  const quadro=Vitrine.quadro(img,true);
+  const quadro=Vitrine.quadro(img,true,m);
   quadro.dataset.alvo=f.src;
   if(classe)quadro.classList.add(classe);
   alvo.append(quadro);
@@ -565,7 +577,7 @@ let dm=null,dk=0,da=0;
 function dFoto(a){const fs=cor(dm,dk).fotos||[];if(!fs.length){zeraTroca($('d-img'));$('d-img').replaceChildren();$('d-contador').hidden=true;return;}da=(a+fs.length)%fs.length;const f=fs[da];fotoV(dm,dk,f);troca($('d-img'),f,`${alt(dm,dk)}, ${(f.angulo||'Foto').toLowerCase()}`,fs.length===1);$('d-fotos').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===da));$('d-contador').hidden=fs.length<2;$('d-contador').textContent=`${f.angulo} · ${da+1} de ${fs.length}`;}
 function dCor(k){dk=k;const c=cor(dm,k),fs=c.fotos||[],multi=fs.length>1;$('d-cor').textContent=c.nome;$('d-simular').href=zap(msgModelo(dm,k));$('d-amostras').querySelectorAll('.sw').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===k));$('d-ant').hidden=!multi;$('d-prox').hidden=!multi;$('d-fotos').hidden=!multi;$('d-fotos').innerHTML=multi?fs.map((f,i)=>`<button type="button" data-a="${i}" aria-pressed="${i===0}" aria-label="Foto: ${esc(f.angulo)}" title="${esc(f.angulo)}"></button>`).join(''):'';
   $('d-fotos').querySelectorAll('button').forEach((b,i)=>{
-    const img=new Image();img.alt='';img.loading='lazy';img.src=fs[i].src;b.append(Vitrine.quadro(img));
+    const img=new Image();img.alt='';img.loading='lazy';img.src=fs[i].src;b.append(Vitrine.quadro(img,false,dm));
   });
   dFoto(0);
 }
@@ -574,6 +586,7 @@ function abrirDetalhe(id,k=0){
   dm=modelos.find(m=>m.id===id);if(!dm)return;
   $('d-tipo').textContent=`${dm.tipo} · ${dm.cores.length} ${dm.cores.length===1?'cor':'cores'}`;$('d-nome').textContent=dm.nome;
   $('d-amostras').innerHTML=amostras(dm,k);$('d-specs').innerHTML=ficha(dm);$('d-ficha').hidden=!(dm.especificacoes||[]).length;
+  $('d-img').classList.toggle('esgotado',Vitrine.esgotado(dm));
   zeraTroca($('d-img'));$('d-img').replaceChildren();$('d-img').style.opacity=1;dCor(k);
   if(!$('detalhe').open)$('detalhe').showModal();
 }

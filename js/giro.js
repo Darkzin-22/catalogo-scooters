@@ -70,7 +70,7 @@
     function atualizarRotulo() {
       palco.disabled = fila.length < 2;
       const acao = pausado ? 'Continuar apresentação' : 'Pausar apresentação';
-      const descricao = atual ? [atual.modelo.nome, atual.cor.nome].filter(Boolean).join(', ') : '';
+      const descricao = atual ? [atual.modelo.nome, atual.cor.nome, raiz.Vitrine?.esgotado(atual.modelo) && 'esgotado'].filter(Boolean).join(', ') : '';
       palco.setAttribute('aria-label', palco.disabled ? descricao : acao + ' · ' + descricao);
     }
 
@@ -112,7 +112,7 @@
         try { await img.decode?.(); } catch { /* alguns navegadores já exibem a imagem */ }
         if (!img.naturalWidth) return img.onerror();
         carregando = false;
-        const quadro = raiz.Vitrine ? raiz.Vitrine.quadro(img, item.quantidade === 1) : img;
+        const quadro = raiz.Vitrine ? raiz.Vitrine.quadro(img, item.quantidade === 1, item.modelo) : img;
         proxima = { ...item, img: quadro };
         if (!atual || (venceu && ativo())) exibir();
       };
