@@ -79,7 +79,7 @@
   /* ---------- tela ---------- */
   const Painel = raiz.Painel;
   const esc = Painel.esc;
-  const centavosTexto = c => (c ? (c / 100).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '');
+  const centavosTexto = c => (c != null ? (c / 100).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '');
   const capa = p => { const c = (p.cores || [])[p.cor_capa || 0] || (p.cores || [])[0]; return c && c.fotos && c.fotos[0] ? c.fotos[0].src : ''; };
   let produtos = [];
   let config = null;
@@ -96,6 +96,7 @@
   function formProduto(p, cfg, { aoSalvar, aoVoltar, aoApagar } = {}) {
     const novo = !p;
     const base = p ? JSON.parse(JSON.stringify(p)) : { id: null, ordem: 0, cor_capa: 0, cores: [], categoria: 'scooters', visivel: true, novidade: false, parcelas_carne: 18 };
+    const venda = Regras.esgotado(base) ? Regras.modeloDeVenda(base, cfg) : null;
     const f = document.createElement('form');
     f.className = 'form-produto';
     f.noValidate = true;
@@ -110,7 +111,18 @@
         </div>
       </div>
       <div class="cartao form-bloco">
-        <h3>Preços</h3>
+        ${venda ? `
+          <h3>Preços de venda · Esgotado</h3>
+          <div class="previa" aria-live="polite">
+            <b>${Regras.brl(venda.preco)} à vista</b>
+            <b>${Regras.brl(venda.preco_prazo)} a prazo</b>
+            <span data-venda-carne></span>
+            <span>${venda.cartao.parcelas}x de ${Regras.brl(venda.cartao.valor)} no cartão</span>
+          </div>
+          <p class="fraco pequeno-texto">Enquanto este modelo estiver esgotado, os preços e as parcelas ficam zerados no catálogo. Ao retirar o aviso, voltam a valer os preços-base.</p>
+          <details class="form-bloco">
+          <summary style="cursor:pointer;font-weight:700">Preços-base para reposição</summary>
+        ` : '<h3>Preços</h3>'}
         <div class="grade-campos">
           <label>À vista (R$)<input name="preco" inputmode="decimal" autocomplete="off" value="${centavosTexto(base.preco)}" placeholder="8.999,99"></label>
           <label>A prazo (R$)<input name="preco_prazo" inputmode="decimal" autocomplete="off" value="${centavosTexto(base.preco_prazo)}" placeholder="11.999,99"></label>
@@ -118,6 +130,7 @@
         </div>
         <div class="previa" aria-live="polite"><b data-cartao></b><b data-carne></b><span class="erro" data-erro hidden></span></div>
         <p class="fraco pequeno-texto">O cartão é calculado com a taxa da maquininha (${String(((cfg && cfg.taxa_cartao) || Regras.TAXA_PADRAO) * 100).replace('.', ',')}%) sobre o preço à vista. O carnê divide o preço a prazo.</p>
+        ${venda ? '</details>' : ''}
       </div>
       <div class="cartao form-bloco">
         <h3>No site</h3>
@@ -144,6 +157,10 @@
     function atualiza() {
       const v = valores();
       const pr = previa(v.preco, v.preco_prazo, v.parcelas_carne, cfg);
+      if (venda) {
+        const n = pr.ok ? pr.parcelas : venda.crediario.parcelas;
+        f.querySelector('[data-venda-carne]').textContent = `${n}x de ${Regras.brl(Regras.parcelaCarne(venda.preco_prazo, n))} no carnê`;
+      }
       f.querySelector('[data-cartao]').textContent = pr.ok ? pr.cartao : '';
       f.querySelector('[data-carne]').textContent = pr.ok ? pr.carne : '';
       const erro = f.querySelector('[data-erro]');
@@ -213,7 +230,7 @@
 
     function lista() {
       corpo.innerHTML = CATEGORIAS.map(([cat, titulo]) => {
-        const doGrupo = produtos.filter(p => p.categoria === cat).sort((a, b) => a.ordem - b.ordem);
+        const doGrupo = produtos.filter(p => p.categoria === cat).sort((a, b) => a.ordem - b.ordem).map(Regras.precosDeVenda);
         if (!doGrupo.length) return '';
         return `<h3 class="grupo">${titulo}</h3><ul class="lista-produtos">${doGrupo.map((p, i) => `
           <li class="cartao item${p.visivel ? '' : ' escondido'}">
@@ -222,7 +239,7 @@
               <span class="item-texto"><b>${esc(p.nome)}</b>
                 <span>${Regras.brl(p.preco)} à vista · ${p.parcelas_carne}x de ${Regras.brl(Regras.parcelaCarne(p.preco_prazo, p.parcelas_carne))}</span>
                 <span class="item-cores">${(p.cores || []).map(c => `<i title="${esc(c.nome)}" style="background:${esc(c.amostra)}"></i>`).join('')}${p.cores?.length || 0} ${p.cores?.length === 1 ? 'cor' : 'cores'}</span>
-                <span class="selos">${p.visivel ? '' : '<i class="selo">Escondido</i>'}${p.novidade ? '<i class="selo novo">Novidade</i>' : ''}</span>
+                <span class="selos">${Regras.esgotado(p) ? '<i class="selo agora">Esgotado</i>' : ''}${p.visivel ? '' : '<i class="selo">Escondido</i>'}${p.novidade ? '<i class="selo novo">Novidade</i>' : ''}</span>
               </span>
             </button>
             <button type="button" class="botao claro pequeno item-add-cor" data-adicionar-cor="${esc(p.id)}" aria-label="Adicionar cor a ${esc(p.nome)}">+ Adicionar cor</button>

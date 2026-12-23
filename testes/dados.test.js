@@ -86,3 +86,29 @@ test('produto sem cores não quebra', async () => {
   const r = await D.carregaCatalogo({ fetch: fetchFalso({ supabase: 'erro', copia }), cfg: CFG });
   assert.deepEqual(r.modelos[0].cores, []);
 });
+
+test('o preço publicado segue o estoque no cadastro, na cópia diária e no formato antigo', async () => {
+  const R = require('../js/regras.js');
+  const { montaCopia } = require('../ferramentas/copia-catalogo.js');
+  const antes = structuredClone(novo.produtos);
+  const copia = montaCopia(novo.produtos, novo.config, new Map());
+  const fontes = [
+    await D.carregaCatalogo({ fetch: fetchFalso(), cfg: CFG }),
+    await D.carregaCatalogo({ fetch: fetchFalso({ copia }), cfg: null }),
+    await D.carregaCatalogo({ fetch: fetchFalso({ copia: antigo }), cfg: null })
+  ];
+  for (const base of antes) {
+    const esperado = R.esgotado(base) ? { ...base, preco: 0, preco_prazo: 0 } : base;
+    const gravado = copia.produtos.find(p => p.id === base.id);
+    assert.equal(gravado.preco, esperado.preco);
+    assert.equal(gravado.preco_prazo, esperado.preco_prazo);
+    for (const fonte of fontes) {
+      const m = fonte.modelos.find(p => p.id === base.id);
+      assert.equal(m.preco, esperado.preco);
+      assert.equal(m.preco_prazo, esperado.preco_prazo);
+      assert.deepEqual(m.cartao, { parcelas: 21, valor: Math.round(esperado.preco / 0.821 / 21) });
+      assert.deepEqual(m.crediario, { parcelas: base.parcelas_carne, valor: Math.floor(esperado.preco_prazo / base.parcelas_carne) });
+    }
+  }
+  assert.deepEqual(novo.produtos, antes);
+});

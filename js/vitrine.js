@@ -123,11 +123,7 @@
     else img.addEventListener('load', () => acender(camada, img), { once: true });
   }
 
-  // O aviso vale para todas as cores dos modelos indicados.
-  const semEstoque = new Set(['sy-jet', 'r-14']);
-  function esgotado(modelo) {
-    return semEstoque.has(modelo?.id);
-  }
+  const { esgotado } = raiz ? raiz.Regras : require('./regras.js');
 
   function quadro(img, alinhar = false, modelo) {
     const camada = document.createElement('span');

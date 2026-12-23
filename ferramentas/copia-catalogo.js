@@ -3,6 +3,7 @@
    e só usa a chave pública: lê o mesmo que qualquer visitante do site. */
 const fs = require('fs');
 const path = require('path');
+const Regras = require('../js/regras.js');
 
 const CAMPOS = ['id', 'nome', 'tipo', 'categoria', 'ordem', 'visivel', 'novidade', 'cor_capa', 'preco', 'preco_prazo', 'parcelas_carne', 'cores', 'especificacoes'];
 const CONFIG_PADRAO = { tema: 'showroom', taxa_cartao: 0.179, parcelas_cartao: 21 };
@@ -36,7 +37,7 @@ function montaCopia(produtos, config, fotosLocais) {
       ...cor,
       fotos: (cor.fotos || []).map(f => (fotosLocais.has(f.src) ? { ...f, src: fotosLocais.get(f.src) } : { ...f }))
     }));
-    return linha;
+    return Regras.precosDeVenda(linha);
   });
   return { config: cfg, produtos: lista };
 }

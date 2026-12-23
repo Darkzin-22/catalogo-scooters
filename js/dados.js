@@ -21,7 +21,7 @@
     const modelos = linhas
       .filter(p => p.visivel !== false)
       .sort((a, b) => (a.ordem ?? 0) - (b.ordem ?? 0))
-      .map(p => Regras.normalizaProduto(p, cfg));
+      .map(p => Regras.modeloDeVenda(p, cfg));
     return { config: cfg, modelos, origem };
   }
 
@@ -40,7 +40,14 @@
   async function daCopia(fetch, base) {
     const dados = await lerJson(fetch, base + 'catalogo.json');
     /* formato antigo ({modelos}) já vem pronto para o site: pode aparecer por alguns minutos por causa do cache */
-    if (Array.isArray(dados.modelos)) return { config: { ...CONFIG_PADRAO }, modelos: dados.modelos, origem: 'copia' };
+    if (Array.isArray(dados.modelos)) {
+      const modelos = dados.modelos.map(m => {
+        if (!Regras.esgotado(m)) return m;
+        const venda = Regras.modeloDeVenda({ ...m, parcelas_carne: m.crediario?.parcelas }, CONFIG_PADRAO);
+        return { ...m, preco: venda.preco, preco_prazo: venda.preco_prazo, crediario: venda.crediario, cartao: venda.cartao };
+      });
+      return { config: { ...CONFIG_PADRAO }, modelos, origem: 'copia' };
+    }
     return monta(dados.produtos || [], dados.config, 'copia');
   }
 

@@ -167,8 +167,8 @@
    "visivel": true,
    "novidade": false,
    "cor_capa": 0,
-   "preco": 799999,
-   "preco_prazo": 1099999,
+   "preco": 0,
+   "preco_prazo": 0,
    "parcelas_carne": 18,
    "cores": [
     {
@@ -437,8 +437,8 @@
    "visivel": true,
    "novidade": false,
    "cor_capa": 0,
-   "preco": 899999,
-   "preco_prazo": 1199999,
+   "preco": 0,
+   "preco_prazo": 0,
    "parcelas_carne": 18,
    "cores": [
     {

@@ -5,6 +5,18 @@
   const TAXA_PADRAO = 0.179;
   const PARCELAS_CARTAO = 21;
 
+  // O aviso vale para todas as cores dos modelos indicados.
+  const semEstoque = new Set(['sy-jet', 'r-14']);
+  function esgotado(modelo) {
+    return semEstoque.has(modelo?.id);
+  }
+
+  // Os preços-base permanecem no cadastro para reposição. O site, o painel
+  // e a cópia diária usam os preços de venda, antes de calcular as parcelas.
+  function precosDeVenda(produto) {
+    return esgotado(produto) ? { ...produto, preco: 0, preco_prazo: 0 } : produto;
+  }
+
   function parcelaCartao(preco, taxa = TAXA_PADRAO, parcelas = PARCELAS_CARTAO) {
     return Math.round(preco / (1 - taxa) / parcelas);
   }
@@ -59,7 +71,11 @@
     };
   }
 
-  const Regras = { TAXA_PADRAO, PARCELAS_CARTAO, parcelaCartao, parcelaCarne, paraCentavos, brl, textoParaFicha, fichaParaTexto, slug, normalizaProduto };
+  function modeloDeVenda(linha, config) {
+    return normalizaProduto(precosDeVenda(linha), config);
+  }
+
+  const Regras = { TAXA_PADRAO, PARCELAS_CARTAO, parcelaCartao, parcelaCarne, paraCentavos, brl, textoParaFicha, fichaParaTexto, slug, esgotado, precosDeVenda, modeloDeVenda, normalizaProduto };
   if (typeof module !== 'undefined' && module.exports) module.exports = Regras;
   if (raiz) raiz.Regras = Regras;
 })(typeof window !== 'undefined' ? window : null);
