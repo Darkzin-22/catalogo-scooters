@@ -16,8 +16,17 @@
     return r.json();
   }
 
+  // Migra somente a escolha anterior à vitrine Rubi. O banco atualiza
+  // atualizado_em a cada escolha no painel, inclusive ao voltar ao Viaduto.
+  function temaDoCatalogo(config) {
+    const anterior = config?.tema === 'viaduto' &&
+      Date.parse(config.atualizado_em) === Date.parse('2026-12-23T18:54:13.775Z');
+    return anterior ? 'box-grafite' : config?.tema;
+  }
+
   function monta(linhas, config, origem) {
     const cfg = { ...CONFIG_PADRAO, ...(config || {}) };
+    cfg.tema = temaDoCatalogo(cfg);
     const modelos = linhas
       .filter(p => p.visivel !== false)
       .sort((a, b) => (a.ordem ?? 0) - (b.ordem ?? 0))
@@ -30,7 +39,7 @@
     const opcoes = { headers: { apikey: cfg.supabaseKey } };
     const [produtos, config] = await comTempoLimite(Promise.all([
       lerJson(fetch, base + 'produtos?select=*&visivel=eq.true&order=ordem', opcoes),
-      lerJson(fetch, base + 'config?select=tema,taxa_cartao,parcelas_cartao&id=eq.1', opcoes)
+      lerJson(fetch, base + 'config?select=tema,atualizado_em,taxa_cartao,parcelas_cartao&id=eq.1', opcoes)
     ]), tempoLimite);
     if (!Array.isArray(produtos) || !produtos.length) throw new Error('Supabase sem produtos');
     const c = Array.isArray(config) && config[0] ? config[0] : {};
@@ -58,7 +67,7 @@
     return daCopia(fetch, base);
   }
 
-  const Dados = { carregaCatalogo, CONFIG_PADRAO };
+  const Dados = { carregaCatalogo, CONFIG_PADRAO, temaDoCatalogo };
   if (typeof module !== 'undefined' && module.exports) module.exports = Dados;
   if (raiz) raiz.Dados = Dados;
 })(typeof window !== 'undefined' ? window : null);

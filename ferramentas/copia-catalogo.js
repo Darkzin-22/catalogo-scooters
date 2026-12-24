@@ -4,6 +4,7 @@
 const fs = require('fs');
 const path = require('path');
 const Regras = require('../js/regras.js');
+const { temaDoCatalogo } = require('../js/dados.js');
 
 const CAMPOS = ['id', 'nome', 'tipo', 'categoria', 'ordem', 'visivel', 'novidade', 'cor_capa', 'preco', 'preco_prazo', 'parcelas_carne', 'cores', 'especificacoes'];
 const CONFIG_PADRAO = { tema: 'showroom', taxa_cartao: 0.179, parcelas_cartao: 21 };
@@ -26,7 +27,7 @@ function nomeLocal(src, supabaseUrl) {
 function montaCopia(produtos, config, fotosLocais) {
   const cfg = { ...CONFIG_PADRAO };
   if (config) {
-    if (typeof config.tema === 'string' && config.tema) cfg.tema = config.tema;
+    if (typeof config.tema === 'string' && config.tema) cfg.tema = temaDoCatalogo(config);
     if (Number(config.taxa_cartao) >= 0 && Number(config.taxa_cartao) < 1) cfg.taxa_cartao = Number(config.taxa_cartao);
     if (Number(config.parcelas_cartao) >= 1) cfg.parcelas_cartao = Number(config.parcelas_cartao);
   }
@@ -62,7 +63,7 @@ async function principal() {
   };
   const [produtos, configs] = await Promise.all([
     pede('produtos?select=*&visivel=eq.true&order=ordem'),
-    pede('config?select=tema,taxa_cartao,parcelas_cartao&id=eq.1')
+    pede('config?select=tema,atualizado_em,taxa_cartao,parcelas_cartao&id=eq.1')
   ]);
   if (!Array.isArray(produtos) || !produtos.length) throw new Error('O Supabase não devolveu nenhum produto; a cópia antiga fica como está.');
 

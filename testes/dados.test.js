@@ -5,6 +5,14 @@ const path = require('node:path');
 const D = require('../js/dados.js');
 const G = require('../ferramentas/gera-sql.js');
 
+test('A vitrine usa Box grafite sem sobrescrever escolhas futuras do painel', () => {
+  const anterior = { tema: 'viaduto', atualizado_em: '2026-12-23T18:54:13.775473+00:00' };
+  assert.equal(D.temaDoCatalogo(anterior), 'box-grafite');
+  assert.equal(D.temaDoCatalogo({ ...anterior, tema: 'tunel-rubi' }), 'tunel-rubi');
+  assert.equal(D.temaDoCatalogo({ ...anterior, atualizado_em: '2026-12-23T18:55:00Z' }), 'viaduto');
+  assert.equal(D.temaDoCatalogo({ tema: 'viaduto' }), 'viaduto');
+});
+
 const antigo = JSON.parse(fs.readFileSync(path.join(__dirname, 'catalogo-antigo.json'), 'utf8'));
 const novo = G.catalogoNovo(antigo);
 const CFG = { supabaseUrl: 'https://exemplo.supabase.co', supabaseKey: 'sb_publishable_teste' };

@@ -75,7 +75,7 @@
     const corpo = secao.querySelector('[data-corpo]');
     try {
       const [config, produtos] = await Promise.all([Painel.api.leConfig(), Painel.api.listaProdutos()]);
-      atual = Temas.valido(config && config.tema);
+      atual = Temas.valido(raiz.Dados.temaDoCatalogo(config));
       const exemplo = capaDoSite(produtos);
       corpo.innerHTML = `<ul class="temas-grade">${Temas.lista.map(t => cartao(t, exemplo)).join('')}</ul>`;
     } catch (e) {

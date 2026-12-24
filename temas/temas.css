@@ -1,4 +1,4 @@
-/* Os 20 visuais do site. Todos seguem a mesma paleta preta e vermelha; cada um muda o fundo animado
+/* Visuais do site. Todos seguem a mesma paleta preta e vermelha. Cada um muda o fundo animado
    (desenhado em canvas pelo temas/fundos.js), a letra dos títulos, o arredondamento e o véu sobre o fundo.
    As regras valem para qualquer elemento com data-tema (o painel usa isso nas miniaturas), não só para a página. */
 
@@ -53,6 +53,7 @@
 
 /* camada do fundo animado: fica atrás de tudo, não recebe clique e aparece suave quando o visual entra */
 .fundo-tema{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-1;pointer-events:none;overflow:hidden;display:none;contain:strict;background:var(--fundo)}
+.fundo-tema.central{position:absolute;inset:0;height:auto;width:auto}
 [data-tema] .fundo-tema{display:block}
 html[data-tema]{background:var(--fundo)}
 .fundo-tema canvas{position:absolute;inset:0;width:100%;height:100%;display:block;animation:fundo-entra .9s ease-out both}
@@ -64,8 +65,28 @@ html[data-tema]{background:var(--fundo)}
 .fundo-tema::after{z-index:2;background:radial-gradient(ellipse 64% 60% at 50% 46%,rgba(7,4,7,var(--veu)),rgba(7,4,7,calc(var(--veu) * .5)) 64%,rgba(7,4,7,calc(var(--veu) * .18)))}
 
 /* o brilho vermelho atrás das scooters no topo fica mais leve, para não brigar com o fundo */
-[data-tema] .showroom::before{opacity:.55}
+[data-tema] .showroom::before{opacity:var(--brilho-vitrine,.55)}
 [data-tema] .showroom h1,[data-tema] .h2,[data-tema] .painel h2{text-shadow:var(--brilho-titulo)}
+
+/* Coleção rubi. A iluminação já faz parte do desenho. */
+[data-tema="box-grafite"],[data-tema="tunel-rubi"],[data-tema="eclipse-rubi"],[data-tema="asfalto"],
+[data-tema="carbono-rubi"],[data-tema="seda"],[data-tema="curva"],[data-tema="laminas"],
+[data-tema="espelho"],[data-tema="feixes"]{
+  --fonte-titulo:'Saira','Inter Tight',Arial,sans-serif;
+  --brilho-vitrine:0;
+  --brilho-titulo:none;
+  --veu:.05;
+}
+[data-tema="box-grafite"]{--fundo:#09090b}
+[data-tema="tunel-rubi"]{--fundo:#0a0a0c}
+[data-tema="eclipse-rubi"]{--fundo:#070708}
+[data-tema="asfalto"]{--fundo:#040406}
+[data-tema="carbono-rubi"]{--fundo:#09090b}
+[data-tema="seda"]{--fundo:#080609}
+[data-tema="curva"]{--fundo:#040405}
+[data-tema="laminas"]{--fundo:#070608}
+[data-tema="espelho"]{--fundo:#060607}
+[data-tema="feixes"]{--fundo:#050507}
 
 /* ===================== 1. Faixas de pista ===================== */
 [data-tema="pista"]{--fundo:#151115;--fonte-titulo:'Saira','Inter Tight',Arial,sans-serif;--raio-k:.55;--veu:.3}
