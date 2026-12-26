@@ -3,29 +3,46 @@
   'use strict';
   const $ = id => document.getElementById(id);
   const reduzir = raiz.matchMedia('(prefers-reduced-motion: reduce)');
-  const vertical = raiz.matchMedia('(max-width: 900px) and (orientation: portrait), (max-width: 900px) and (min-height: 501px)');
-
-  // Os pontos de cada peça estão calibrados para os recortes locais de cada cor.
-  // A ordem das fotos (perfil, freio, frente, painel) independe da ordem do cadastro.
+  // Perfil, freio, frente, painel e vista em três quartos, independentemente
+  // da posição das fotos no cadastro. Para a azul temos também os PNGs de origem.
   const cores = [
-    { nome: 'EUA', amostra: '#1a47dd', prefixo: 'bot-x26-cor-', fotos: ['1797527233356', '1797527153164', '1797527193340', '1797527280873'] },
-    { nome: 'Preto', amostra: '#141418', prefixo: 'bot-x26-preto-', fotos: ['1797616592142', '1797616681015', '1797616637283', '1797616727717'] },
-    { nome: 'Carbono', amostra: '#87888a', prefixo: 'novo-nova-cor-', fotos: ['1797367258684', '1797367504591', '1797367396912', '1797367577245'] }
+    { nome: 'EUA', amostra: '#1a47dd', prefixo: 'bot-x26-cor-', fotos: ['1797527233356', '1797527153164', '1797527193340', '1797527280873', '1797527173765'],
+      originais: ['perfil', 'freio', 'frente', 'painel'] },
+    { nome: 'Preto', amostra: '#141418', prefixo: 'bot-x26-preto-', fotos: ['1797616592142', '1797616681015', '1797616637283', '1797616727717', '1797616658762'] },
+    { nome: 'Carbono', amostra: '#87888a', prefixo: 'novo-nova-cor-', fotos: ['1797367258684', '1797367504591', '1797367396912', '1797367577245', '1797367461511'] }
   ];
+  // Em cada cor: centro horizontal, centro vertical e diâmetro do recorte
+  // em frações da foto. A última medida é relativa à altura do arquivo.
   const partes = [
-    { rotulo: 'Suspensão', grupo: 'Conforto', nome: 'Suspensão traseira', texto: 'Dois amortecedores, um de cada lado da roda, suavizam os impactos do caminho.',
-      foto: 0, xy: [[.209,.72], [.198,.717], [.215,.72]], escala: 1.8 },
-    { rotulo: 'Freios', grupo: 'Frenagem', nome: 'Freio a disco', texto: 'Ao acionar o freio, as pastilhas pressionam o disco da roda dianteira e reduzem a velocidade.',
-      foto: 1, xy: [[.162,.813], [.13,.82], [.15,.808]], escala: 1.88 },
-    { rotulo: 'Pneus', grupo: 'Rodas', nome: 'Pneus largos', texto: 'Os sulcos em V se estendem do centro às laterais da banda de rodagem.',
-      foto: 2, xy: [[.49,.89], [.5,.89], [.51,.88]], escala: 2.37 },
+    { rotulo: 'Suspensão', grupo: 'Conforto', nome: 'Suspensão traseira', texto: 'A dupla de amortecedores traseiros ajuda a suavizar os impactos do caminho.',
+      foto: 0, recorte: [[.265,.672,.315], [.212,.717,.352], [.203,.72,.336]] },
+    { rotulo: 'Freios', grupo: 'Frenagem', nome: 'Freio a disco', texto: 'Na roda dianteira, as pastilhas pressionam o disco quando você aperta o manete.',
+      foto: 1, recorte: [[.22,.736,.302], [.132,.809,.339], [.133,.804,.323]] },
+    { rotulo: 'Pneus', grupo: 'Rodas', nome: 'Pneus largos', texto: 'O desenho em V dos sulcos vai do centro do pneu até as laterais.',
+      foto: 2, recorte: [[.486,.815,.257], [.482,.874,.25], [.452,.865,.25]] },
     { rotulo: 'Farol', grupo: 'Iluminação', nome: 'Farol central', texto: 'Logo abaixo do guidão, duas luzes laterais acompanham o farol redondo.',
-      foto: 2, xy: [[.486,.353], [.496,.398], [.506,.396]], escala: 2.14 },
+      foto: 2, recorte: [[.51,.416,.25], [.496,.398,.291], [.506,.396,.28]] },
     { rotulo: 'Painel', grupo: 'Instrumentos', nome: 'Painel digital', texto: 'Acompanhe a velocidade e a carga da bateria no visor central do guidão.',
-      foto: 3, xy: [[.5,.313], [.50,.36], [.50,.271]], escala: 1.87 },
-    { rotulo: 'Banco', grupo: 'Conforto', nome: 'Banco e encosto', texto: 'O banco alongado termina em um encosto acolchoado para apoiar as costas.',
-      foto: 0, xy: [[.26,.51], [.26,.51], [.23,.495]], escala: 1.27 }
+      foto: 3, recorte: [[.506,.539,.237], [.50,.36,.28], [.50,.376,.295]] },
+    { rotulo: 'Banco', grupo: 'Conforto', nome: 'Banco e encosto', texto: 'O banco alongado tem um encosto acolchoado para apoiar as costas.',
+      foto: 0, recorte: [[.303,.463,.572], [.27,.49,.59], [.276,.488,.636]] }
   ];
+
+  function caminho(cor, n) {
+    return cor.originais?.[n] ? 'assets/bot/' + cor.originais[n] + '.png'
+      : 'fotos/enviadas/' + cor.prefixo + cor.fotos[n] + '.webp';
+  }
+
+  // O navegador rasteriza a foto uma única vez, no tamanho final. Evita
+  // esticar a camada já reduzida pelo navegador em monitores grandes.
+  function enquadrar(img, diametro, [x, y, proporcao]) {
+    const altura = Math.min(img.naturalHeight, Math.round(diametro / proporcao));
+    const largura = Math.round(altura * img.naturalWidth / img.naturalHeight);
+    img.style.width = largura + 'px';
+    img.style.height = altura + 'px';
+    img.style.left = Math.round(diametro/2 - x*largura) + 'px';
+    img.style.top = Math.round(diametro/2 - y*altura) + 'px';
+  }
 
   function montarVideo(filme) {
     const botao = $('playFilm');
@@ -85,15 +102,71 @@
       b.textContent = parte.rotulo;
       return b;
     });
-    const fotos = cores[tom].fotos.map(() => {
+    const visor = $('zoom');
+    const moto = $('bot-inteira');
+    const ampla = raiz.matchMedia('(min-width: 701px), (max-height: 600px) and (orientation: landscape)');
+    let exibida, alvo = '', capa = '';
+    function fotoInteira() {
+      const src = caminho(cores[tom], 4);
+      if (!ampla.matches || src === capa) return;
+      capa = src;
       const img = new Image();
       img.alt = '';
-      img.style.opacity = '0';
+      img.onload = () => {
+        if (capa !== src) return;
+        const camada = raiz.Vitrine.quadro(img, true);
+        moto.replaceChildren(camada);
+        if (!reduzir.matches) camada.animate?.([{opacity:0}, {opacity:1}], {duration:340});
+      };
+      img.onerror = () => { if (capa === src) moto.replaceChildren(); };
+      img.src = src;
+    }
+    function exibirDetalhe() {
+      const parte = partes[ativo];
+      if (!visivel || !parte) return;
+      fotoInteira();
+      const chave = tom + '-' + ativo;
+      if (alvo === chave) return;
+      alvo = chave;
+      const img = new Image();
+      const recorte = parte.recorte[tom];
+      img.alt = '';
       img.decoding = 'async';
-      img.onload = agendar;
-      img.onerror = () => { img.style.opacity = '0'; agendar(); };
-      $('zoom').append(img);
-      return img;
+      img.onload = () => {
+        if (alvo !== chave) return;
+        enquadrar(img, visor.clientWidth, recorte);
+        exibida = { img, recorte };
+        const velha = visor.lastElementChild;
+        visor.replaceChildren(img);
+        if (!reduzir.matches && velha) {
+          visor.prepend(velha);
+          velha.animate([{opacity:1}, {opacity:0}], {duration:300,fill:'forwards'}).onfinish = () => {
+            if (velha !== exibida?.img) velha.remove();
+          };
+          img.animate([{opacity:0}, {opacity:1}], {duration:340});
+        }
+      };
+      img.onerror = () => {
+        if (alvo !== chave) return;
+        visor.replaceChildren();
+        exibida = null;
+        visor.textContent = 'Foto indisponível';
+      };
+      img.src = caminho(cores[tom], parte.foto);
+    }
+    function ajustar() {
+      if (exibida) enquadrar(exibida.img, visor.clientWidth, exibida.recorte);
+      if (visivel) fotoInteira();
+      agendar();
+    }
+    if ('ResizeObserver' in raiz) new ResizeObserver(ajustar).observe(visor);
+    ampla.addEventListener?.('change', ajustar);
+    $('stops').addEventListener('keydown', e => {
+      if (!['ArrowLeft','ArrowRight'].includes(e.key)) return;
+      e.preventDefault();
+      const i = (passos.indexOf(e.target) + (e.key === 'ArrowLeft' ? -1 : 1) + partes.length) % partes.length;
+      passos[i].focus({ preventScroll: true });
+      ir(i);
     });
     const amostras = tons.map(i => {
       const b = botao('paint', cores[i].nome, () => escolher(i));
@@ -102,12 +175,11 @@
       return b;
     });
     function escolher(i) {
-      if (i === tom && fotos[0].src) return;
       tom = i;
       const cor = cores[tom];
       $('tom-bot').textContent = tom === 0 ? 'Azul EUA' : cor.nome;
       amostras.forEach((b, n) => b.setAttribute('aria-pressed', tons[n] === tom));
-      fotos.forEach((img, n) => { img.src = 'fotos/enviadas/' + cor.prefixo + cor.fotos[n] + '.webp'; });
+      exibirDetalhe();
       agendar();
     }
     $('vejaBOT')?.addEventListener('click', () => {
@@ -121,7 +193,7 @@
     function desenhar() {
       quadro = 0;
       if (!visivel) return;
-      const w = palco.clientWidth, h = palco.clientHeight;
+      const h = palco.clientHeight;
       const progresso = (nav.offsetHeight - area.getBoundingClientRect().top) / Math.max(1, area.offsetHeight - h);
       const posicao = limitar(progresso) * trechos - .25;
       const indice = Math.min(partes.length - 1, Math.max(0, Math.round(posicao)));
@@ -134,6 +206,8 @@
         $('peca').replaceChildren(inicio + ' ', destaque);
         $('texto').textContent = parte.texto;
         $('tema').textContent = parte.grupo;
+        $('numero-peca').textContent = String(indice+1).padStart(2,'0');
+        palco.style.setProperty('--angulo', (indice * 60) + 'deg');
         passos.forEach((b, i) => b.setAttribute('aria-pressed', i === indice));
         if (!reduzir.matches) {
           legenda.getAnimations?.().forEach(a => a.cancel());
@@ -141,36 +215,18 @@
             { duration:390, easing:'cubic-bezier(.2,.65,.3,1)' });
         }
       }
-      // Somente a peça escolhida permanece em foco, mesmo com a rolagem parada a meio caminho.
-      const img = fotos[parte.foto];
-      if (!img.naturalWidth) return;
-      const movel = vertical.matches;
-      const ax = w * (movel ? .5 : .696), ay = h * (movel ? .314 : .465);
-      const base = movel ? Math.min(h * .69, w * 1.22) : Math.min(h * 1.04, w * .72);
-      const [x,y] = parte.xy[tom];
-      const altura = base * parte.escala;
-      const largura = altura * img.naturalWidth / img.naturalHeight;
-      const deslocar = 'translate3d(' + (ax - x*largura) + 'px,' + (ay - y*altura) + 'px,0)';
-      const mudar = img.style.opacity !== '1';
-      img.style.height = base + 'px';
-      img.style.width = 'auto';
-      // Quando a vista frontal continua a mesma, a câmera desliza do pneu ao farol.
-      img.style.transitionProperty = mudar ? 'opacity' : 'opacity, transform';
-      img.style.transform = deslocar + ' scale(' + parte.escala + ')';
-      if (mudar) {
-        fotos.forEach(outro => { outro.style.opacity = outro === img ? '1' : '0'; });
-      }
+      exibirDetalhe();
     }
     function mostrar(valor) {
       visivel = valor;
-      if (visivel && !fotos[0].src) escolher(tom);
       agendar();
     }
+    escolher(tom);
     if ('IntersectionObserver' in raiz) {
       new IntersectionObserver(([entrada]) => mostrar(entrada.isIntersecting), { rootMargin: '65% 0px' }).observe(area);
     } else mostrar(true);
     raiz.addEventListener('scroll', agendar, { passive: true });
-    raiz.addEventListener('resize', agendar);
+    raiz.addEventListener('resize', ajustar);
     reduzir.addEventListener?.('change', agendar);
   }
 

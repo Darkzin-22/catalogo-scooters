@@ -333,7 +333,7 @@ dialog[open] .janela{animation:janela .5s var(--ease) both}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
 </style>
-<link rel="stylesheet" href="loja.css">
+<link rel="stylesheet" href="loja.css?v=detalhes2">
 </head>
 <body>
 <div class="fundo-tema" aria-hidden="true"><canvas></canvas></div>
@@ -395,15 +395,22 @@ dialog[open] .janela{animation:janela .5s var(--ease) both}
 </section>
 <section id="partes" aria-label="Detalhes da BOT X26">
  <div class="pinned">
-  <div id="zoom" aria-hidden="true"></div>
-  <div class="shade" aria-hidden="true"></div>
+  <div class="estudio-bot" aria-hidden="true">
+   <div class="moto-bot" id="bot-inteira"></div>
+   <div class="lente-bot">
+    <div id="zoom"></div>
+   </div>
+  </div>
   <div class="tourTop">
    <span class="tourBrand">BOT <b>X26</b></span>
    <div id="paint" role="group" aria-label="Cor da BOT X26"></div>
    <span id="tom-bot"></span>
    <a href="#giro"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 16c-4-.6-7-2.3-7-4.4C2 9 6.5 7 12 7s10 2 10 4.6c0 1.9-2.2 3.4-5.5 4.2M7 13l3 3-3 2.6"/></svg>Ver 360°</a>
   </div>
-  <div class="caption" aria-live="polite" aria-atomic="true"><span class="kicker" id="tema"></span><h2 id="peca"></h2><p id="texto"></p></div>
+  <div class="caption" aria-live="polite" aria-atomic="true">
+   <div class="kicker"><span id="tema"></span><span class="numeracao" aria-hidden="true"><b id="numero-peca"></b> / 06</span></div>
+   <h2 id="peca"></h2><p id="texto"></p>
+  </div>
   <div class="steps" role="group" aria-label="Partes da BOT X26">
    <button type="button" id="prevPart" aria-label="Detalhe anterior"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M14.5 5 8 12l6.5 7"/></svg></button>
    <div id="stops"></div>
@@ -506,7 +513,7 @@ dialog[open] .janela{animation:janela .5s var(--ease) both}
 <script src="js/vitrine.js?v=precos2"></script>
 <script src="js/giro.js?v=estoque1"></script>
 <script src="js/estatisticas.js"></script>
-<script src="js/passeio.js"></script>
+<script src="js/passeio.js?v=detalhes2"></script>
 <script src="js/filtros.js"></script>
 <script src="js/catalogo.js" defer></script>
 </body>
