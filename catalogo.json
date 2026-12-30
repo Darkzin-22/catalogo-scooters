@@ -519,8 +519,8 @@
    "visivel": true,
    "novidade": false,
    "cor_capa": 2,
-   "preco": 499999,
-   "preco_prazo": 699999,
+   "preco": 599999,
+   "preco_prazo": 799999,
    "parcelas_carne": 18,
    "cores": [
     {
@@ -590,6 +590,42 @@
    ]
   },
   {
+   "id": "mini-moto",
+   "nome": "Mini Moto",
+   "tipo": "Moto elétrica infantil",
+   "categoria": "infantil",
+   "ordem": 50,
+   "visivel": true,
+   "novidade": false,
+   "cor_capa": 0,
+   "preco": 249999,
+   "preco_prazo": 329999,
+   "parcelas_carne": 10,
+   "cores": [
+    {
+     "nome": "Grafite colorido",
+     "fotos": [
+      {
+       "src": "fotos/recorte/e0480a5a-9b07-4ae2-9dfe-201a7216cf99.webp",
+       "angulo": "Principal",
+       "recorte": true
+      }
+     ],
+     "amostra": "conic-gradient(#ff3fa4,#ffd23f,#3fd0ff,#7b3fff,#ff3fa4)"
+    }
+   ],
+   "especificacoes": [
+    "Motor elétrico: 350 W",
+    "Velocidade máxima: aproximadamente 20 a 25 km/h",
+    "Autonomia: aproximadamente 10 a 15 km",
+    "Capacidade de carga: aproximadamente 50 a 80 kg",
+    "Suspensão integrada",
+    "Suspensão dianteira",
+    "Amortecimento traseiro",
+    "Freio a disco traseiro"
+   ]
+  },
+  {
    "id": "triciclo-eletrico-sy-doska",
    "nome": "TRICICLO ELÉTRICO SY-DOSKA",
    "tipo": "Scooter elétrica",
@@ -598,8 +634,8 @@
    "visivel": true,
    "novidade": true,
    "cor_capa": 1,
-   "preco": 999999,
-   "preco_prazo": 1299999,
+   "preco": 899999,
+   "preco_prazo": 1199999,
    "parcelas_carne": 18,
    "cores": [
     {
@@ -693,42 +729,6 @@
     "Velocidade máxima    32 km/h",
     "Capacidade de carga\t150 a 200 kg",
     "Tempo de recarga\t4 a 8 horas"
-   ]
-  },
-  {
-   "id": "mini-moto",
-   "nome": "Mini Moto",
-   "tipo": "Moto elétrica infantil",
-   "categoria": "infantil",
-   "ordem": 50,
-   "visivel": true,
-   "novidade": false,
-   "cor_capa": 0,
-   "preco": 249999,
-   "preco_prazo": 329999,
-   "parcelas_carne": 10,
-   "cores": [
-    {
-     "nome": "Grafite colorido",
-     "fotos": [
-      {
-       "src": "fotos/recorte/e0480a5a-9b07-4ae2-9dfe-201a7216cf99.webp",
-       "angulo": "Principal",
-       "recorte": true
-      }
-     ],
-     "amostra": "conic-gradient(#ff3fa4,#ffd23f,#3fd0ff,#7b3fff,#ff3fa4)"
-    }
-   ],
-   "especificacoes": [
-    "Motor elétrico: 350 W",
-    "Velocidade máxima: aproximadamente 20 a 25 km/h",
-    "Autonomia: aproximadamente 10 a 15 km",
-    "Capacidade de carga: aproximadamente 50 a 80 kg",
-    "Suspensão integrada",
-    "Suspensão dianteira",
-    "Amortecimento traseiro",
-    "Freio a disco traseiro"
    ]
   },
   {
