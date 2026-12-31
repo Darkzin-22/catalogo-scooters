@@ -134,7 +134,7 @@
       const preco = disponivel(m)
         ? `<div><div class="cash">${br(m.preco)} <small>à vista</small></div>
             <span class="remark">Em até ${esc(m.crediario.parcelas)}x no carnê</span></div>
-            <button type="button" class="action" data-view="sim">Simular entrada ${icone('arrow')}</button>`
+            <button type="button" class="action" data-view="sim">Simular ${icone('arrow')}</button>`
         : `<div class="cash">${V.esgotado(m) ? 'Esgotado' : 'Consulte a loja'}</div>
             <button type="button" class="action" data-view="todos">Ver modelos ${icone('arrow')}</button>`;
       return `<div class="hero">${veiculo}
