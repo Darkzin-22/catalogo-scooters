@@ -8,7 +8,7 @@
 .filtro-temas [aria-pressed=true]{background:#323238;color:#fff;box-shadow:0 1px 5px #0004}
 .filtro-temas svg,.tema-acoes svg{width:15px;height:15px}
 .temas-grade,.selecao-ofertas,.opcoes-ofertas{display:grid;gap:18px;list-style:none;margin:0;padding:0;grid-template-columns:repeat(auto-fit,minmax(min(100%,278px),1fr))}
-.opcoes-ofertas{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opcoes-ofertas{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 .tema-cartao,.estilo-oferta{border-radius:17px;border:1px solid #333338;background:var(--p-cartao);min-width:0;position:relative;overflow:hidden;color:#fff;display:flex;flex-direction:column;padding:0}
 .tema-cartao:hover,.estilo-oferta:hover{border-color:#5b5b65}
 .tema-cartao.ativo,.estilo-oferta[aria-pressed=true]{border-color:#ff2846;box-shadow:0 0 0 1px #ff2846,0 6px 36px #e21e3510}

@@ -110,8 +110,7 @@
     const caixa = $('.box'), rodape = $('.dock'), botao = $('.motion');
     const movimento = raiz.matchMedia('(prefers-reduced-motion: reduce)');
     const selecionados = emOferta(modelos, ofertas);
-    $('nav [data-view="ofertas"]').hidden = !selecionados.length;
-    const estilo = ofertas?.estilo === 'etiqueta' ? 'etiqueta' : 'ouro';
+    const estilo = ['etiqueta','podio','portal','pulso'].includes(ofertas?.estilo) ? ofertas.estilo : 'ouro';
     let pausado = movimento.matches, indice = 0, aba = 'loja', simulando = false;
     let forma = 'carne', n = modelos[0].crediario.parcelas, entrada = '0';
 

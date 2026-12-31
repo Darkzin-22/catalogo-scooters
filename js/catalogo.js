@@ -271,7 +271,7 @@ function montaMostruario(tema,ofertas){
   }
   function abrirAncora(){
     if(location.hash==='#ofertas'){
-      mostruario.abrir('ofertas');
+      mostruario.abrir('loja');
       el.scrollIntoView({behavior:'instant'});
     }else if(location.hash==='#inicio')$('inicio').scrollIntoView({behavior:'instant'});
   }

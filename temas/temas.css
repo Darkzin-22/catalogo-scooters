@@ -117,3 +117,9 @@ html[data-tema]{background:var(--fundo)}
 @media (prefers-reduced-motion:reduce){
   .fundo-tema canvas{animation:none}
 }
+
+[data-tema="oferta-podio"]{--fundo:#17060c}
+
+[data-tema="oferta-portal"]{--fundo:#17060c}
+
+[data-tema="oferta-pulso"]{--fundo:#17060c}

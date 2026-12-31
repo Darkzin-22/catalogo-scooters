@@ -158,8 +158,6 @@
 }
 @media (prefers-reduced-motion:reduce){.mostruario.lg *{transition:none!important}}
 /* Fundos exclusivos das ofertas selecionadas. */
-.mostruario.lg nav button[data-view="ofertas"]{color:#ffe593}
-.mostruario.lg nav button[data-view="ofertas"][aria-pressed=true]{color:#341000;text-shadow:none;background:linear-gradient(175deg,#fff5ca,#ffd14c 68%,#ffb323)}
 .mostruario.lg.campaign .shade{background:linear-gradient(90deg,#120109d4,#20020499 25%,transparent 57%),linear-gradient(#1400056b,transparent 23%,transparent 78%,#100408b3)}
 .mostruario.lg.campaign h2 em{background:linear-gradient(#fff5be,#ffd556 60%,#ffac18);background-clip:text;-webkit-background-clip:text}
 .mostruario.lg .headline{display:inline-flex;gap:7px;align-items:center;border:1px solid #ffdc716b;border-radius:30px;background:linear-gradient(120deg,#ffe46823,#ffcb530d);color:#ffe499;font-weight:700;letter-spacing:.082em;font-size:11px;text-transform:uppercase;padding:6px 13px}
@@ -199,7 +197,6 @@
  .mostruario.lg.campaign[data-sale] .shade{background:linear-gradient(180deg,#16010988,transparent 20%,transparent 41%,#0c0008d1)}
  .mostruario.lg[data-sale=etiqueta] .hero .purchase{background:none;border-top-style:dashed;padding-top:12px}
  .mostruario.lg[data-sale=etiqueta] .hero .copy{background-color:#140f17bf}
- .mostruario.lg .ltop nav button[data-view="sim"]{display:none}
  .mostruario.lg .ltop nav button{padding-inline:clamp(7px,2cqw,15px)}
  .mostruario.lg.campaign .dock button{flex:1 0 63px}
  .mostruario.lg .headline{font-size:10px;padding:4px 10px}

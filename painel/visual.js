@@ -2,7 +2,7 @@
    da outra aba de novo antes de salvar. */
 (function ({Painel:P,Temas:T,Dados:D,Regras:R,Vitrine:V}){
   const {esc,icone}=P, chave='lq_favoritos';
-  const estilos={ouro:'Oferta relâmpago',etiqueta:'Etiqueta vermelha'};
+  const estilos={ouro:'Oferta relâmpago',etiqueta:'Etiqueta vermelha',podio:'Pódio rubi',portal:'Portal dourado',pulso:'Pulso elétrico'};
   let favoritos=new Set();
   try { favoritos=new Set(JSON.parse(localStorage.getItem(chave)||'[]')); } catch {}
   const capa=p=>p?.cores?.length && (V.capa(p,p.cor_capa||0)||V.capa(p,0))?.src;
@@ -115,9 +115,9 @@
     const ids=new Set(inicial.ids);
     let estilo=inicial.estilo;
     const exemplo=()=>produtos.find(p=>ids.has(p.id)&&capa(p))||produtos.find(capa);
-    s.innerHTML=`<div class="titulo-gestao"><div><h2>Estilo da oferta</h2>
-      <p>Escolha a placa e marque os produtos em destaque. Os preços do cadastro são mantidos.</p></div>
-      <a class="botao claro pequeno" href="../#ofertas" target="_blank" rel="noopener" data-conferir>Ver ofertas ${icone('externo')}</a></div>
+    s.innerHTML=`<div class="titulo-gestao"><div><h2>Fundo das ofertas</h2>
+      <p>Escolha um fundo para todos os produtos em oferta. O fundo dos demais modelos permanece igual. Os preços do cadastro são mantidos.</p></div>
+      <a class="botao claro pequeno" href="../#vitrine" target="_blank" rel="noopener" data-conferir>Ver vitrine ${icone('externo')}</a></div>
       <div class="opcoes-ofertas">${Object.entries(estilos).map(([id,nome])=>`<button type="button" class="estilo-oferta" data-estilo="${id}">
         ${mini('oferta-'+id,exemplo())}<span class="nome-placa">${nome}<i>${icone('ok')}</i></span></button>`).join('')}</div>
       <div class="titulo-gestao selecao-titulo"><div><h2>Produtos em oferta</h2><p>Somente modelos disponíveis podem participar.</p></div>

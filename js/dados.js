@@ -31,8 +31,8 @@
   const temaSeguro = id => idValido(id) && !id.startsWith('oferta-') ? id : CONFIG_PADRAO.tema;
 
   function ofertasValidas(ofertas, produtos) {
-    const estilo = ofertas?.estilo === 'etiqueta' ? 'etiqueta' : 'ouro';
-    const valido = ofertas?.estilo === 'ouro' || ofertas?.estilo === 'etiqueta';
+    const valido = ['ouro','etiqueta','podio','portal','pulso'].includes(ofertas?.estilo);
+    const estilo = valido ? ofertas.estilo : 'ouro';
     const ids = valido && Array.isArray(ofertas.ids) ? ofertas.ids : [];
     const disponiveis = produtos && new Set(produtos
       .filter(p => p.visivel !== false && p.preco > 0)
@@ -47,7 +47,7 @@
     const partes = typeof config?.tema === 'string' ? config.tema.split('|') : [];
     let ofertas = config?.ofertas;
     if (partes.length > 1) {
-      const estilo = /^oferta:(ouro|etiqueta)$/.exec(partes[1])?.[1];
+      const estilo = /^oferta:(ouro|etiqueta|podio|portal|pulso)$/.exec(partes[1])?.[1];
       ofertas = estilo && partes.length === 3 ? { estilo, ids: partes[2].split(',') } : null;
     }
     return { tema: temaDoCatalogo(config), ofertas: ofertasValidas(ofertas, produtos) };
