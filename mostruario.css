@@ -255,3 +255,25 @@
  .mostruario.lg .hero .copy,.mostruario.lg.esquerda .hero .copy{padding:12px 14px}
  .mostruario.lg .cname{font-size:12px}
 }
+
+/* Destaque comercial restrito aos modelos em oferta. */
+.mostruario.lg.campaign .hero .headline{
+ font-size:clamp(12px,3.3cqw,15px);padding:6px 14px;font-weight:900;
+ background:linear-gradient(165deg,#fff6c4,#ffcf46 52%,#ffae21);color:#291201;
+ border:1px solid #fff2bb;box-shadow:inset 0 1px #fff9,0 3px 15px #ff9e003d
+}
+.mostruario.lg.campaign[data-sale=etiqueta] .hero .headline,
+.mostruario.lg.campaign[data-sale=podio] .hero .headline{
+ background:linear-gradient(#ff3855,#c80022);color:white;border-color:#ffac9e
+}
+.mostruario.lg .dock button.promo{box-shadow:inset 0 0 0 1px #ffcf6c99}
+.mostruario.lg .dock button.promo .rotulo{color:#ffda7b}
+.mostruario.lg .dock button.promo[aria-pressed=true] .rotulo{color:inherit}
+.linha .modelo:has(.em-oferta){border-color:#ffcf62;background:linear-gradient(transparent 42%,#2b1a0a87,#09090b);box-shadow:inset 0 0 24px #ffaf2014}
+.linha .modelo .m-novo.em-oferta{padding:5px 11px;color:#fff;background:linear-gradient(150deg,#ff304c,#bc001e);border:1px solid #ffe5a0;font-size:12px;letter-spacing:.06em}
+.linha .modelo .m-novo.em-oferta:before{content:'⚡︎ ';color:#ffea79}
+@media(prefers-reduced-motion:no-preference){
+ .mostruario.lg.campaign .headline,.linha .modelo .m-novo.em-oferta{animation:selo-oferta 2.6s ease-in-out infinite}
+ @keyframes selo-oferta{50%{filter:brightness(1.13);box-shadow:0 0 16px #ffaf305c}}
+}
+#filtros,.mostruario .terms{scroll-margin-block:14px}

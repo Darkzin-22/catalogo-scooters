@@ -166,8 +166,8 @@
          oval(c,g(c,0,y,0,y+r,['#343438','#19191c','#09090a']),x,base,b,.51*r,rim,.007*r);
          contato(c,x,y,r);tex(c,w,h);
          if(!promoHero)return ()=>{};
-         const z=min(w*(thin?.304:.194),r*.81);
-         const cx=min(w-z*.57,x+(thin?w*.319:r*.88)),cy=max(y-.63*r,z*.51);
+         const z=min(w*(thin?.337:.216),r*.94);
+         const cx=min(w-z*.56,x+(thin?w*.319:r*.88)),cy=max(y-.63*r,z*.51);
          const shape=new Path2D(selo?'M0 -41 A41 41 0 1 1 0 41 A41 41 0 1 1 0 -41Z':
            faixa?'M-44 -19 H53 L44 19 H-53 Z':
            ingresso?'M-50 -21 H50 V-6 A6 6 0 0 0 50 6 V21 H-50 V6 A6 6 0 0 0 -50 -6 Z':
@@ -195,8 +195,8 @@
          c.fillText(titulo,0,1,selo?76:ingresso?79:86);
          c.restore();
          return(a,t)=>{
-           a.save();a.globalAlpha=.16+.09*sin(t*2);
-           light(a,cx,cy+z*(selo?.41:.21),z*.48,z*.09,cor);
+           a.save();a.globalAlpha=.4+.18*sin(t*2);
+           light(a,cx,cy+z*(selo?.41:.21),z*.5,z*.13,cor);
            a.restore();
          };
        };

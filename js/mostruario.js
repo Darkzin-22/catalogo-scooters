@@ -206,8 +206,9 @@
         const b = document.createElement('button');
         b.type = 'button';
         b.dataset.model = i;
+        b.classList.toggle('promo', selecionados.includes(i));
         b.setAttribute('aria-pressed', i === indice);
-        b.setAttribute('aria-label', m.nome + (V.esgotado(m) ? ', esgotado' : ''));
+        b.setAttribute('aria-label', m.nome + (selecionados.includes(i) ? ', em oferta' : '') + (V.esgotado(m) ? ', esgotado' : ''));
         adicionarFoto(b, m, corAtual(i), false);
         const texto = document.createElement('span');
         texto.className = 'rotulo';
@@ -265,6 +266,17 @@
       desenhar();
     }
 
+    function revelar(alvo) {
+      if (!alvo) return;
+      const r = alvo.getBoundingClientRect();
+      const altura = raiz.visualViewport?.height || raiz.innerHeight;
+      if (r.top < 0 || r.bottom > altura - 10) {
+        alvo.scrollIntoView({block:r.height > altura - 24 ? 'start' : 'center',
+          behavior:movimento.matches || Math.abs(r.top)>altura*1.5 ? 'instant' : 'smooth'});
+      }
+      if (!movimento.matches) alvo.animate?.([{opacity:.78},{opacity:1}],{duration:260});
+    }
+
     function abrir(view) {
       if (view === 'ofertas' && !selecionados.length) view = 'loja';
       if (view === 'todos') return todos();
@@ -276,6 +288,7 @@
         return selecionar(selecionados[0]);
       }
       desenhar();
+      revelar(simulando ? $('.terms') : el);
     }
 
     function pausar(valor) {
@@ -296,6 +309,8 @@
       else if (model != null) selecionar(+model);
       else if (color != null) selecionar(indice, +color);
       else if (pay) { forma = pay; desenhar(); }
+      if (pay) revelar($('.terms'));
+      else if (model != null || color != null) revelar($('.vehicle'));
       if (teclado && view !== 'todos') {
         const alvo = view === 'sim' ? '.terms h3' : view ? 'nav [data-view="' + view + '"]'
           : model != null ? '[data-model="' + model + '"]' : pay ? '[data-pay="' + pay + '"]' : '[data-color="' + color + '"]';
@@ -311,9 +326,11 @@
       atualizarConta();
     });
     el.addEventListener('change', ({target}) => {
+      if (target.matches('.slide,.amt')) return revelar($('.error')?.textContent ? $('.error') : $('.res'));
       if (!target.matches('.times')) return;
       n = Number(target.value);
       atualizarConta();
+      revelar($('.res'));
     });
     desenhar();
     movimento.addEventListener?.('change', () => pausar(movimento.matches));
