@@ -293,3 +293,11 @@ body.com-vitrine>.fundo-tema{opacity:.24;filter:saturate(.55)}
   .m-preco strong{font-size:clamp(.91rem,4.5vw,1.08rem)}
   .modelo[aria-selected=true] .m-sel{left:6px}
 }
+
+.linha .modelo[aria-selected=true] .m-novo{display:block}
+.linha .m-cores:has(i:only-child){display:none}
+@media(max-width:700px){
+ .linha .m-cores{flex-wrap:wrap;max-width:100%;gap:13px;padding:4px}
+ .linha .m-cores i{width:18px;height:18px}
+ .linha .m-preco{font-size:.83rem;line-height:1.36}
+}

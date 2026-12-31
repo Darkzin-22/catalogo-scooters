@@ -2,7 +2,7 @@
    da outra aba de novo antes de salvar. */
 (function ({Painel:P,Temas:T,Dados:D,Regras:R,Vitrine:V}){
   const {esc,icone}=P, chave='lq_favoritos';
-  const estilos={ouro:'Oferta relâmpago',etiqueta:'Etiqueta vermelha',podio:'Pódio rubi',portal:'Portal dourado',pulso:'Pulso elétrico'};
+  const estilos={ouro:'Oferta relâmpago',etiqueta:'Etiqueta vermelha',podio:'Pódio rubi',portal:'Portal dourado',pulso:'Pulso elétrico',sol:'Sol de Kyoto',cromo:'Galeria cromada',cofre:'Chuva de ouro'};
   let favoritos=new Set();
   try { favoritos=new Set(JSON.parse(localStorage.getItem(chave)||'[]')); } catch {}
   const capa=p=>p?.cores?.length && (V.capa(p,p.cor_capa||0)||V.capa(p,0))?.src;

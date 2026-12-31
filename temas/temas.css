@@ -123,3 +123,7 @@ html[data-tema]{background:var(--fundo)}
 [data-tema="oferta-portal"]{--fundo:#17060c}
 
 [data-tema="oferta-pulso"]{--fundo:#17060c}
+
+[data-tema="oferta-sol"]{--fundo:#070709}
+[data-tema="oferta-cromo"]{--fundo:#070709}
+[data-tema="oferta-cofre"]{--fundo:#070709}

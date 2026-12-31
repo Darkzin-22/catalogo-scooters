@@ -20,7 +20,7 @@ Temas.registra = registraDeVerdade;
 const VIDRO = ['farois', 'mola', 'power', 'setas', 'emblema', 'cristal', 'estudio', 'litoral', 'rotor', 'carga', 'serra', 'pneu', 'mural'].map(n => 'vidro-' + n);
 const RUBI = ['box-grafite', 'tunel-rubi', 'asfalto', 'carbono-rubi', 'laminas', 'espelho'];
 const IDS = [...VIDRO, ...RUBI, 'pista', 'comercio', 'carbono', 'viaduto', 'cruzamento', 'orla'];
-const OFERTAS = ['oferta-ouro', 'oferta-etiqueta', 'oferta-podio', 'oferta-portal', 'oferta-pulso'];
+const OFERTAS = ['oferta-ouro', 'oferta-etiqueta', 'oferta-podio', 'oferta-portal', 'oferta-pulso','oferta-sol','oferta-cromo','oferta-cofre'];
 
 test('os 13 visuais de vidro aparecem antes dos 12 preservados, sem duplicações nem campanhas', () => {
   assert.deepEqual(Temas.lista.map(t => t.id), IDS);
@@ -101,7 +101,7 @@ test('celular mostra os dois lados do estúdio e a faixa 360° centraliza o tún
   }
 });
 
-test('os 30 fundos desenham em miniatura, celular e tela larga, com as placas fora do simulador', () => {
+test('os 33 fundos desenham em miniatura, celular e tela larga, com as placas fora do simulador', () => {
   const vm = require('node:vm');
   const textos = [];
   function traco(...args) {

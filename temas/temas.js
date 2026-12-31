@@ -35,7 +35,7 @@
   const porId = Object.fromEntries(lista.map(t => [t.id, t]));
   const valido = id => (typeof id === 'string' && Object.hasOwn(porId, id) ? id : PADRAO);
   // Os estilos da campanha existem apenas na seção de ofertas e em suas miniaturas.
-  const oferta = id => /^oferta-(ouro|etiqueta|podio|portal|pulso)$/.test(id);
+  const oferta = id => /^oferta-(ouro|etiqueta|podio|portal|pulso|sol|cromo|cofre)$/.test(id);
   const posicao = id => id === 'oferta-ouro' ? 'esquerda' : porId[valido(id)].posicao || 'direita';
   const fontesCarregadas = new Set();
   let previa = null;

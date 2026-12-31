@@ -57,7 +57,7 @@ function montaShowroom(ofertas){
       ? '<strong>Esgotado</strong>Consultar reposição'
       : `<strong>${m.crediario.parcelas}x de ${brl(m.crediario.valor)}</strong><span>no carnezinho</span><span>${brl(m.preco)} à vista</span>`;
     return `<button type="button" class="modelo" role="tab" id="modelo-${i}" aria-controls="oferta" data-id="${esc(m.id)}" data-i="${i}" data-k="${k}" aria-selected="false" style="--i:${i}">
-      <span class="m-sel" aria-hidden="true">Selecionado</span>${destaques.has(m.id)?'<span class="m-novo em-oferta">Oferta</span>':m.novidade?'<span class="m-novo">Novidade</span>':''}
+      ${destaques.has(m.id)?'<span class="m-novo em-oferta">Oferta</span>':m.novidade?'<span class="m-novo">Novidade</span>':''}
       <span class="m-foto"><span class="sombra"></span></span>
       ${m.categoria==='scooters'?'':`<span class="m-tipo">${esc(m.tipo)}</span>`}
       <b class="${m.nome.length>18?'m-longo':''}">${esc(m.nome)}</b>
