@@ -1,0 +1,209 @@
+.mostruario.lg{--tint:#ff1c40;--blur:22px;--curve:29px;--light:#fff9f9;--sub:#eee7ec;--touch:42px;--margin:clamp(14px,3.4cqw,36px);--upper:clamp(16px,2.25cqw,24px);isolation:isolate;overflow:hidden;position:relative;container-type:inline-size;border-radius:22px;background:#120a0e;color:var(--light);font:400 14px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color-scheme:dark;letter-spacing:normal;text-align:left;font-variant-numeric:tabular-nums}
+.mostruario.lg{width:min(100%,1200px);margin:env(safe-area-inset-top,0px) auto 0;border-radius:0 0 22px 22px}
+.mostruario.lg *{box-sizing:border-box;min-width:0}
+.mostruario.lg a{text-decoration:none}
+.mostruario.lg .reflection{pointer-events:none}
+.mostruario.lg .vehicle{--ar:.85;--rear:79%}
+.mostruario.lg .dock .rotulo,.mostruario.lg .cname,.mostruario.lg .offer h2{overflow-wrap:anywhere}
+.mostruario.lg .offer h2{text-align:center;text-wrap:balance}
+.mostruario.lg .terms h3:focus,#titulo:focus{outline:0}
+@media(min-width:1201px){
+  .mostruario.lg{margin-block:18px;border-radius:22px}
+}
+.mostruario.lg :is(h2,h3,p){margin:0;color:inherit}
+.mostruario.lg :is(button,a),.mostruario.lg input,.mostruario.lg select{font:inherit;line-height:1.25;color:inherit}
+.mostruario.lg :is(button,a){position:relative;appearance:none;border:0;background:transparent;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:var(--touch);padding:0 13px;border-radius:99px;text-align:center;font-weight:600;letter-spacing:-.01em;transition:color .22s,box-shadow .22s,background-color .22s,transform .22s}
+.mostruario.lg :is(button,a,select,input[type=range]){cursor:var(--cursor-interaction,pointer)}
+.mostruario.lg :is(button,a,select,input):focus-visible{outline:2px solid #fefefe;outline-offset:2px}
+.mostruario.lg :is(button,a):hover{background-color:#ffffff14}
+.mostruario.lg :is(button,a):active{transform:scale(.97)}
+.mostruario.lg [hidden]{display:none!important}
+.mostruario.lg svg.icone{height:19px;width:19px;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.75;fill:none;flex-shrink:0}
+.mostruario.lg .shade{position:absolute;display:block;pointer-events:none;inset:0;width:100%;height:100%;background:linear-gradient(90deg,#050509dd 0%,#0b050bae 26%,#11070d0d 57%,transparent),linear-gradient(180deg,#03030973,transparent 22%,transparent 68%,#0504089c);z-index:-1}
+.mostruario.lg.esquerda .shade{transform:scaleX(-1)}
+.mostruario.lg.centro .shade{background:linear-gradient(180deg,#08050988,transparent 26%,transparent 52%,#040409ce)}
+.mostruario.lg .glass{position:relative;background:linear-gradient(146deg,#fff3f51e,#ffffff07 36%,#fff1f405 70%,#fff9fd18),#15151b50;border:1px solid #ffeef330;box-shadow:inset 0 1.5px 1px #fffafa48,inset 1px 0 1px #fff6f51a,inset 0 -1.5px 2px #fffcfb2a,inset 0 0 17px #fff6f50a,0 12px 29px #0000002e;backdrop-filter:saturate(160%) blur(var(--blur));-webkit-backdrop-filter:saturate(160%) blur(var(--blur));border-radius:var(--curve)}
+.mostruario.lg .glass:after,.mostruario.lg .action:after{content:"";position:absolute;pointer-events:none;inset:-1px;border-radius:inherit;padding:1.1px;background:linear-gradient(138deg,#ffffffc9,transparent 24%,#fff6f40a 55%,#ffffff16 73%,#ffffff83);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.mostruario.lg .ltop{display:grid;align-items:center;position:relative;grid-template-columns:1fr auto 1fr;margin:var(--upper) var(--margin) 0;z-index:2}
+.mostruario.lg .ltop img{object-fit:contain;height:clamp(45px,5.6cqw,57px);width:auto;margin-left:6px;filter:drop-shadow(0 1px 6px #0b010780)}
+.mostruario.lg nav.glass{display:flex;padding:4px;border-radius:99px;align-items:center}
+.mostruario.lg nav button{font-size:14px;min-height:37px;padding:0 clamp(14px,2.3cqw,26px);text-shadow:0 1px 3px #0006}
+.mostruario.lg nav button[aria-pressed=true],.mostruario.lg .modes button[aria-pressed=true]{background:linear-gradient(145deg,#ffffff4a,#ffffff22);box-shadow:inset 0 1px 2px #ffffff8a,0 3px 12px #0002,inset 0 -1px 1px #ffffff2f;color:white}
+.mostruario.lg .motion{justify-self:end;width:44px;height:44px;padding:0;border-radius:99px}
+.mostruario.lg .motion svg{stroke-width:0;fill:currentColor;width:16px}
+.mostruario.lg .box{min-height:clamp(420px,46cqw,475px);display:grid;position:relative}
+.mostruario.lg .hero{display:grid;position:relative;grid-template-columns:41% 59%;align-items:center;padding:18px 0}
+.mostruario.lg .vehicle{position:relative;cursor:zoom-in;min-height:0;padding:0;width:100%;height:clamp(335px,41cqw,445px);grid-area:1 / 2;display:grid;place-items:center;isolation:isolate}
+.mostruario.lg .vehicle:hover{background:none}
+.mostruario.lg .vehicle:before{content:"";position:absolute;bottom:9%;width:60%;height:15%;border-radius:50%;background:radial-gradient(ellipse,#060106e3 0%,#09040980 34%,transparent 70%);z-index:-1;filter:blur(5px);transform:rotate(-12deg)}
+.mostruario.lg .vehicle .shadebase{position:absolute;height:92%;aspect-ratio:var(--ar);max-width:94%;background:radial-gradient(ellipse 21% 4% at 20% 98%,#000e,transparent),radial-gradient(ellipse 26% 4.5% at 82% var(--rear),#08020ee3,transparent);z-index:-1;filter:blur(3px);overflow:visible}
+.mostruario.lg .vehicle :is(.livre,.reflection){position:absolute;inset:auto;width:94%;height:92%;max-width:none;object-fit:contain;object-position:50% 100%;display:block;filter:drop-shadow(1px 0 1px #ffedef77) drop-shadow(3px 8px 9px #0a0006ab)}
+.mostruario.lg .vehicle .reflection{height:92%;top:94%;scale:1 -.61;transform-origin:50% 100%;translate:0 -100%;opacity:.17;mask-image:linear-gradient(transparent 61%,black);filter:blur(4px);z-index:-1}
+.mostruario.lg .copy{grid-area:1 / 1;justify-self:center;margin-left:clamp(25px,5.1cqw,56px);width:calc(100% - clamp(25px,5.1cqw,56px));max-width:380px;display:flex;flex-direction:column;align-items:flex-start}
+.mostruario.lg .eyebrow{display:flex;align-items:center;gap:7px;font-size:11px;letter-spacing:.16em;line-height:1.3;font-weight:700;text-transform:uppercase;color:#ffe0e4}
+.mostruario.lg .eyebrow svg{width:16px;height:16px;stroke:#ff5471;fill:#ff5471}
+.mostruario.lg h2.name{font:italic 900 clamp(41px,7.1cqw,79px)/.99 Velo,Saira,Arial,sans-serif;text-transform:uppercase;letter-spacing:-.046em;margin:8px 0 0;overflow-wrap:anywhere;text-wrap:balance;text-shadow:0 6px 35px #13080a33}
+.mostruario.lg h2.name em{background:linear-gradient(179deg,#ffa1aa 0%,#ff365c 38%,#f51440 75%,#c00026 99%);background-clip:text;-webkit-background-clip:text;color:transparent;font-style:inherit}
+.mostruario.lg h2.med{font-size:clamp(36px,5.3cqw,58px)}
+.mostruario.lg h2.long{font-size:clamp(32px,4.55cqw,49px)}
+.mostruario.lg .spec{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:12px 0 17px;font-size:14px;color:#f9f2f6;font-weight:500}
+.mostruario.lg .spec span{display:flex;align-items:center;gap:6px}
+.mostruario.lg .spec svg{color:#e6d5de}
+.mostruario.lg .spec span+span{border-left:1px solid #fffcff44;padding-left:12px}
+.mostruario.lg .paints{display:flex;align-items:center;flex-wrap:wrap;column-gap:7px}
+.mostruario.lg .colors{display:flex;flex-wrap:wrap;align-items:center}
+.mostruario.lg .colors button{display:grid;place-items:center;width:36px;min-height:40px;padding:0}
+.mostruario.lg .colors button i{background:linear-gradient(153deg,#ffffff4d,#ffffff00 43%,#0004),var(--s);border-radius:50%;width:23px;height:23px;box-shadow:inset 0 1px 2px #fff7,inset 0 0 0 1px #ffffff55,0 3px 6px #0005}
+.mostruario.lg .colors button[aria-pressed=true] i{outline:1.5px solid white;outline-offset:3px}
+.mostruario.lg .cname{font-size:13px;color:#f5edf0;font-weight:500}
+.mostruario.lg .purchase{width:100%;padding:clamp(16px,2.25cqw,24px);margin-top:16px}
+.mostruario.lg .cash{font-size:clamp(24px,3.08cqw,34px);font-weight:650;letter-spacing:-.044em;line-height:1.15}
+.mostruario.lg .cash small{font-size:14px;font-weight:400;letter-spacing:0;color:var(--sub);white-space:nowrap}
+.mostruario.lg .remark{display:block;font-size:14px;line-height:1.45;color:var(--sub);margin-top:5px}
+.mostruario.lg .action{min-height:48px;width:100%;padding:10px 18px;gap:12px;margin-top:16px;justify-content:space-between;border-radius:99px;font-size:15px;font-weight:650;background:linear-gradient(177deg,#ffffff33,#ffffff03 35%,#7a001f22 80%,#ffdae322),var(--tint);box-shadow:0 7px 25px #f3063433,inset 0 1px 3px #ffffff82,inset 0 -3px 8px #9b021c52,0 1px 1px #52000d}
+.mostruario.lg .action:hover{filter:brightness(1.12)}
+.mostruario.lg .action svg{width:21px;height:21px}
+.mostruario.lg .dock{display:grid;grid-template-columns:repeat(var(--qtd),minmax(0,1fr));padding:6px;gap:4px;width:calc(100% - var(--margin)*2);margin:0 auto var(--upper);background-color:#15151f6b}
+.mostruario.lg .dock button{display:flex;padding:5px 5px 5px 9px;align-items:center;justify-content:center;gap:clamp(5px,1.1cqw,14px);border-radius:calc(var(--curve) - 5px);min-height:70px}
+.mostruario.lg .dock button[aria-pressed=true]{background:linear-gradient(120deg,#f2053d60,#ff5b8830 72%,#ffffff1e);box-shadow:inset 0 0 0 1px #ff859392,inset 1px 1px 5px #fff5,0 3px 9px #1900014a}
+.mostruario.lg .dock .livre{position:relative;inset:auto;width:clamp(43px,6.2cqw,64px);height:56px;object-fit:contain;filter:drop-shadow(1px 2px 2px #0f0008b5)}
+.mostruario.lg .dock .rotulo{text-align:left;display:grid;gap:3px;line-height:1.15;font-size:15px;font-weight:650}
+.mostruario.lg .dock small{font-size:12px;font-weight:400;color:#efdee4}
+.mostruario.lg.esquerda .hero{grid-template-columns:57% 43%}
+.mostruario.lg.esquerda .hero .vehicle{grid-area:1 / 1}
+.mostruario.lg.esquerda .copy{grid-area:1 / 2;margin:0 var(--margin) 0 0;width:calc(100% - var(--margin));padding:clamp(18px,2.5cqw,32px);background-color:#170c1380}
+.mostruario.lg.esquerda .purchase{padding:17px 0 0;border-top:1px solid #ffffff33}
+.mostruario.lg.esquerda h2.name{font-size:clamp(34px,6cqw,62px)}
+.mostruario.lg.esquerda h2.med{font-size:clamp(29px,4.3cqw,44px)}
+.mostruario.lg.esquerda h2.long{font-size:clamp(27px,4.1cqw,43px)}
+.mostruario.lg .simgrid{display:grid;grid-template-columns:48% 52%;align-items:center;padding:19px var(--margin);gap:0}
+.mostruario.lg .offer{display:grid;grid-template-columns:100%;justify-items:center;align-content:center;gap:7px;padding:8px;text-shadow:0 1px 7px #110309}
+.mostruario.lg .offer .paints{background:#09060d9e;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:24px;padding:1px 13px 1px 6px;border:1px solid #ffffff30;justify-content:center}
+.mostruario.lg .offer .vehicle{grid-area:auto;height:clamp(200px,26cqw,265px)}
+.mostruario.lg .offer h2{font:italic 900 clamp(23px,4cqw,47px)/1.13 Velo,Saira,Arial;text-transform:uppercase}
+.mostruario.lg .terms{padding:clamp(15px,2.35cqw,25px);background-color:#0e0913a6}
+.mostruario.lg .terms h3{font-size:22px;letter-spacing:-.04em;margin-bottom:14px}
+.mostruario.lg .modes{display:grid;grid-template-columns:1fr 1.2fr 1fr;border-radius:36px;border:1px solid #fff2;background:#0c0b104d;padding:3px}
+.mostruario.lg .modes button{min-height:36px;font-size:14px;padding:0 4px}
+.mostruario.lg .field{display:flex;justify-content:space-between;gap:8px;align-items:center;margin:16px 0 4px;font-size:15px}
+.mostruario.lg .field>span,.mostruario.lg .field select{border-radius:13px;border:1px solid #ffffff3d;padding:8px 9px;background:#ffffff0d;font-weight:600}
+.mostruario.lg .field select option{color:white;background:#211821}
+.mostruario.lg input.amt{border:none;background:none;width:98px;text-align:right;padding:2px}
+.mostruario.lg input[type=range]{accent-color:var(--tint);width:100%;margin:7px 0;height:19px}
+.mostruario.lg .res{border-top:1px solid #ffffff36;margin-top:16px;padding-top:15px}
+.mostruario.lg .res .cash{display:block;margin-bottom:9px}
+.mostruario.lg .res .remark{font-size:13px}
+.mostruario.lg .error{color:#ff9cac;font-weight:600}
+.mostruario.lg .return{margin-top:14px;padding:0;color:#fff}
+@container (min-width:701px){
+  .mostruario.lg.centro .hero{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto;padding:0 var(--margin) 12px}
+  .mostruario.lg.centro .hero .vehicle{grid-area:1 / 1;min-height:250px;height:100%;width:78%;justify-self:center}
+  .mostruario.lg.centro .copy{grid-area:2 / 1;width:100%;max-width:none;display:grid;grid-template-columns:1fr 1.35fr;align-items:center;margin:0;gap:6px;padding:16px 19px;background-color:#130d15a3}
+  .mostruario.lg.centro .spec,.mostruario.lg.centro .eyebrow{display:none}
+  .mostruario.lg.centro .name{font-size:clamp(29px,3.8cqw,40px);margin:0}
+  .mostruario.lg.centro .long{font-size:clamp(23px,3.2cqw,36px)}
+  .mostruario.lg.centro .purchase{padding:0;margin:0;display:flex;align-items:center;justify-content:space-between;gap:6px}
+  .mostruario.lg.centro .purchase button{width:auto;white-space:nowrap;font-size:14px;padding:10px 14px}
+  .mostruario.lg.centro .action{margin:0}
+  .mostruario.lg.centro .purchase .cash{font-size:clamp(21px,2.38cqw,26px)}
+  .mostruario.lg.centro .cash small{font-size:12px}
+  .mostruario.lg.centro .paints{margin-top:3px}
+  .mostruario.lg.centro .colors button{min-height:35px}
+  .mostruario.lg.centro .remark{font-size:13px}
+}
+@container (max-width:700px){
+  .mostruario.lg .ltop{display:flex;align-items:center;gap:4px;justify-content:space-between;margin:13px 12px 0}
+  .mostruario.lg .ltop img{object-fit:contain;height:clamp(32px,8.7cqw,45px);margin:0}
+  .mostruario.lg nav.glass{padding:3px}
+  .mostruario.lg nav button{padding:0 clamp(7px,2.45cqw,15px);font-size:13px}
+  .mostruario.lg .motion{height:41px;width:41px;min-height:41px;flex-shrink:0}
+  .mostruario.lg .box{min-height:0}
+  .mostruario.lg .hero,.mostruario.lg.esquerda .hero{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:12px 0;gap:5px}
+  .mostruario.lg .hero .vehicle{height:clamp(228px,64cqw,318px)}
+  .mostruario.lg .hero .copy,.mostruario.lg.esquerda .hero .copy{padding:15px 17px 16px;margin:0;width:calc(100% - 24px);max-width:none;display:block}
+  .mostruario.lg .hero .copy.mobile-glass{border-radius:24px;background:linear-gradient(150deg,#ffffff1c,#ffffff04 65%,#fff9fd19),#130e1696;border:1px solid #ffeef330;box-shadow:inset 0 1px 2px #ffffff69,inset 0 -1px 2px #fffcfb2a,0 10px 22px #0003;backdrop-filter:saturate(160%) blur(var(--blur));-webkit-backdrop-filter:saturate(160%) blur(var(--blur))}
+  .mostruario.lg .hero .eyebrow{font-size:10px;letter-spacing:.11em}
+  .mostruario.lg .hero h2.name{font-size:clamp(36px,9cqw,49px);line-height:clamp(36px,9cqw,49px);margin:5px 0}
+  .mostruario.lg .hero h2.long{font-size:clamp(27px,6.6cqw,43px)}
+  .mostruario.lg .hero .spec{font-size:13px;margin:7px 0 3px}
+  .mostruario.lg .hero .purchase{border:none;border-top:1px solid #fff3;box-shadow:none;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:0;padding:12px 0 0;margin:6px 0 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:11px}
+  .mostruario.lg .purchase.glass:after{display:none}
+  .mostruario.lg .hero .purchase>div{flex:1 0 185px}
+  .mostruario.lg .purchase .action{flex:1 0 165px;max-width:100%;margin:0}
+  .mostruario.lg .purchase .remark{font-size:13px;margin-top:2px}
+  .mostruario.lg .dock{gap:2px;padding:4px;width:calc(100% - 24px);margin-bottom:12px;border-radius:22px}
+  .mostruario.lg .dock button{flex-direction:column;gap:3px;padding:5px 0;border-radius:18px;min-height:64px}
+  .mostruario.lg .dock .livre{height:38px;width:47px}
+  .mostruario.lg .dock .rotulo{text-align:center;font-size:12px}
+  .mostruario.lg .dock small{display:none}
+  .mostruario.lg .shade,.mostruario.lg.centro .shade{background:linear-gradient(180deg,#08050988,transparent 22%,transparent 38%,#0a070ecd 69%,#0a080be8)}
+  .mostruario.lg .simgrid{grid-template-columns:1fr;gap:8px;padding:10px 12px}
+  .mostruario.lg .offer{padding:0;gap:2px}
+  .mostruario.lg .offer .vehicle{height:149px}
+  .mostruario.lg .terms h3{font-size:20px}
+  .mostruario.lg .field>span,.mostruario.lg .field select{font-size:16px}
+}
+@container (max-width:370px){
+  .mostruario.lg nav button{font-size:12px;padding:0 6px}
+  .mostruario.lg .ltop{margin-inline:8px}
+  .mostruario.lg .ltop img{object-fit:contain;height:29px}
+  .mostruario.lg .hero h2.med{font-size:31px}
+  .mostruario.lg .dock .rotulo,.mostruario.lg .cname{font-size:11px}
+  .mostruario.lg .colors button{width:33px}
+  .mostruario.lg .paints{column-gap:5px}
+}
+@media (pointer:coarse){
+  .mostruario.lg nav button,.mostruario.lg .colors button,.mostruario.lg .motion,.mostruario.lg .modes button{min-height:44px;min-width:44px}
+  .mostruario.lg .field select,.mostruario.lg .field input{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){.mostruario.lg *{transition:none!important}}
+/* Fundos exclusivos das ofertas selecionadas. */
+.mostruario.lg nav button[data-view="ofertas"]{color:#ffe593}
+.mostruario.lg nav button[data-view="ofertas"][aria-pressed=true]{color:#341000;text-shadow:none;background:linear-gradient(175deg,#fff5ca,#ffd14c 68%,#ffb323)}
+.mostruario.lg.campaign .shade{background:linear-gradient(90deg,#120109d4,#20020499 25%,transparent 57%),linear-gradient(#1400056b,transparent 23%,transparent 78%,#100408b3)}
+.mostruario.lg.campaign h2 em{background:linear-gradient(#fff5be,#ffd556 60%,#ffac18);background-clip:text;-webkit-background-clip:text}
+.mostruario.lg .headline{display:inline-flex;gap:7px;align-items:center;border:1px solid #ffdc716b;border-radius:30px;background:linear-gradient(120deg,#ffe46823,#ffcb530d);color:#ffe499;font-weight:700;letter-spacing:.082em;font-size:11px;text-transform:uppercase;padding:6px 13px}
+.mostruario.lg .headline svg{width:16px;height:16px}
+.mostruario.lg.campaign .purchase{background-color:#29011088}
+.mostruario.lg.campaign .action{background:linear-gradient(174deg,#fff6c6,#ffde55 45%,#ffb125);color:#2b0f0b;box-shadow:inset 0 1px 2px #fff,0 3px 14px #ffbe271e}
+.mostruario.lg.campaign .dock button[aria-pressed=true]{box-shadow:inset 0 0 0 1px #ffda80aa,inset 0 2px 5px #fffffe45,0 3px 9px #1900014a;background:linear-gradient(140deg,#f67c004c,#ffce3b24)}
+.mostruario.lg.campaign .dock{display:flex;justify-content:center;flex-wrap:wrap;max-width:940px}
+.mostruario.lg.campaign .dock button{flex:1 0 169px;max-width:300px}
+.mostruario.lg .empty{margin:36px auto;align-self:center;max-width:min(360px,92%);padding:30px;text-align:center}
+.mostruario.lg .empty h2{font-weight:700;font-size:23px}
+.mostruario.lg .empty button{margin-top:18px}
+.mostruario.lg[data-sale=ouro] .headline{background:linear-gradient(165deg,#fff8d8 2%,#ffd75a 41%,#fba921 87%,#ffe59b);color:#2b1302;letter-spacing:.04em;box-shadow:0 1px 2px #da6116,inset 0 1px 1px #fffde7}
+.mostruario.lg[data-sale=ouro] .headline svg{fill:currentColor}
+.mostruario.lg[data-sale=ouro] .shade{background:linear-gradient(90deg,#090406bc,#1005087d 29%,transparent 55%),linear-gradient(#14020555,transparent 27%,transparent 73%,#100408a6)}
+.mostruario.lg[data-sale=ouro] .copy{background-color:#140c0878;border-color:#ffe2af4d}
+.mostruario.lg[data-sale=ouro] .purchase{background:none;border-top-color:#ffe19442}
+.mostruario.lg.campaign .hero .vehicle{--recuo:clamp(25px,5.4cqw,43px);transform:translateX(calc(-1 * var(--recuo)))}
+.mostruario.lg.campaign .hero .vehicle :is(.livre,.reflection){width:80%}
+.mostruario.lg.campaign.offroad .hero .vehicle :is(.livre,.reflection),.mostruario.lg.campaign.offroad .hero .vehicle .shadebase{height:82%}
+.mostruario.lg.campaign.offroad .hero .vehicle .livre,.mostruario.lg.campaign.offroad .hero .vehicle .shadebase{bottom:4%}
+@container (max-width:700px){
+ .mostruario.lg.campaign .hero .vehicle{--recuo:clamp(24px,7.5cqw,33px)}
+}
+.mostruario.lg[data-sale=ouro] h2.name em{background-image:linear-gradient(170deg,#fff6d3 9%,#ffd24a 57%,#ed9b00 95%)}
+.mostruario.lg[data-sale=etiqueta] .shade{background:linear-gradient(90deg,#0b090dee 0%,#0f0c12c9 34%,#120d140e 64%,transparent),linear-gradient(#0005,transparent 25%,transparent 66%,#0a080ac7)}
+.mostruario.lg[data-sale=etiqueta] .headline{color:white;background:linear-gradient(165deg,#ff3357,#cf0029);border-color:#ff829b7d;box-shadow:inset 0 1px 1px #ffbfc466}
+.mostruario.lg[data-sale=etiqueta] h2.name em{background-image:linear-gradient(173deg,#ffaab4,#ff3755 48%,#f40c35 86%)}
+.mostruario.lg[data-sale=etiqueta] :is(.dock,nav) button[aria-pressed=true]{background:linear-gradient(135deg,#e80836a1,#ff143e40);color:#fff;box-shadow:inset 0 1px 2px #fff4,0 0 0 1px #ff73878a}
+.mostruario.lg[data-sale=etiqueta] .purchase{background:linear-gradient(130deg,#ff3a541f,#85001e38 52%,#ff073133),#23030ab8;border-color:#ff785f66;padding-top:18px}
+.mostruario.lg[data-sale=etiqueta] .cash{color:#ffdf73;letter-spacing:-.039em}
+.mostruario.lg[data-sale=etiqueta] .action{background:linear-gradient(172deg,#ff634e,#ff1736 42%,#c90025 90%);color:#fff;box-shadow:inset 0 1px 2px #ffe4ae,0 4px 19px #f5063c3d,inset 0 -3px 8px #88051f99}
+@container (min-width:701px){
+ .mostruario.lg[data-sale=etiqueta] .purchase>div{padding-bottom:16px;border-bottom:1px dashed #ffffff68}
+ .mostruario.lg[data-sale=ouro] .copy{padding-inline:clamp(15px,2.25cqw,28px)}
+ .mostruario.lg[data-sale=ouro] .headline{font-size:clamp(10px,1.15cqw,11px);padding-inline:10px}
+}
+@container (max-width:700px){
+ .mostruario.lg.campaign .hero .purchase{background:none}
+ .mostruario.lg.campaign[data-sale] .shade{background:linear-gradient(180deg,#16010988,transparent 20%,transparent 41%,#0c0008d1)}
+ .mostruario.lg[data-sale=etiqueta] .hero .purchase{background:none;border-top-style:dashed;padding-top:12px}
+ .mostruario.lg[data-sale=etiqueta] .hero .copy{background-color:#140f17bf}
+ .mostruario.lg .ltop nav button[data-view="sim"]{display:none}
+ .mostruario.lg .ltop nav button{padding-inline:clamp(7px,2cqw,15px)}
+ .mostruario.lg.campaign .dock button{flex:1 0 63px}
+ .mostruario.lg .headline{font-size:10px;padding:4px 10px}
+}

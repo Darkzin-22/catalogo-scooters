@@ -1,0 +1,161 @@
+/* O conteúdo disponível varia com a largura do menu lateral. */
+#aba-visualizacoes{
+  container:indicadores / inline-size;
+  --v-serie-1:#ff3b4d;
+  --v-serie-2:#767681;
+  --v-grade:#303037;
+  --v-eixo:#3a3a41;
+  --v-tinta-2:#a8a8b2;
+  --v-cartao:#151518;
+  --v-borda:#2b2b30;
+  --v-espaco:16px;
+  font-family:Inter,"Segoe UI",Arial,sans-serif
+}
+#aba-visualizacoes :is(h2,h3,.stat-valor){font-family:inherit;letter-spacing:-.025em}
+#aba-visualizacoes .cartao{background:var(--v-cartao);border:1px solid var(--v-borda);border-radius:16px;min-width:0}
+#aba-visualizacoes .bloco-v{padding:20px 22px;gap:14px;margin:0;grid-template-columns:minmax(0,1fr);align-content:start}
+#aba-visualizacoes h3{font-size:17px;line-height:1.35}
+#aba-visualizacoes :is([data-corpo],.stats,.duas,.v-destaques){display:grid;gap:var(--v-espaco);margin:0}
+#aba-visualizacoes [data-corpo]{grid-template-columns:minmax(0,1fr)}
+.v-destaques{grid-template-columns:minmax(0,62fr) minmax(318px,38fr)}
+.v-icone{display:block;flex:none}
+.v-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Período e exportação */
+.v-barra,.v-cabecalho,.v-acoes,.v-acoes button,.v-serie,[data-ver-modelos]{display:flex;align-items:center;gap:8px}
+.v-barra,.v-cabecalho{justify-content:space-between;flex-wrap:wrap}
+.v-barra{margin-bottom:16px;gap:12px}
+.v-barra h2{font-size:21px;line-height:1.3}
+.v-periodo{position:relative;display:block}
+.v-periodo svg{position:absolute;top:50%;transform:translateY(-50%);left:13px;pointer-events:none;color:#c3c3cc}
+.v-periodo svg:last-child{left:auto;right:12px;width:15px}
+.v-periodo select,.v-acoes button{
+  min-height:38px;border:1px solid #333339;border-radius:10px;padding:8px 13px;
+  background:var(--v-cartao);color:#e8e8ec;cursor:pointer;line-height:1.35;
+  font-size:13px;font-weight:500;transition:background .16s,border-color .16s
+}
+.v-periodo select{appearance:none;padding-left:40px;padding-right:37px}
+.v-acoes [data-atualizar]{justify-content:center;width:38px;padding:0}
+.v-acoes [data-exportar]{background:#242428;font-weight:600}
+.v-periodo select:hover,.v-acoes button:enabled:hover{background:#2b2b30;border-color:#57575f}
+.v-acoes button:disabled{opacity:.55;cursor:default}
+.v-acoes [data-atualizar]:disabled svg{animation:v-recarregar 1s linear infinite}
+@keyframes v-recarregar{to{transform:rotate(360deg)}}
+
+/* Indicadores */
+#aba-visualizacoes .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+#aba-visualizacoes .stat{position:relative;align-content:start;padding:18px 20px;gap:6px}
+#aba-visualizacoes .stat-rotulo{color:#d3d3db;font-size:14px;line-height:1.5;font-weight:500;padding-right:28px}
+#aba-visualizacoes .stat-valor{font-size:clamp(27px,3.05cqw,35px);font-weight:700;color:#fff;letter-spacing:-.045em;overflow-wrap:anywhere}
+#aba-visualizacoes .stat-nota{font-size:12.5px;line-height:1.45}
+.v-simbolo{
+  position:absolute;right:16px;top:14px;display:grid;place-items:center;
+  color:var(--v-serie-1);width:34px;height:34px;border-radius:10px;background:rgb(255 59 77 / 10%)
+}
+.v-simbolo svg{width:20px;height:20px}
+
+/* Série diária */
+.v-serie{font-size:12px;color:#d3d3db}
+.v-serie::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--v-serie-1)}
+.v-trafego .grafico{color:var(--v-serie-1);cursor:crosshair;touch-action:pan-y;user-select:none}
+.v-trafego .grafico svg{width:100%;overflow:visible}
+.v-trafego .grade{stroke-dasharray:4 4}
+.v-trafego .v-guia{stroke:currentColor;stroke-dasharray:4 3;opacity:0}
+.v-trafego .ativo .v-guia{opacity:.55}
+.v-trafego .dica{border-radius:10px;background:#26262d;box-shadow:0 8px 22px #0006}
+.v-trafego .tabela-ver summary{
+  display:inline-flex;align-items:center;gap:6px;font-size:12px;list-style:none;
+  border-radius:6px;color:var(--v-tinta-2)
+}
+.v-trafego summary::-webkit-details-marker{display:none}
+.v-trafego summary .v-icone{width:15px;height:15px}
+.v-trafego .tabela-ver[open] summary svg:last-child{transform:rotate(180deg)}
+.v-trafego summary:hover{color:white}
+.v-trafego .tabela-rola{max-height:310px}
+.v-destaques:has(details[open]) .v-modelos{align-self:start}
+
+/* Ranking dos modelos e tabelas */
+#aba-visualizacoes .v-modelos{gap:9px;padding-bottom:12px}
+[data-ver-modelos],.v-modelo{border:0;padding:0;background:none;text-align:left}
+[data-ver-modelos]{color:#ff6371;font-weight:600;font-size:12px;gap:5px;line-height:24px;white-space:nowrap}
+[data-ver-modelos] svg{width:15px;height:15px;transition:transform .15s}
+[data-ver-modelos]:hover svg{transform:translateX(3px)}
+.v-ranking{list-style:none;margin:0;padding:0}
+.v-ranking li+li{border-top:1px solid var(--v-borda)}
+.v-ranking .v-modelo{
+  display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:12px;
+  width:100%;min-height:65px;padding:7px 0;align-items:center;font-size:14px
+}
+.v-ordem,.v-vistas{font-variant-numeric:tabular-nums;color:var(--v-tinta-2);font-size:12px}
+.v-vistas{display:inline-flex;gap:7px;align-items:center;justify-content:flex-end;color:#e2e2e8;font-weight:600;font-size:13px}
+.v-vistas svg{color:var(--v-tinta-2);width:16px;height:16px}
+.v-ranking b{font-weight:600;overflow-wrap:anywhere;line-height:1.3}
+#aba-visualizacoes .rank-img{
+  width:58px;height:49px;border-radius:10px;background:radial-gradient(ellipse at center,#39393f,#222227);
+  color:var(--v-tinta-2);border:1px solid #35353b;grid-template:minmax(0,1fr) / minmax(0,1fr)
+}
+#aba-visualizacoes .rank-img img{padding:2px;transition:transform .2s}
+.v-ranking button:hover img{transform:scale(1.07)}
+.v-ranking button:hover b,#tabela-modelos button:hover,[data-ver-modelos]:hover{color:#ff8290}
+#tabela-modelos{scroll-margin-top:88px}
+#tabela-modelos .v-modelo{font-weight:600;overflow-wrap:anywhere}
+#aba-visualizacoes .tabela-rola{min-width:0;scrollbar-width:thin}
+#aba-visualizacoes .tabela{font-size:13px}
+#aba-visualizacoes .tabela tr:last-child td{border-bottom:0}
+#aba-visualizacoes .tabela tbody tr:hover{background:#ffffff04}
+#aba-visualizacoes .tabela th{position:sticky;top:0;background:var(--v-cartao)}
+#aba-visualizacoes .med-trilho{height:6px;border-radius:4px}
+#aba-visualizacoes .med-trilho.fino{height:3px}
+#aba-visualizacoes .med-trilho i{border-radius:inherit}
+#aba-visualizacoes :is(.med-valor,.med-nome,.rank-texto b,.legenda){font-size:14px}
+#aba-visualizacoes .segmentos span{justify-content:center;padding:0;font-size:12px;background:transparent}
+#aba-visualizacoes .segmentos span:first-child{color:#161619}
+#aba-visualizacoes .fotos-rank li{grid-template-columns:auto minmax(0,1fr) auto}
+#aba-visualizacoes .rank-texto{overflow-wrap:anywhere}
+
+@container indicadores (max-width:950px){
+  #aba-visualizacoes :is(.stats,.duas,.v-destaques,[data-corpo]){--v-espaco:12px}
+  #aba-visualizacoes .stat{padding:16px}
+  #aba-visualizacoes .stat-rotulo{font-size:13px}
+  #aba-visualizacoes .stat-nota{font-size:12px}
+  .v-simbolo{width:28px;height:28px;right:12px;top:12px}
+  .v-simbolo svg{width:17px;height:17px}
+  #aba-visualizacoes .bloco-v{padding:17px}
+  .v-ranking .v-modelo{gap:9px}
+  #aba-visualizacoes h3{font-size:16px}
+}
+@container indicadores (max-width:760px){
+  #aba-visualizacoes .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #aba-visualizacoes :is(.v-destaques,.duas){grid-template-columns:minmax(0,1fr)}
+  .v-barra h2{font-size:19px}
+  .v-ranking .v-modelo{gap:12px}
+}
+@container indicadores (max-width:570px){
+  .v-barra{margin-bottom:12px}
+  .v-acoes{width:100%;gap:7px}
+  .v-periodo{flex:1}
+  .v-acoes button,.v-periodo select{min-height:42px}
+  .v-acoes [data-atualizar]{width:42px}
+  .v-acoes [data-exportar]{justify-content:center}
+  #aba-visualizacoes .tabela th,#aba-visualizacoes .tabela td{padding:9px 6px}
+}
+@container indicadores (max-width:390px){
+  #aba-visualizacoes :is(.stats,.duas,.v-destaques,[data-corpo]){--v-espaco:10px}
+  .v-acoes [data-exportar] span{display:none}
+  .v-acoes [data-exportar]{width:42px;padding:0}
+  #aba-visualizacoes .stat{padding:13px;gap:5px}
+  #aba-visualizacoes .stat-valor{font-size:clamp(21px,6.4cqw,25px)}
+  #aba-visualizacoes .stat-rotulo{font-size:12px;padding-right:18px}
+  #aba-visualizacoes .stat-nota{font-size:11.5px}
+  .v-simbolo{width:17px;height:17px;right:12px;top:13px;background:none}
+  #aba-visualizacoes .bloco-v{padding:14px;gap:12px}
+  #aba-visualizacoes .v-modelos{gap:5px}
+  .v-ranking .v-modelo{gap:8px;font-size:13px}
+  .v-vistas{font-size:12px;gap:4px}
+}
+@container indicadores (max-width:330px){
+  #aba-visualizacoes h3{font-size:15px}
+  .v-cabecalho{gap:4px}
+  .v-ranking .v-modelo{grid-template-columns:auto minmax(0,1fr) auto}
+  .v-ordem{display:none}
+}

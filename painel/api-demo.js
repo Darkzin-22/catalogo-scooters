@@ -16,13 +16,15 @@ window.criaApiDemo = function () {
   }
 
   function estatisticasFalsas(desde) {
-    const dias = desde ? Math.max(1, Math.round((Date.now() - desde.getTime()) / 86400000)) : 60;
+    const hoje = new Date();
+    const dia = d => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+    const dias = desde ? Math.max(1, 1 + (dia(hoje) - dia(desde)) / 86400000) : 60;
     const fotos = produtos.flatMap(p => p.cores.flatMap(c => (c.fotos || []).slice(0, 2).map(f => ({ src: f.src, produto: p.id, cor: c.nome }))));
     let semente = 7;
     const sorte = () => (semente = (semente * 9301 + 49297) % 233280) / 233280;
     const porDia = Array.from({ length: Math.min(dias, 60) }, (_, i) => {
-      const d = new Date(Date.now() - (Math.min(dias, 60) - 1 - i) * 86400000);
-      const visitas = Math.round(18 + sorte() * 40 + (d.getDay() === 6 ? 25 : 0));
+      const d = new Date(dia(hoje) - (Math.min(dias, 60) - 1 - i) * 86400000);
+      const visitas = Math.round(18 + sorte() * 40 + (d.getUTCDay() === 6 ? 25 : 0));
       return { dia: d.toISOString().slice(0, 10), visitas, visitantes: Math.round(visitas * 0.8) };
     });
     const visitas = porDia.reduce((s, d) => s + d.visitas, 0);

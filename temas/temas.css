@@ -2,6 +2,7 @@
    (desenhado em canvas pelo temas/fundos.js), a letra dos títulos, o arredondamento e o véu sobre o fundo.
    As regras valem para qualquer elemento com data-tema (o painel usa isso nas miniaturas), não só para a página. */
 
+@font-face{font-family:Velo;src:url(../assets/s4.woff) format("woff");font-weight:900;font-style:italic;font-display:swap}
 :root,[data-tema]{
   --fundo:#09070a;
   --superficie:rgba(16,11,15,.86);
@@ -53,6 +54,8 @@
 
 /* camada do fundo animado: fica atrás de tudo, não recebe clique e aparece suave quando o visual entra */
 .fundo-tema{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-1;pointer-events:none;overflow:hidden;display:none;contain:strict;background:var(--fundo)}
+.mostruario .fundo-tema{position:absolute;inset:0;height:auto;width:auto;z-index:-2}
+.mostruario .fundo-tema::before,.mostruario .fundo-tema::after{content:none}
 .fundo-tema.central{position:absolute;inset:0;height:auto;width:auto}
 [data-tema] .fundo-tema{display:block}
 html[data-tema]{background:var(--fundo)}
@@ -68,114 +71,47 @@ html[data-tema]{background:var(--fundo)}
 [data-tema] .showroom::before{opacity:var(--brilho-vitrine,.55)}
 [data-tema] .showroom h1,[data-tema] .h2,[data-tema] .painel h2{text-shadow:var(--brilho-titulo)}
 
-/* Coleção rubi. A iluminação já faz parte do desenho. */
-[data-tema="box-grafite"],[data-tema="tunel-rubi"],[data-tema="eclipse-rubi"],[data-tema="asfalto"],
-[data-tema="carbono-rubi"],[data-tema="seda"],[data-tema="curva"],[data-tema="laminas"],
-[data-tema="espelho"],[data-tema="feixes"]{
+/* Vidro, campanhas e coleção rubi usam a iluminação do próprio desenho. */
+[data-tema^="vidro-"],[data-tema^="oferta-"],[data-tema="box-grafite"],[data-tema="tunel-rubi"],
+[data-tema="asfalto"],[data-tema="carbono-rubi"],[data-tema="laminas"],[data-tema="espelho"]{
   --fonte-titulo:'Saira','Inter Tight',Arial,sans-serif;
   --brilho-vitrine:0;
   --brilho-titulo:none;
   --veu:.05;
 }
+[data-tema^="vidro-"]{--fundo:#0d080c}
+[data-tema="oferta-ouro"]{--fundo:#1a0e12}
+[data-tema="oferta-etiqueta"]{--fundo:#24070f}
 [data-tema="box-grafite"]{--fundo:#09090b}
 [data-tema="tunel-rubi"]{--fundo:#0a0a0c}
-[data-tema="eclipse-rubi"]{--fundo:#070708}
 [data-tema="asfalto"]{--fundo:#040406}
 [data-tema="carbono-rubi"]{--fundo:#09090b}
-[data-tema="seda"]{--fundo:#080609}
-[data-tema="curva"]{--fundo:#040405}
 [data-tema="laminas"]{--fundo:#070608}
 [data-tema="espelho"]{--fundo:#060607}
-[data-tema="feixes"]{--fundo:#050507}
 
-/* ===================== 1. Faixas de pista ===================== */
+/* Faixas de pista */
 [data-tema="pista"]{--fundo:#151115;--fonte-titulo:'Saira','Inter Tight',Arial,sans-serif;--raio-k:.55;--veu:.3}
 [data-tema="pista"] .showroom h1,[data-tema="pista"] .h2,[data-tema="pista"] .painel h2{font-style:italic;text-transform:uppercase;letter-spacing:-.01em}
 
-/* ===================== 2. Tempestade de plasma ===================== */
-[data-tema="plasma"]{--fundo:#180d14;--fonte-titulo:'Oxanium','Inter Tight',Arial,sans-serif;--raio-k:.6;--veu:.34;--brilho-titulo:0 0 24px rgba(255,90,120,.4),0 0 2px rgba(255,255,255,.5)}
-[data-tema="plasma"] .showroom h1,[data-tema="plasma"] .h2,[data-tema="plasma"] .painel h2{text-transform:uppercase;letter-spacing:.005em}
-
-/* ===================== 3. Túnel de luz ===================== */
-[data-tema="tunel"]{--fundo:#170d12;--fonte-titulo:'Tomorrow','Inter Tight',Arial,sans-serif;--raio-k:.7;--veu:.5}
-[data-tema="tunel"] .showroom h1,[data-tema="tunel"] .h2,[data-tema="tunel"] .painel h2{letter-spacing:-.025em}
-
-/* ===================== 4. Rua de comércio ===================== */
+/* Rua de comércio */
 [data-tema="comercio"]{--fundo:#211019;--fonte-titulo:'Barlow Condensed','Inter Tight',Arial,sans-serif;--raio-k:.8;--veu:.52}
 [data-tema="comercio"] .showroom h1,[data-tema="comercio"] .h2,[data-tema="comercio"] .painel h2{text-transform:uppercase;letter-spacing:0}
 
-/* ===================== 5. Chamas de arrancada ===================== */
-[data-tema="chamas"]{--fundo:#110a0e;--fonte-titulo:'Teko','Inter Tight',Arial,sans-serif;--raio-k:.5;--veu:.3;--brilho-titulo:0 0 28px rgba(255,60,30,.38)}
-[data-tema="chamas"] .showroom h1,[data-tema="chamas"] .h2,[data-tema="chamas"] .painel h2{text-transform:uppercase;letter-spacing:.01em}
-
-/* ===================== 6. Fibra de carbono ===================== */
+/* Fibra de carbono */
 [data-tema="carbono"]{--fundo:#0c0b0d;--fonte-titulo:'Rajdhani','Inter Tight',Arial,sans-serif;--raio-k:.45;--veu:.34}
 [data-tema="carbono"] .showroom h1,[data-tema="carbono"] .h2,[data-tema="carbono"] .painel h2{text-transform:uppercase;letter-spacing:-.01em}
 
-/* ===================== 7. Sob o viaduto ===================== */
+/* Sob o viaduto */
 [data-tema="viaduto"]{--fundo:#120c12;--fonte-titulo:'Oswald','Inter Tight',Arial,sans-serif;--raio-k:.6;--veu:.5}
 [data-tema="viaduto"] .showroom h1,[data-tema="viaduto"] .h2,[data-tema="viaduto"] .painel h2{text-transform:uppercase;letter-spacing:0}
 
-/* ===================== 8. Circuito em pulso ===================== */
-[data-tema="circuito"]{--fundo:#150d12;--fonte-titulo:'Chakra Petch','Inter Tight',Arial,sans-serif;--raio-k:.4;--veu:.44}
-[data-tema="circuito"] .showroom h1,[data-tema="circuito"] .h2,[data-tema="circuito"] .painel h2{letter-spacing:-.015em}
-
-/* ===================== 9. Neon de contorno ===================== */
-[data-tema="neon"]{--fundo:#180c12;--fonte-titulo:'Sarpanch','Inter Tight',Arial,sans-serif;--raio-k:.7;--veu:.3;--brilho-titulo:0 0 22px rgba(255,40,80,.5),0 0 2px rgba(255,200,210,.6)}
-[data-tema="neon"] .showroom h1,[data-tema="neon"] .h2,[data-tema="neon"] .painel h2{text-transform:uppercase;letter-spacing:.01em}
-
-/* ===================== 10. Salto estelar ===================== */
-[data-tema="estelar"]{--fundo:#180b13;--fonte-titulo:'Sora','Inter Tight',Arial,sans-serif;--raio-k:1.1;--veu:.4}
-[data-tema="estelar"] .showroom h1,[data-tema="estelar"] .h2,[data-tema="estelar"] .painel h2{letter-spacing:-.035em}
-
-/* ===================== 11. Fumaça de estúdio ===================== */
-[data-tema="fumaca"]{--fundo:#1c171b;--fonte-titulo:'Outfit','Inter Tight',Arial,sans-serif;--raio-k:1.15;--veu:.34;--brilho-titulo:0 2px 30px rgba(0,0,0,.6)}
-[data-tema="fumaca"] .showroom h1,[data-tema="fumaca"] .h2,[data-tema="fumaca"] .painel h2{letter-spacing:-.035em}
-
-/* ===================== 12. Faixa de chegada ===================== */
-[data-tema="chegada"]{--fundo:#191518;--fonte-titulo:'Kanit','Inter Tight',Arial,sans-serif;--raio-k:.65;--veu:.36}
-[data-tema="chegada"] .showroom h1,[data-tema="chegada"] .h2,[data-tema="chegada"] .painel h2{font-style:italic;letter-spacing:-.02em}
-
-/* ===================== 13. Ondas topográficas ===================== */
-[data-tema="ondas"]{--fundo:#190e14;--fonte-titulo:'Space Grotesk','Inter Tight',Arial,sans-serif;--raio-k:1;--veu:.36}
-[data-tema="ondas"] .showroom h1,[data-tema="ondas"] .h2,[data-tema="ondas"] .painel h2{letter-spacing:-.035em}
-
-/* ===================== 14. Cruzamento urbano ===================== */
+/* Cruzamento urbano */
 [data-tema="cruzamento"]{--fundo:#171017;--fonte-titulo:'Antonio','Inter Tight',Arial,sans-serif;--raio-k:.6;--veu:.52}
 [data-tema="cruzamento"] .showroom h1,[data-tema="cruzamento"] .h2,[data-tema="cruzamento"] .painel h2{text-transform:uppercase;letter-spacing:0}
 
-/* ===================== 15. Metrópole futurista ===================== */
-[data-tema="metropole"]{--fundo:#160d17;--fonte-titulo:'Exo 2','Inter Tight',Arial,sans-serif;--raio-k:.8;--veu:.48;--brilho-titulo:0 0 30px rgba(255,40,80,.36)}
-[data-tema="metropole"] .showroom h1,[data-tema="metropole"] .h2,[data-tema="metropole"] .painel h2{letter-spacing:-.02em}
-
-/* ===================== 16. Retícula vermelha ===================== */
-[data-tema="reticula"]{--fundo:#21131a;--fonte-titulo:'Manrope','Inter Tight',Arial,sans-serif;--raio-k:1.2;--veu:.3}
-[data-tema="reticula"] .showroom h1,[data-tema="reticula"] .h2,[data-tema="reticula"] .painel h2{letter-spacing:-.04em}
-
-/* ===================== 17. Brasas no escuro ===================== */
-[data-tema="brasas"]{--fundo:#170c12;--fonte-titulo:'Saira Condensed','Inter Tight',Arial,sans-serif;--raio-k:.6;--veu:.3;--brilho-titulo:0 0 28px rgba(255,80,40,.34)}
-[data-tema="brasas"] .showroom h1,[data-tema="brasas"] .h2,[data-tema="brasas"] .painel h2{text-transform:uppercase;letter-spacing:0}
-
-/* ===================== 18. Traço técnico ===================== */
-[data-tema="tecnico"]{--fundo:#1b181b;--fonte-titulo:'JetBrains Mono','Inter Tight',Arial,sans-serif;--raio-k:.3;--veu:.4;--brilho-titulo:none}
-[data-tema="tecnico"] .showroom h1,[data-tema="tecnico"] .h2,[data-tema="tecnico"] .painel h2{letter-spacing:-.04em}
-[data-tema="tecnico"] .showroom h1{font-size:clamp(30px,4.4vw,60px)}
-[data-tema="tecnico"] .barra b{font-size:15px;letter-spacing:-.04em}
-
-/* ===================== 19. Orla noturna ===================== */
+/* Orla noturna */
 [data-tema="orla"]{--fundo:#0d0c16;--fonte-titulo:'Playfair Display','Inter Tight',Georgia,serif;--raio-k:1.1;--veu:.5;--brilho-titulo:0 2px 30px rgba(0,0,0,.65)}
 [data-tema="orla"] .showroom h1,[data-tema="orla"] .h2,[data-tema="orla"] .painel h2{font-weight:700;letter-spacing:-.02em}
-
-/* ===================== 20. Fios de LED ===================== */
-[data-tema="led"]{--fundo:#120d12;--fonte-titulo:'Orbitron','Inter Tight',Arial,sans-serif;--raio-k:.6;--veu:.3;--brilho-titulo:0 0 20px rgba(255,40,80,.42)}
-[data-tema="led"] .showroom h1,[data-tema="led"] .h2,[data-tema="led"] .painel h2{letter-spacing:0}
-[data-tema="led"] .showroom h1{font-size:clamp(30px,4.6vw,62px)}
-[data-tema="led"] .barra b{font-size:14px}
-
-/* no celular, a frase do aviso do topo usa uma letra mais estreita nos visuais de letra larga, para caber numa linha só */
-@media (max-width:480px){
-  [data-tema="tunel"],[data-tema="neon"],[data-tema="estelar"],[data-tema="tecnico"],[data-tema="led"]{--fonte-anuncio:'Inter Tight','Inter','Segoe UI',Arial,sans-serif}
-}
 
 /* sem animação para quem pediu menos movimento: o fundo fica parado no primeiro quadro */
 @media (prefers-reduced-motion:reduce){

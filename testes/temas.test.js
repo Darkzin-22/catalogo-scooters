@@ -17,14 +17,24 @@ Temas.registra = novos => { registrados = novos; };
 require('../temas/fundos.js');
 Temas.registra = registraDeVerdade;
 
-const RUBI = ['box-grafite', 'tunel-rubi', 'eclipse-rubi', 'asfalto', 'carbono-rubi', 'seda', 'curva', 'laminas', 'espelho', 'feixes'];
-const IDS = [...RUBI, 'pista', 'plasma', 'tunel', 'comercio', 'chamas', 'carbono', 'viaduto', 'circuito', 'neon', 'estelar',
-  'fumaca', 'chegada', 'ondas', 'cruzamento', 'metropole', 'reticula', 'brasas', 'tecnico', 'orla', 'led'];
+const VIDRO = ['farois', 'mola', 'power', 'setas', 'emblema', 'cristal', 'estudio', 'litoral', 'rotor', 'carga', 'serra', 'pneu', 'mural'].map(n => 'vidro-' + n);
+const RUBI = ['box-grafite', 'tunel-rubi', 'asfalto', 'carbono-rubi', 'laminas', 'espelho'];
+const IDS = [...VIDRO, ...RUBI, 'pista', 'comercio', 'carbono', 'viaduto', 'cruzamento', 'orla'];
+const OFERTAS = ['oferta-ouro', 'oferta-etiqueta'];
 
-test('os dez visuais rubi aparecem primeiro, seguidos dos 20 anteriores sem repetir ids', () => {
+test('os 13 visuais de vidro aparecem antes dos 12 preservados, sem duplicações nem campanhas', () => {
   assert.deepEqual(Temas.lista.map(t => t.id), IDS);
-  assert.equal(new Set(IDS).size, 30);
+  assert.equal(new Set(IDS).size, 25);
   for (const id of IDS) assert.equal(Temas.valido(id), id);
+  for (const id of OFERTAS) assert.equal(Temas.valido(id), Temas.padrao);
+});
+
+test('cada desenho indica a posição da scooter', () => {
+  const esquerda = ['vidro-power', 'vidro-estudio', 'vidro-carga', 'oferta-ouro'];
+  const centro = ['vidro-farois', 'vidro-serra', 'vidro-pneu'];
+  for (const id of [...IDS, ...OFERTAS]) {
+    assert.equal(Temas.posicao(id), esquerda.includes(id) ? 'esquerda' : centro.includes(id) ? 'centro' : 'direita', id);
+  }
 });
 
 test('todo visual tem nome, descrição e cor da barra do celular', () => {
@@ -36,17 +46,21 @@ test('todo visual tem nome, descrição e cor da barra do celular', () => {
 
 test('todo visual tem o desenho animado no fundos.js', () => {
   assert.ok(registrados, 'o fundos.js não chamou Temas.registra');
-  for (const t of Temas.lista) {
-    const e = registrados[t.id];
-    assert.ok(e, `${t.id}: falta o desenho`);
-    assert.equal(typeof e.cria, 'function', `${t.id}: sem cria()`);
-    assert.equal(typeof e.passo, 'function', `${t.id}: sem passo()`);
+  for (const id of [...IDS, ...OFERTAS]) {
+    const e = registrados[id];
+    assert.ok(e, `${id}: falta o desenho`);
+    assert.equal(typeof e.cria, 'function', `${id}: sem cria()`);
+    assert.equal(typeof e.passo, 'function', `${id}: sem passo()`);
   }
-  assert.deepEqual(Object.keys(registrados).sort(), [...IDS].sort(), 'o fundos.js tem desenho que não está na lista');
+  assert.deepEqual(Object.keys(registrados).sort(), [...IDS, ...OFERTAS].sort(), 'o fundos.js tem desenho que não está na lista');
 });
 
 test('todo visual tem bloco de cores no temas.css', () => {
-  for (const t of Temas.lista) assert.ok(css.includes(`[data-tema="${t.id}"]{`), `${t.id}: falta o bloco de cores`);
+  for (const t of Temas.lista) {
+    const seletor = VIDRO.includes(t.id) ? '[data-tema^="vidro-"]' : '[data-tema="' + t.id + '"]';
+    assert.ok(css.includes(seletor + '{--fundo:' + t.cor), t.id + ': falta o bloco de cores');
+  }
+  for (const id of OFERTAS) assert.ok(css.includes('[data-tema="' + id + '"]{--fundo:'));
 });
 
 test('a fonte carregada de cada visual é a mesma usada nos títulos', () => {
@@ -74,16 +88,55 @@ test('id desconhecido ou de visual antigo (como o Showroom, ainda no banco) cai 
   assert.equal(Temas.valido('orla'), 'orla');
 });
 
-test('celular mostra os dois lados do estúdio, a faixa 360° centraliza o túnel e o eclipse permanece circular', () => {
+test('celular mostra os dois lados do estúdio e a faixa 360° centraliza o túnel', () => {
   for (const id of RUBI) {
     const e = registrados[id];
     const celular = e.cria(390, 844, .5);
     assert.ok(Math.abs(celular.x + 660 * celular.sx - 195) < 1, id);
     assert.ok(celular.sx * 600 <= 390, id);
-    if (id === 'eclipse-rubi') assert.equal(celular.sx, celular.sy);
     for (const [w, h] of [[1280, 450], [390, 600]]) {
       const faixa = e.cria(w, h, 1, true);
       assert.ok(Math.abs(faixa.x + 500 * faixa.sx - w / 2) < 1, id);
+    }
+  }
+});
+
+test('os 27 fundos desenham em miniatura, celular e tela larga, com as placas fora do simulador', () => {
+  const vm = require('node:vm');
+  const textos = [];
+  function traco(...args) {
+    for (const n of args) if (typeof n === 'number') assert.ok(Number.isFinite(n), 'coordenada inválida');
+  }
+  const metodos = { get: (alvo, chave) => alvo[chave] || traco };
+  const gradiente = () => ({ addColorStop: traco });
+  function criaCanvas() {
+    const canvas = { getContext: () => ctx };
+    const ctx = new Proxy({
+      canvas, getLineDash: () => [], getTransform: () => ({ a: 1 }),
+      createLinearGradient: gradiente, createRadialGradient: gradiente, createConicGradient: gradiente,
+      createImageData: (w, h) => ({ data: new Uint8ClampedArray(w * h * 4) }),
+      measureText: texto => ({ width: texto.length * 15, actualBoundingBoxAscent: 12 }),
+      fillText: texto => textos.push(texto)
+    }, metodos);
+    return canvas;
+  }
+  const fundos = {};
+  const ambiente = {
+    document: { createElement: criaCanvas },
+    Path2D: class { constructor() { return new Proxy({}, metodos); } },
+    window: { Temas: { posicao: Temas.posicao, registra: novos => Object.assign(fundos, novos) } }
+  };
+  vm.runInNewContext(fs.readFileSync(path.join(raiz, 'temas', 'fundos.js'), 'utf8'), ambiente);
+  for (const [id, e] of Object.entries(fundos)) {
+    for (const [w, h, mini, simulador] of [[280, 175, true], [360, 720], [1080, 624], [384, 730, false, true]]) {
+      textos.length = 0;
+      const ctx = criaCanvas().getContext('2d');
+      const estado = e.cria(w, h, 1, false, { mini, simulador, marca: 'Doska' });
+      e.passo(ctx, estado, w, h, 0, 0);
+      e.passo(ctx, estado, w, h, 1, 1500);
+      if (id === 'vidro-cristal') assert.ok(textos.includes('DOSKA'));
+      assert.equal(textos.includes('OFERTA'), OFERTAS.includes(id) && !simulador, id);
+      assert.equal(textos.includes('RELÂMPAGO'), id === 'oferta-ouro' && !simulador, id);
     }
   }
 });
@@ -119,12 +172,20 @@ test('motor pausa em outra aba e com movimento reduzido, volta a animar e encerr
   movimento.matches = false;
   movimento.dispatchEvent(new Event('change'));
   assert.equal(quadros.size, 1);
+  temas.pausa(html, true);
+  assert.equal(quadros.size, 0);
+  temas.pausa(html, false);
+  assert.equal(quadros.size, 1);
   doc.hidden = true;
   doc.dispatchEvent(new Event('visibilitychange'));
   assert.equal(quadros.size, 0);
   doc.hidden = false;
   doc.dispatchEvent(new Event('visibilitychange'));
   assert.equal(quadros.size, 1);
+  temas.aplica('box-grafite', html, { efeito: false });
+  assert.equal(quadros.size, 0);
+  assert.equal(html.__efeitoTema, null);
+  temas.aplica('box-grafite', html);
   movimento.matches = true;
   movimento.dispatchEvent(new Event('change'));
   assert.equal(quadros.size, 0);
@@ -133,6 +194,66 @@ test('motor pausa em outra aba e com movimento reduzido, volta a animar e encerr
   movimento.dispatchEvent(new Event('change'));
   doc.dispatchEvent(new Event('visibilitychange'));
   assert.equal(quadros.size, 0);
+});
+
+test('vitrine e miniatura mantêm efeitos isolados e atualizam a marca e as medidas do modelo', () => {
+  const vm = require('node:vm');
+  const doc = Object.assign(new EventTarget(), {
+    documentElement: { getAttribute() { return 'tunel-rubi'; } }
+  });
+  const ambiente = { window: new EventTarget(), document: doc, navigator: {}, clearTimeout, cancelAnimationFrame() {} };
+  vm.runInNewContext(fs.readFileSync(path.join(raiz, 'temas', 'temas.js'), 'utf8'), ambiente);
+  const temas = ambiente.window.Temas;
+  const criacoes = [];
+  const efeito = {
+    usaProduto: true,
+    cria(w, h, fator, central, produto) { criacoes.push(produto); return {}; },
+    passo() {}
+  };
+  temas.registra({ 'oferta-ouro': efeito, 'oferta-etiqueta': efeito });
+  let simulando = false;
+  const foto = {
+    getBoundingClientRect: () => ({ left: 75, top: 40, width: 200, height: 160 }),
+    closest: seletor => simulando && seletor === '.simgrid'
+  };
+  function alvo(mini) {
+    const canvas = {
+      parentElement: { classList: { contains: () => false } },
+      closest: seletor => mini && seletor === '.mini',
+      getBoundingClientRect: () => ({ left: 25, top: 10, width: 400, height: 300 }),
+      getContext: () => ({ clearRect() {}, setTransform() {} })
+    };
+    return {
+      dataset: { marca: 'BOT' },
+      classList: { contains: classe => !mini && classe === 'mostruario' },
+      querySelector: seletor => seletor === '.vehicle' ? foto : canvas,
+      setAttribute(chave, valor) { this[chave] = valor; }
+    };
+  }
+  const vitrine = alvo(false), mini = alvo(true);
+  temas.aplica('oferta-ouro', vitrine, { pausado: true });
+  temas.aplica('oferta-etiqueta', mini, { pausado: true });
+  assert.equal(vitrine['data-tema'], 'oferta-ouro');
+  assert.equal(mini['data-tema'], 'oferta-etiqueta');
+  assert.equal(criacoes[0].x, 150);
+  assert.equal(criacoes[0].y, 110);
+  assert.equal(criacoes[0].altura, 160);
+  assert.equal(criacoes[0].mini, false);
+  assert.equal(criacoes[1].mini, true);
+  const motor = vitrine.__efeitoTema;
+  temas.aplica('oferta-ouro', vitrine);
+  assert.equal(criacoes.length, 2);
+  vitrine.dataset.marca = 'DOSKA';
+  simulando = true;
+  temas.aplica('oferta-ouro', vitrine);
+  assert.equal(vitrine.__efeitoTema, motor);
+  assert.equal(criacoes[2].marca, 'DOSKA');
+  assert.equal(criacoes[2].simulador, true);
+  assert.equal(doc.documentElement.__efeitoTema, undefined);
+  temas.aplica('oferta-ouro', vitrine, { efeito: false });
+  assert.equal(vitrine.__efeitoTema, null);
+  assert.ok(mini.__efeitoTema);
+  mini.__efeitoTema.para();
 });
 
 test('o site e o painel carregam os desenhos depois do temas.js', () => {

@@ -52,3 +52,54 @@ test('origens desconhecidas viram "Outro site"', () => {
   const r = V.juntaOrigens([{ origem: 'whatsapp', n: 10 }, { origem: '<script>', n: 2 }, { origem: 'outro', n: 1 }, { origem: 'google', n: 3 }]);
   assert.deepEqual(r, [{ chave: 'whatsapp', nome: 'WhatsApp', n: 10 }, { chave: 'outro', nome: 'Outro site', n: 3 }, { chave: 'google', nome: 'Google', n: 3 }]);
 });
+
+test('o ranking ordena por fotos vistas, usa a cor de capa e retém modelos antigos sem edição', () => {
+  const produtos = [
+    { id: 'a', nome: 'Modelo A', cor_capa: 1, cores: [
+      { fotos: [{ src: 'fotos/a/preto.webp' }] }, { fotos: [{ src: 'fotos/a/prata.webp' }] }
+    ] },
+    { id: 'b', nome: 'Modelo B', cores: [{ fotos: [{ src: 'https://fora.com/foto.png' }] }] }
+  ];
+  const dados = [{ id: 'b', vistas: 9 }, { id: 'a', vistas: '12', cliques: 2 }, { id: 'antigo', vistas: 3 }];
+  const r = V.modelosPorVistas(dados, produtos);
+  assert.deepEqual(r.map(m => m.nome), ['Modelo A', 'Modelo B', 'antigo']);
+  assert.deepEqual(r.map(m => m.foto), ['../fotos/a/prata.webp', null, null]);
+  assert.deepEqual(r.map(m => m.cadastrado), [true, true, false]);
+  assert.equal(r[0].vistas, 12);
+  assert.equal(r[0].cliques, 2);
+  assert.equal(dados[0].id, 'b');
+});
+
+test('a curva passa pelos dias medidos e mantém os controles dentro de cada intervalo', () => {
+  assert.equal(V.curva([{ x: 1, y: 2 }]), 'M1 2');
+  const pontos = [100, 5, 0, 35, 35, 60, 0].map((y, x) => ({ x: x * 3, y }));
+  const [inicio, ...trechos] = V.curva(pontos).split('C');
+  assert.equal(inicio, 'M0 100');
+  assert.equal(trechos.length, pontos.length - 1);
+  trechos.forEach((trecho, i) => {
+    const [x1, y1, x2, y2, x, y] = trecho.split(' ').map(Number);
+    const a = pontos[i], b = pontos[i + 1];
+    assert.deepEqual({ x, y }, b);
+    assert.ok(a.x < x1 && x1 < x2 && x2 < b.x);
+    for (const valor of [y1, y2]) assert.ok(valor >= Math.min(a.y, b.y) && valor <= Math.max(a.y, b.y));
+  });
+});
+
+test('CSV inclui o período, marca demonstração e neutraliza fórmulas e quebras de linha', () => {
+  const relatorio = {
+    totais: { visitantes: 3, visitas: 8, tempo_medio_s: 96, simulacoes: 2 },
+    dias: [{ dia: '2026-12-01', visitas: 5 }, { dia: '2026-12-02', visitas: 3 }],
+    modelos: [{ nome: '  \t=1+1;"X"\r\nabc', vistas: 7, cliques: 1, simulacoes: 0 }],
+    aparelhos: [{ tipo: 'celular', n: 6 }], origens: [{ nome: 'WhatsApp', n: 5 }],
+    secoes: new Map([['rodape', 2]]), fotos: [{ nome: '@teste', indicador: 'Toques', n: 2 }], demo: true
+  };
+  const csv = V.relatorioCsv(relatorio);
+  assert.ok(csv.startsWith('\uFEFF"Início";"Fim"'));
+  assert.ok(csv.includes('"2026-12-01";"2026-12-02";"Resumo";"Demonstração";"Tempo médio (s)";"96"'));
+  assert.ok(csv.includes('"Modelo";"\'=1+1;""X""  abc";"Fotos vistas";"7"'));
+  assert.ok(csv.includes('"Foto";"\'@teste";"Toques";"2"'));
+  assert.ok(csv.includes('"Seção";"Fim da página";"Visitas";"2"'));
+  assert.ok(csv.includes('"Dispositivo";"Celular";"Visitas";"6"'));
+  assert.ok(csv.includes('"Origem";"WhatsApp";"Visitas";"5"'));
+  assert.ok(!V.relatorioCsv({ ...relatorio, demo: false }).includes('Demonstração'));
+});

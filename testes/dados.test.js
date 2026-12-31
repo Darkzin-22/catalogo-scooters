@@ -19,7 +19,7 @@ const CFG = { supabaseUrl: 'https://exemplo.supabase.co', supabaseKey: 'sb_publi
 const resposta = (corpo, status = 200) => ({ ok: status >= 200 && status < 300, status, json: async () => corpo });
 
 /* fetch falso: o Supabase responde como mandarem; catalogo.json devolve a cópia (formato novo ou antigo) */
-function fetchFalso({ supabase = 'ok', copia = novo } = {}) {
+function fetchFalso({ supabase = 'ok', copia = novo, tema = 'aurora' } = {}) {
   const chamadas = [];
   const f = (url, opcoes = {}) => {
     chamadas.push({ url, opcoes });
@@ -28,7 +28,7 @@ function fetchFalso({ supabase = 'ok', copia = novo } = {}) {
     if (supabase === 'erro') return Promise.resolve(resposta({ message: 'erro' }, 500));
     if (supabase === 'vazio') return Promise.resolve(resposta([]));
     if (url.includes('/rest/v1/produtos')) return Promise.resolve(resposta(novo.produtos));
-    if (url.includes('/rest/v1/config')) return Promise.resolve(resposta([{ tema: 'aurora', taxa_cartao: 0.179, parcelas_cartao: 21 }]));
+    if (url.includes('/rest/v1/config')) return Promise.resolve(resposta([{ tema, taxa_cartao: 0.179, parcelas_cartao: 21 }]));
     return Promise.resolve(resposta(null, 404));
   };
   f.chamadas = chamadas;
@@ -80,6 +80,65 @@ test('a cópia no formato antigo também funciona', async () => {
   assert.equal(r.origem, 'copia');
   assert.equal(r.modelos.length, 8);
   assert.deepEqual(r.modelos[0].cartao, antigo.modelos[0].cartao);
+  assert.deepEqual(r.config.ofertas, { estilo: 'ouro', ids: [] });
+});
+
+test('tema simples e estilo sem produtos mantêm as escolhas do painel', () => {
+  const visual = D.lerVisual({ tema: 'tunel-rubi' });
+  assert.deepEqual(visual, { tema: 'tunel-rubi', ofertas: { estilo: 'ouro', ids: [] } });
+  assert.equal(D.gravarVisual(visual.tema, visual.ofertas), 'tunel-rubi');
+  const vazio = { estilo: 'etiqueta', ids: [] };
+  const tema = D.gravarVisual(visual.tema, vazio);
+  assert.deepEqual(D.lerVisual({ tema }), { tema: 'tunel-rubi', ofertas: vazio });
+  assert.equal(D.temaDoCatalogo({ tema }), 'tunel-rubi');
+});
+
+test('trocar tema preserva as ofertas e trocar ofertas preserva o tema', () => {
+  const ofertas = { estilo: 'etiqueta', ids: ['doska-dsk-7', 'bot-x26'] };
+  const salva = D.gravarVisual('tunel-rubi', ofertas);
+  assert.equal(salva, 'tunel-rubi|oferta:etiqueta|doska-dsk-7,bot-x26');
+  const novoTema = D.gravarVisual('vidro-power', D.lerVisual({ tema: salva }).ofertas);
+  const visual = D.lerVisual({ tema: novoTema });
+  assert.deepEqual(visual, { tema: 'vidro-power', ofertas });
+  const outra = { estilo: 'ouro', ids: ['bot-x26'] };
+  const outraOferta = D.gravarVisual(visual.tema, outra);
+  assert.deepEqual(D.lerVisual({ tema: outraOferta }), { tema: 'vidro-power', ofertas: outra });
+  assert.deepEqual(D.lerVisual(visual), visual);
+});
+
+test('ofertas excluem IDs inválidos, ausentes, ocultos, esgotados, sem preço e repetidos', () => {
+  const linhas = ['bot-x26', 'sy-jet', 'r-14', 'doska-dsk-7', 'mini-moto', 'sem-preco']
+    .map(id => ({ id, preco: id === 'sem-preco' ? 0 : 1000, visivel: id !== 'mini-moto' }));
+  const ids = ['doska-dsk-7', 'sy-jet', 'r-14', 'fora', 'mini-moto', 'sem-preco', 'bot-x26', 'bot-x26', 'a,b', 'a|b', '!', null, 7];
+  const tema = D.gravarVisual('tunel-rubi', { estilo: 'ouro', ids }, linhas);
+  assert.equal(tema, 'tunel-rubi|oferta:ouro|doska-dsk-7,bot-x26');
+  const cfg = { tema: 'tunel-rubi|oferta:ouro|doska-dsk-7,sy-jet,fora,mini-moto,sem-preco,bot-x26,bot-x26,!' };
+  const { config, origem } = D.monta(linhas, cfg, 'teste');
+  assert.equal(origem, 'teste');
+  assert.deepEqual(config.ofertas, { estilo: 'ouro', ids: ['doska-dsk-7', 'bot-x26'] });
+  assert.equal(config.tema, 'tunel-rubi');
+  assert.equal(D.gravarVisual('vidro-farois', { estilo: 'ouro', ids: ['bot-x26', 'r-14', 'sy-jet', 'a,b', 'a|b', null, 7] }), 'vidro-farois|oferta:ouro|bot-x26');
+});
+
+test('dados malformados não viram temas nem ativam campanhas', () => {
+  for (const tema of ['tunel-rubi|oferta:outro|bot-x26', 'tunel-rubi|oferta:ouro|bot-x26|a', 'tunel-rubi|oferta:ouro']) {
+    assert.deepEqual(D.lerVisual({ tema }), { tema: 'tunel-rubi', ofertas: { estilo: 'ouro', ids: [] } });
+  }
+  for (const valor of [null, 'oferta-ouro', 'a|oferta:ouro|bot-x26', '<tag>', ['a']]) {
+    assert.equal(D.gravarVisual(valor), D.CONFIG_PADRAO.tema);
+  }
+  assert.equal(D.gravarVisual('tunel-rubi', { estilo: 'inválido', ids: ['bot-x26'] }), 'tunel-rubi');
+});
+
+test('Supabase e cópia carregam o tema e as mesmas ofertas separadamente', async () => {
+  const tema = 'vidro-mural|oferta:etiqueta|x26-mochi';
+  const copia = { config: { ...novo.config, tema }, produtos: novo.produtos };
+  for (const supabase of ['ok', 'erro']) {
+    const { config, origem } = await D.carregaCatalogo({ fetch: fetchFalso({ supabase, tema, copia }), cfg: CFG });
+    assert.equal(origem, supabase === 'ok' ? 'supabase' : 'copia');
+    assert.equal(config.tema, 'vidro-mural');
+    assert.deepEqual(config.ofertas, { estilo: 'etiqueta', ids: ['x26-mochi'] });
+  }
 });
 
 test('produtos escondidos e a ordem são respeitados na cópia', async () => {

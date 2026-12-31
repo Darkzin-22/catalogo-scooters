@@ -4,10 +4,9 @@
 const fs = require('fs');
 const path = require('path');
 const Regras = require('../js/regras.js');
-const { temaDoCatalogo } = require('../js/dados.js');
+const { CONFIG_PADRAO, lerVisual, gravarVisual } = require('../js/dados.js');
 
 const CAMPOS = ['id', 'nome', 'tipo', 'categoria', 'ordem', 'visivel', 'novidade', 'cor_capa', 'preco', 'preco_prazo', 'parcelas_carne', 'cores', 'especificacoes'];
-const CONFIG_PADRAO = { tema: 'showroom', taxa_cartao: 0.179, parcelas_cartao: 21 };
 const LIMITE_FOTO = 5 * 1024 * 1024;
 
 const prefixoFotos = supabaseUrl => supabaseUrl.replace(/\/+$/, '') + '/storage/v1/object/public/fotos/';
@@ -27,7 +26,8 @@ function nomeLocal(src, supabaseUrl) {
 function montaCopia(produtos, config, fotosLocais) {
   const cfg = { ...CONFIG_PADRAO };
   if (config) {
-    if (typeof config.tema === 'string' && config.tema) cfg.tema = temaDoCatalogo(config);
+    const visual = lerVisual(config, produtos || []);
+    cfg.tema = gravarVisual(visual.tema, visual.ofertas);
     if (Number(config.taxa_cartao) >= 0 && Number(config.taxa_cartao) < 1) cfg.taxa_cartao = Number(config.taxa_cartao);
     if (Number(config.parcelas_cartao) >= 1) cfg.parcelas_cartao = Number(config.parcelas_cartao);
   }

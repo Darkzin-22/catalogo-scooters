@@ -38,6 +38,19 @@ test('escondidos ficam fora, ordem do site e só os campos do catálogo', () => 
   assert.deepEqual(Object.keys(r.produtos[0]), ['id', 'nome', 'tipo', 'categoria', 'ordem', 'visivel', 'novidade', 'cor_capa', 'preco', 'preco_prazo', 'parcelas_carne', 'cores', 'especificacoes']);
 });
 
+test('cópia guarda o estilo e a ordem das ofertas sem IDs de produtos indisponíveis', () => {
+  const produtos = [linha('a'), linha('b'), linha('x', { visivel: false }), linha('r-14')];
+  const config = { tema: 'tunel-rubi|oferta:etiqueta|b,x,ausente,r-14,a,b' };
+  const copia = C.montaCopia(produtos, config, new Map());
+  assert.equal(copia.config.tema, 'tunel-rubi|oferta:etiqueta|b,a');
+  const { monta } = require('../js/dados.js');
+  const recarregado = monta(copia.produtos, copia.config, 'copia');
+  assert.equal(recarregado.config.tema, 'tunel-rubi');
+  assert.deepEqual(recarregado.config.ofertas, { estilo: 'etiqueta', ids: ['b', 'a'] });
+  assert.deepEqual(C.montaCopia(produtos, recarregado.config, new Map()), copia);
+  assert.equal(C.montaCopia(produtos, { tema: 'tunel-rubi' }, new Map()).config.tema, 'tunel-rubi');
+});
+
 test('lê endereço e chave pública do config.js', () => {
   const texto = "window.CATALOGO_CONFIG = {\n  supabaseUrl: 'https://abc.supabase.co',\n  supabaseKey: 'sb_publishable_123'\n};";
   assert.deepEqual(C.leConfigJs(texto), { supabaseUrl: 'https://abc.supabase.co', supabaseKey: 'sb_publishable_123' });

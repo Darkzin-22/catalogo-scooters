@@ -89,7 +89,7 @@
   const podeSair = () => !sujo || confirm('Você tem mudanças que não foram salvas. Sair mesmo assim?');
 
   async function carrega() {
-    [produtos, config] = await Promise.all([Painel.api.listaProdutos(), config ? Promise.resolve(config) : Painel.api.leConfig()]);
+    [produtos, config] = await Promise.all([Painel.api.listaProdutos(), Painel.api.leConfig()]);
     Painel.config = config;
   }
 
@@ -128,7 +128,7 @@
           <label>A prazo (R$)<input name="preco_prazo" inputmode="decimal" autocomplete="off" value="${centavosTexto(base.preco_prazo)}" placeholder="11.999,99"></label>
           <label>Parcelas do carnê<input name="parcelas_carne" type="number" min="1" max="48" inputmode="numeric" value="${base.parcelas_carne || 18}"></label>
         </div>
-        <div class="previa" aria-live="polite"><b data-cartao></b><b data-carne></b><span class="erro" data-erro hidden></span></div>
+        <div class="previa" aria-live="polite"><b data-cartao></b><b data-carne></b><span data-ajuste hidden></span><span class="erro" data-erro hidden></span></div>
         <p class="fraco pequeno-texto">O cartão é calculado com a taxa da maquininha (${String(((cfg && cfg.taxa_cartao) || Regras.TAXA_PADRAO) * 100).replace('.', ',')}%) sobre o preço à vista. O carnê divide o preço a prazo.</p>
         ${venda ? '</details>' : ''}
       </div>
@@ -164,7 +164,13 @@
       f.querySelector('[data-cartao]').textContent = pr.ok ? pr.cartao : '';
       f.querySelector('[data-carne]').textContent = pr.ok ? pr.carne : '';
       const erro = f.querySelector('[data-erro]');
-      erro.hidden = pr.ok;
+      const diferenca = pr.ok ? pr.prazo - pr.parcelas * Regras.parcelaCarne(pr.prazo,pr.parcelas) : 0;
+      const ajuste = f.querySelector('[data-ajuste]');
+      ajuste.hidden = !diferenca;
+      ajuste.textContent = diferenca ? 'A soma das parcelas do carnê fica ' + Regras.brl(diferenca) + ' abaixo do total a prazo.' : '';
+      const vazio = novo && !v.preco && !v.preco_prazo;
+      erro.hidden = pr.ok || vazio;
+      erro.parentElement.classList.toggle('vazia',vazio);
       erro.textContent = pr.ok ? '' : pr.erro;
       f.querySelector('[data-salvar]').disabled = !pr.ok || !v.nome.trim() || !v.tipo.trim();
     }
@@ -225,38 +231,72 @@
 
   /* ---------- aba Produtos ---------- */
   function montaProdutos(secao) {
-    secao.innerHTML = '<h2>Produtos</h2><p class="fraco">Toque no modelo para editar. Use “Adicionar cor” para cadastrar outra versão com o mesmo preço e ficha técnica.</p><div data-corpo><p class="carregando">Carregando…</p></div>';
+    const {icone} = Painel;
+    secao.innerHTML = `<div class="busca-prod">
+      <label class="busca">${icone('busca')}<input placeholder="Buscar modelo ou cor" type="search" aria-label="Buscar modelo ou cor"></label>
+      <select aria-label="Filtrar produtos">
+        <option value="todos">Todos os produtos</option><option value="publicos">Disponíveis</option>
+        <option value="ofertas">Em oferta</option><option value="esgotados">Esgotados</option>
+        <option value="ocultos">Ocultos</option><option value="fotos">Sem foto de capa</option>
+      </select>
+      <span class="fraco" role="status"></span>
+    </div><div data-corpo><p class="carregando">Carregando…</p></div>`;
     const corpo = secao.querySelector('[data-corpo]');
-
+    const barra = secao.querySelector('.busca-prod');
+    const busca = barra.querySelector('input'), filtro = barra.querySelector('select');
+    const normaliza = texto => Regras.slug(texto).replaceAll('-', '');
+    function filtra() {
+      let count=0;
+      const termo = normaliza(busca.value);
+      corpo.querySelectorAll('.item').forEach(item=>{
+        item.hidden=!item.dataset.pesquisa.includes(termo)||!item.dataset.grupos.split(' ').includes(filtro.value);
+        if (!item.hidden) count++;
+      });
+      corpo.querySelectorAll('.bloco-grupo').forEach(gr=>gr.hidden=!gr.querySelector('.item:not([hidden])'));
+      barra.querySelector('[role=status]').textContent=count+(count===1?' produto':' produtos');
+      corpo.querySelector('[data-nenhum]').hidden=!!count;
+    }
+    busca.oninput=filtro.onchange=()=>{if(corpo.querySelector('[data-nenhum]')) filtra()};
     function lista() {
+      barra.hidden=false;
+      const emOferta = raiz.Dados.lerVisual(config,produtos).ofertas.ids;
       corpo.innerHTML = CATEGORIAS.map(([cat, titulo]) => {
-        const doGrupo = produtos.filter(p => p.categoria === cat).sort((a, b) => a.ordem - b.ordem).map(Regras.precosDeVenda);
-        if (!doGrupo.length) return '';
-        return `<h3 class="grupo">${titulo}</h3><ul class="lista-produtos">${doGrupo.map((p, i) => `
-          <li class="cartao item${p.visivel ? '' : ' escondido'}">
-            <button type="button" class="item-abre" data-editar="${esc(p.id)}">
-              <span class="item-foto">${capa(p) ? `<img src="${esc(Painel.srcFoto(capa(p)))}" alt="" loading="lazy">` : ''}</span>
-              <span class="item-texto"><b>${esc(p.nome)}</b>
-                <span>${Regras.brl(p.preco)} à vista · ${p.parcelas_carne}x de ${Regras.brl(Regras.parcelaCarne(p.preco_prazo, p.parcelas_carne))}</span>
-                <span class="item-cores">${(p.cores || []).map(c => `<i title="${esc(c.nome)}" style="background:${esc(c.amostra)}"></i>`).join('')}${p.cores?.length || 0} ${p.cores?.length === 1 ? 'cor' : 'cores'}</span>
-                <span class="selos">${Regras.esgotado(p) ? '<i class="selo agora">Esgotado</i>' : ''}${p.visivel ? '' : '<i class="selo">Escondido</i>'}${p.novidade ? '<i class="selo novo">Novidade</i>' : ''}</span>
+        const doGrupo = produtos.filter(p=>p.categoria===cat).sort((a,b)=>a.ordem-b.ordem).map(Regras.precosDeVenda);
+        if(!doGrupo.length)return '';
+        return `<section class="bloco-grupo"><h3 class="grupo">${titulo}</h3><ul class="lista-produtos">${doGrupo.map((p,i)=>{
+          const esgotado=Regras.esgotado(p),oferta=emOferta.includes(p.id),id=esc(p.id),nome=esc(p.nome);
+          const termos=normaliza([p.nome,p.tipo,...(p.cores||[]).map(c=>c.nome)].join(' '));
+          const grupos=['todos',!p.visivel?'ocultos':esgotado?'esgotados':'publicos',oferta?'ofertas':'',capa(p)?'':'fotos'].join(' ');
+          return `<li class="item" data-pesquisa="${termos}" data-grupos="${grupos}">
+            <button type="button" class="item-abre" data-editar="${id}" aria-label="Editar ${nome}">
+              <span class="item-foto">${capa(p)?`<img src="${esc(Painel.srcFoto(capa(p)))}" alt="" loading="lazy">`:icone('caixa')}</span>
+              <span class="item-texto"><b>${nome}</b>
+                <span class="item-cores">${(p.cores||[]).map(c=>`<i title="${esc(c.nome)}" style="background:${/^#[a-f0-9]{6}$/i.test(c.amostra)?c.amostra:'#999'}"></i>`).join('')}${p.cores?.length || 0} ${p.cores?.length===1?'cor':'cores'}</span>
               </span>
+              <span class="selos">${!p.visivel?'<i class="selo">Oculto</i>':esgotado?'<i class="selo fechado">Esgotado</i>':oferta?'<i class="selo promo">Em oferta</i>':p.novidade?'<i class="selo novo">Novidade</i>':'<i class="selo">Disponível</i>'}</span>
+              <span class="precos-item">${Regras.brl(p.preco)}<small>${esgotado?'Esgotado':p.parcelas_carne+'x de '+Regras.brl(Regras.parcelaCarne(p.preco_prazo,p.parcelas_carne))+' no carnê'}</small></span>
             </button>
-            <button type="button" class="botao claro pequeno item-add-cor" data-adicionar-cor="${esc(p.id)}" aria-label="Adicionar cor a ${esc(p.nome)}">+ Adicionar cor</button>
+            <div class="item-opcoes">
+              <button type="button" class="botao claro pequeno item-add-cor" data-adicionar-cor="${id}" aria-label="Adicionar cor a ${nome}">${icone('mais')} Cor</button>
+              <button class="botao claro pequeno item-lapis" type="button" data-editar="${id}" aria-label="Abrir cadastro de ${nome}">${icone('editar')}<span>Editar</span></button>
+            </div>
             <span class="item-ordem">
-              <button type="button" class="botao claro pequeno" data-mover="${esc(p.id)}" data-dir="-1" aria-label="Subir ${esc(p.nome)}"${i === 0 ? ' disabled' : ''}>↑</button>
-              <button type="button" class="botao claro pequeno" data-mover="${esc(p.id)}" data-dir="1" aria-label="Descer ${esc(p.nome)}"${i === doGrupo.length - 1 ? ' disabled' : ''}>↓</button>
-            </span>
-          </li>`).join('')}</ul>`;
-      }).join('') || '<p class="fraco">Nenhum produto ainda. Use "Novo item".</p>';
+              <button type="button" data-mover="${id}" data-dir="-1" aria-label="Subir ${nome}"${!i?' disabled':''}>${icone('cima')}</button>
+              <button type="button" data-mover="${id}" data-dir="1" aria-label="Descer ${nome}"${i===doGrupo.length-1?' disabled':''}>${icone('baixo')}</button>
+            </span></li>`;
+        }).join('')}</ul></section>`;
+      }).join('') + '<div class="cartao vazio" data-nenhum hidden><b>Nenhum produto encontrado</b><p>Experimente outro nome ou filtro.</p><button class="botao claro pequeno" type="button" data-limpar>Limpar filtros</button></div>';
+      corpo.querySelector('[data-limpar]').onclick=()=>{busca.value='';filtro.value='todos';filtra();busca.focus()};
+      filtra();
     }
 
     function edita(id, adicionarCor = false) {
       const p = produtos.find(x => x.id === id);
       if (!p) return lista();
+      barra.hidden = true;
       corpo.innerHTML = '';
       corpo.appendChild(formProduto(p, config, {
-        aoVoltar: () => { carrega().then(lista); lista(); },
+        aoVoltar: lista,
         aoSalvar: async linha => {
           await Painel.api.salvaProduto(linha);
           Object.assign(p, linha, { cores: JSON.parse(JSON.stringify(linha.cores)) });
@@ -303,7 +343,7 @@
 
   /* ---------- aba Novo item ---------- */
   function montaNovo(secao) {
-    secao.innerHTML = '<h2>Novo item</h2><p class="fraco">Preencha e toque em "Criar item". Ele entra no fim da categoria e aparece no site na hora.</p><div data-corpo><p class="carregando">Carregando…</p></div>';
+    secao.innerHTML = '<div data-corpo><p class="carregando">Carregando…</p></div>';
   }
   function mostraNovo(secao) {
     const corpo = secao.querySelector('[data-corpo]');

@@ -19,14 +19,49 @@
   // Migra somente a escolha anterior à vitrine Rubi. O banco atualiza
   // atualizado_em a cada escolha no painel, inclusive ao voltar ao Viaduto.
   function temaDoCatalogo(config) {
-    const anterior = config?.tema === 'viaduto' &&
+    const tema = typeof config?.tema === 'string' ? config.tema.split('|', 1)[0] : '';
+    const anterior = tema === 'viaduto' &&
       Date.parse(config.atualizado_em) === Date.parse('2026-12-23T18:54:13.775Z');
-    return anterior ? 'box-grafite' : config?.tema;
+    return anterior ? 'box-grafite' : temaSeguro(tema);
+  }
+
+  // IDs em formato de slug, como no cadastro. Temas antigos continuam
+  // legíveis e Temas.valido decide qual visual usar se um deles saiu da lista.
+  const idValido = id => typeof id === 'string' && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(id);
+  const temaSeguro = id => idValido(id) && !id.startsWith('oferta-') ? id : CONFIG_PADRAO.tema;
+
+  function ofertasValidas(ofertas, produtos) {
+    const estilo = ofertas?.estilo === 'etiqueta' ? 'etiqueta' : 'ouro';
+    const valido = ofertas?.estilo === 'ouro' || ofertas?.estilo === 'etiqueta';
+    const ids = valido && Array.isArray(ofertas.ids) ? ofertas.ids : [];
+    const disponiveis = produtos && new Set(produtos
+      .filter(p => p.visivel !== false && p.preco > 0)
+      .map(p => p.id));
+    const validos = [...new Set(ids)].filter(id => idValido(id) && !Regras.esgotado({ id }) && (!disponiveis || disponiveis.has(id)));
+    return { estilo, ids: validos };
+  }
+
+  // A mesma coluna de texto guarda o tema simples ou tema|oferta:estilo|id1,id2.
+  // Também aceita a configuração já decodificada que o site recebe de monta().
+  function lerVisual(config, produtos) {
+    const partes = typeof config?.tema === 'string' ? config.tema.split('|') : [];
+    let ofertas = config?.ofertas;
+    if (partes.length > 1) {
+      const estilo = /^oferta:(ouro|etiqueta)$/.exec(partes[1])?.[1];
+      ofertas = estilo && partes.length === 3 ? { estilo, ids: partes[2].split(',') } : null;
+    }
+    return { tema: temaDoCatalogo(config), ofertas: ofertasValidas(ofertas, produtos) };
+  }
+
+  function gravarVisual(tema, ofertas, produtos) {
+    const base = temaSeguro(tema);
+    const { estilo, ids } = ofertasValidas(ofertas, produtos);
+    return !ids.length && estilo === 'ouro' ? base : `${base}|oferta:${estilo}|${ids.join(',')}`;
   }
 
   function monta(linhas, config, origem) {
     const cfg = { ...CONFIG_PADRAO, ...(config || {}) };
-    cfg.tema = temaDoCatalogo(cfg);
+    Object.assign(cfg, lerVisual(cfg, linhas));
     const modelos = linhas
       .filter(p => p.visivel !== false)
       .sort((a, b) => (a.ordem ?? 0) - (b.ordem ?? 0))
@@ -55,7 +90,7 @@
         const venda = Regras.modeloDeVenda({ ...m, parcelas_carne: m.crediario?.parcelas }, CONFIG_PADRAO);
         return { ...m, preco: venda.preco, preco_prazo: venda.preco_prazo, crediario: venda.crediario, cartao: venda.cartao };
       });
-      return { config: { ...CONFIG_PADRAO }, modelos, origem: 'copia' };
+      return { config: { ...CONFIG_PADRAO, ...lerVisual(dados.config, modelos) }, modelos, origem: 'copia' };
     }
     return monta(dados.produtos || [], dados.config, 'copia');
   }
@@ -67,7 +102,7 @@
     return daCopia(fetch, base);
   }
 
-  const Dados = { carregaCatalogo, CONFIG_PADRAO, temaDoCatalogo };
+  const Dados = { carregaCatalogo, CONFIG_PADRAO, temaDoCatalogo, lerVisual, gravarVisual, monta };
   if (typeof module !== 'undefined' && module.exports) module.exports = Dados;
   if (raiz) raiz.Dados = Dados;
 })(typeof window !== 'undefined' ? window : null);

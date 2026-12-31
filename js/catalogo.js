@@ -36,6 +36,7 @@ function troca(camada,f,t,alinhar=false){
 }
 function zeraTroca(camada){clearTimeout(camada._troca);delete camada.dataset.alvo;camada.style.opacity=1;}
 let modelos=[], sm=null, sk=0, si=0;
+let mostruario=null;
 let filtro='Todos', visiveis=[], cartoes=[];
 const grid=$('linha');
 const botaoContato=m=>Vitrine.esgotado(m)?'Consultar reposição':'Quero fazer uma simulação';
@@ -149,6 +150,7 @@ function mostraModelo(i,primeira){
   $('oferta').setAttribute('aria-labelledby',cartoes[i].id);
   $('vejaBOT').hidden=sm.id!=='bot-x26';
   $('s-simular').textContent=botaoContato(sm);
+  $('s-entrada').hidden=!mostruario||!Mostruario.disponivel(sm);
   $('linha').querySelectorAll('.modelo').forEach(b=>b.setAttribute('aria-selected',+b.dataset.i===i));
   /* todas as fotos que ainda estão no palco saem; antes só a mais antiga saía, e com cliques rápidos as outras ficavam empilhadas */
   const palco=$('palco');
@@ -166,6 +168,7 @@ function mostraModelo(i,primeira){
   $('s-cores').innerHTML=amostras(sm,sk);$('s-cor').textContent=cor(sm,sk).nome;
   $('s-pagar').innerHTML=pagamentos(sm);
   $('s-simular').href=zap(msgModelo(sm,sk));
+  mostruario?.atualizar(si);
   if(!primeira)E('modelo',sm.id,{produto:sm.id});fotoV(sm,sk,Vitrine.capa(sm,sk));
 }
 function mostraCor(k,registrar=true){
@@ -178,6 +181,7 @@ function mostraCor(k,registrar=true){
   $('s-cores').querySelectorAll('.sw').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===k));
   $('s-cor').textContent=cor(sm,k).nome;
   $('s-simular').href=zap(msgModelo(sm,k));
+  mostruario?.atualizar(si);
   if(registrar)escolheuCor(sm,k);
   fotoV(sm,k,f);
 }
@@ -227,6 +231,7 @@ function abrirDetalhe(id,k=0){
   $('d-amostras').innerHTML=amostras(dm,k);$('d-specs').innerHTML=ficha(dm);$('d-ficha').hidden=!(dm.especificacoes||[]).length;
   $('d-pagar').innerHTML=pagamentos(dm);
   $('d-simular').textContent=botaoContato(dm);
+  $('d-entrada').hidden=!mostruario||!Mostruario.disponivel(dm);
   $('d-img').classList.toggle('esgotado',Vitrine.esgotado(dm));
   zeraTroca($('d-img'));$('d-img').replaceChildren();$('d-img').style.opacity=1;dCor(k);
   if(!$('detalhe').open)$('detalhe').showModal();
@@ -243,6 +248,75 @@ $('detalhe').addEventListener('close',()=>{
   if(dm===sm&&sk!==dk)mostraCor(dk,false);
 });
 
+/* Mesmo modelo, cor e galeria nas duas entradas do catálogo. Se o módulo
+   opcional não carregar, os cards e os links originais continuam disponíveis. */
+function montaMostruario(tema,ofertas){
+  const el=$('vitrine');
+  if(!el||!sm||!window.Mostruario||!window.Temas?.posicao)return;
+  function selecionar(i,k){
+    if(!visiveis.includes(i))limpar();
+    if(si!==i)mostraModelo(i);
+    if(k!=null&&sk!==k)mostraCor(k);
+  }
+  function todos(){
+    limpar();
+    $('inicio').scrollIntoView({behavior:'instant'});
+    $('titulo').focus({preventScroll:true});
+  }
+  function simular(){
+    mostruario.abrir('sim');
+    el.scrollIntoView({behavior:'instant'});
+    el.querySelector('.terms h3')?.focus({preventScroll:true});
+  }
+  function abrirAncora(){
+    if(location.hash==='#ofertas'){
+      mostruario.abrir('ofertas');
+      el.scrollIntoView({behavior:'instant'});
+    }else if(location.hash==='#inicio')$('inicio').scrollIntoView({behavior:'instant'});
+  }
+  try{
+    mostruario=Mostruario.montar(el,modelos,{
+      tema,ofertas,esc,selecionar,todos,
+      aoPausar:valor=>{pausado=valor;sincronizar();},
+      corAtual:i=>+cartoes[i].dataset.k,
+      detalhes:()=>{cliqueFoto(sm,sk,Vitrine.capa(sm,sk),'vitrine');abrirDetalhe(sm.id,sk);},
+      mensagem:(m,k,resumo)=>zap(msgModelo(m,k)+'\n'+resumo)
+    });
+    let pausado=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let gradeVisivel=!window.IntersectionObserver;
+    function sincronizar(){
+      Temas.pausa(document.documentElement,pausado||!gradeVisivel);
+      Temas.pausa($('giro'),pausado);
+    }
+    Temas.aplica(tema,document.documentElement,{pausado:pausado||!gradeVisivel});
+    if(window.IntersectionObserver){
+      new IntersectionObserver(([item])=>{
+        gradeVisivel=item.isIntersecting;
+        sincronizar();
+      }).observe($('inicio'));
+    }
+    document.body.classList.add('com-vitrine');
+    const topo=document.querySelector('.nav .logo');
+    topo.href='#vitrine';
+    topo.setAttribute('aria-label','Voltar à vitrine');
+    topo.onclick=()=>mostruario.abrir('loja');
+    $('s-entrada').hidden=!Mostruario.disponivel(sm);
+    $('s-entrada').onclick=simular;
+    $('d-entrada').onclick=()=>{
+      $('detalhe').close();
+      selecionar(modelos.indexOf(dm),dk);
+      simular();
+    };
+    abrirAncora();
+    addEventListener('hashchange',abrirAncora);
+  }catch(erro){
+    el.hidden=true;
+    mostruario=null;
+    document.body.classList.remove('com-vitrine');
+    console.warn('Vitrine indisponível. O catálogo continua ativo.',erro);
+  }
+}
+
 /* ====== rolagem ====== */
 let pedido=false;
 function aoRolar(){
@@ -253,7 +327,7 @@ function aoRolar(){
     const h=document.documentElement, max=h.scrollHeight-h.clientHeight;
     $('progresso').style.transform='scaleX('+(max>0?h.scrollTop/max:0)+')';
     const proxima=$('filme').hidden?$('giro'):$('filme');
-    $('barra').classList.toggle('mostra',scrollY>500&&proxima.getBoundingClientRect().top>innerHeight*.4);
+    $('barra').classList.toggle('mostra',scrollY>500&&$('inicio').getBoundingClientRect().top<0&&proxima.getBoundingClientRect().top>innerHeight*.4);
   });
 }
 addEventListener('scroll',aoRolar,{passive:true});
@@ -300,7 +374,7 @@ function ligaEstatisticas(){
   document.addEventListener('click',e=>{
     const a=e.target.closest('a[href*="wa.me"]');if(!a)return;
     let d={botao:'cadastro'};
-    if(a.id==='s-simular'&&sm)d={produto:sm.id,cor:cor(sm,sk).nome};
+    if((a.id==='s-simular'||a.id==='v-simular')&&sm)d={produto:sm.id,cor:cor(sm,sk).nome};
     else if(a.id==='d-simular'&&dm)d={produto:dm.id,cor:cor(dm,dk).nome};
     E('whatsapp',d.produto||'cadastro',d);
     try{Estat.enviar();}catch(e){}
@@ -318,17 +392,20 @@ async function iniciar(){
     ['filme','partes','giro'].forEach(ocultarSecao);
     return;
   }
-  if(!Temas.previa){
-    const tema=Temas.valido(cat.config.tema);
+  const tema=window.Temas?.previa||window.Temas?.valido(cat.config.tema);
+  if(tema&&!Temas.previa){
     if(document.documentElement.dataset.tema!==tema)Temas.aplica(tema);
     if(cat.origem==='supabase')Temas.guarda(tema);
   }
   modelos=Vitrine.ordenar(cat.modelos).sort((a,b)=>Number(Vitrine.esgotado(a))-Number(Vitrine.esgotado(b)));
   if(!modelos.length)$('estado-lista').textContent='Nenhum modelo disponível no momento.';
-  else montaShowroom();
+  else{
+    montaShowroom();
+    montaMostruario(tema,cat.config.ofertas);
+  }
   if(window.Giro){
     Giro.montar(modelos);
-    if(!$('giro').hidden)Temas.aplica('tunel-rubi',$('giro'));
+    if(!$('giro').hidden)window.Temas?.aplica('tunel-rubi',$('giro'));
   }else{
     $('giro').hidden=true;
     document.querySelector('.nav a[href="#giro"]')?.parentElement.remove();

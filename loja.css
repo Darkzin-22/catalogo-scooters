@@ -1,5 +1,13 @@
 :root{--nav:72px;--gl:max(18px,env(safe-area-inset-left));--gr:max(18px,env(safe-area-inset-right));--texto-2:#d7cdd1;--acento-claro:#ff4862}
 body{isolation:isolate}
+/* O canvas do documento só é necessário no catálogo sem mostruário. */
+body.com-vitrine>.fundo-tema{opacity:.62}
+.com-vitrine .nav .logo{display:inline-flex;align-items:center;min-height:44px;color:white;text-decoration:none;font-size:.9rem;font-weight:700}
+.com-vitrine .nav .logo img{display:none}
+.com-vitrine .nav .logo::before{content:'↑ Vitrine';white-space:nowrap}
+.com-vitrine .nav .wrap{max-width:1160px}
+#s-entrada,#d-entrada{justify-self:start;min-height:40px}
+@media(max-width:380px){.com-vitrine .nav .logo{font-size:.76rem}}
 .anuncio .wrap{padding-block:6px}.anuncio b{font:700 .91rem Inter}
 .nav{backdrop-filter:blur(16px);background:#0e090dec}
 .nav .logo img{height:56px}.nav ul a{font-size:.92rem;color:#e9e1e5}.nav .pilula{min-height:40px;padding:7px 19px;font-size:.9rem}
