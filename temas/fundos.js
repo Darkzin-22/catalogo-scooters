@@ -1627,7 +1627,7 @@
        light(c,x+.43*r,base-.12*r,b*.41,r*.144,'#ff032487');
        contato(c,x,y,r);tex(c,w,h);
        return(a,t)=>{
-        const q=sin(t*1.68),u=cx+.047*z*q,v=cy+.009*r*cos(t*1.68);
+        const p=sin(1.36*t),q=sin(t*1.68),u=cx+.047*z*q,v=cy+.009*r*cos(t*1.68);
         light(a,u,f+.11*r,.53*r,.56*r,'#ff263667');
         if(!promoHero)return;
         for(let k=1;k<=18;k++){
