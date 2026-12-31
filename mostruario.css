@@ -207,3 +207,42 @@
  .mostruario.lg.campaign .dock button{flex:1 0 63px}
  .mostruario.lg .headline{font-size:10px;padding:4px 10px}
 }
+
+/* Destaques da vitrine e da grade */
+.mostruario.lg{overflow-anchor:none}
+.mostruario.lg .tipo-oferta{display:block;font-size:13px;font-weight:600;color:#f4e6e4;margin-top:12px}
+.mostruario.lg .purchase .remark{display:block;font-size:15px;line-height:1.4;color:#f2edf0;margin-top:6px}
+.mostruario.lg .purchase .action{justify-content:center;gap:12px;font-size:16px}
+.mostruario.lg .purchase .action svg{position:static;transform:none}
+.mostruario.lg .dock button{overflow:hidden}
+.mostruario.lg .dock .rotulo{line-height:1.22}
+.mostruario.lg .terms{background-color:#100d14db}
+.mostruario.lg .terms .res{font-variant-numeric:tabular-nums}
+.mostruario.lg .terms .slide{cursor:pointer}
+body.com-vitrine>.fundo-tema{opacity:.35}
+.modelo .m-novo.em-oferta,.modelo[aria-selected=true] .m-novo.em-oferta{display:block;background:linear-gradient(165deg,#fff0a6,#ffc147);color:#361300;letter-spacing:.04em;text-transform:uppercase;font:800 11px Inter,sans-serif;box-shadow:0 2px 8px #18000055}
+.modelo:has(.em-oferta) .m-sel{display:none}
+.modelo:has(.em-oferta):not([aria-selected=true]){border-color:#ffc65b75}
+.modelo:has(.em-oferta) .m-preco strong{color:#ffda78}
+@container (min-width:701px){
+ .mostruario.lg.direita .hero .copy{max-width:410px}
+ .mostruario.lg.direita .shade{background:linear-gradient(90deg,#08060af5,#0b070baf 33%,#09050828 76%),linear-gradient(0deg,#070409bf,transparent 35%)}
+ .mostruario.lg.campaign .dock{max-width:640px}
+ .mostruario.lg .hero h2.med{font-size:clamp(31px,4.45cqw,55px)}
+ .mostruario.lg.esquerda .hero h2.med{font-size:clamp(26px,3.8cqw,45px)}
+ .mostruario.lg.campaign .hero .vehicle :is(.livre,.reflection){height:84%}
+ .mostruario.lg .simgrid{column-gap:3%;grid-template-columns:46% 51%}
+}
+@container (max-width:700px){
+ .mostruario.lg .hero .copy{border-color:#ffffff38;background-color:#100c13c9}
+ .mostruario.lg .hero .vehicle{height:clamp(205px,62cqw,310px)}
+ .mostruario.lg .hero h2.name{line-height:1.04;margin:9px 0 7px}
+ .mostruario.lg .hero h2.med{font-size:clamp(28px,8.4cqw,42px)}
+ .mostruario.lg .tipo-oferta{display:inline-block;font-size:11px;margin:5px 0 0 8px}
+ .mostruario.lg .purchase .remark{font-size:14px;margin-top:4px}
+ .mostruario.lg .terms{padding:16px}
+ .mostruario.lg .offer .vehicle{height:145px}
+ .mostruario.lg .dock .rotulo{font-size:clamp(10px,3cqw,13px)}
+ .mostruario.lg .hero .paints{flex-wrap:wrap}
+ .mostruario.lg .hero .colors{flex-wrap:wrap}
+}

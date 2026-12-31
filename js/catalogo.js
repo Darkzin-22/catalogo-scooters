@@ -47,7 +47,8 @@ const pagamentos=m=>Vitrine.esgotado(m)
   <li class="cartao"><span>Cartão de crédito</span><b>${m.cartao.parcelas}x de <span data-valor="${m.cartao.valor}">${brl(m.cartao.valor)}</span></b></li>
   <li><span>À vista</span><b data-valor="${m.preco}">${brl(m.preco)}</b></li>
   <li><span>A prazo</span><b data-valor="${m.preco_prazo}">${brl(m.preco_prazo)}</b></li>`;
-function montaShowroom(){
+function montaShowroom(ofertas){
+  const destaques=new Set(ofertas?.ids || []);
   $('estado-lista').hidden=true;
   document.querySelector('.tools').hidden=false;
   grid.innerHTML=modelos.map((m,i)=>{
@@ -56,7 +57,7 @@ function montaShowroom(){
       ? '<strong>Esgotado</strong>Consultar reposição'
       : `<strong>${m.crediario.parcelas}x de ${brl(m.crediario.valor)}</strong><span>no carnezinho</span><span>${brl(m.preco)} à vista</span>`;
     return `<button type="button" class="modelo" role="tab" id="modelo-${i}" aria-controls="oferta" data-id="${esc(m.id)}" data-i="${i}" data-k="${k}" aria-selected="false" style="--i:${i}">
-      <span class="m-sel" aria-hidden="true">Selecionado</span>${m.novidade?'<span class="m-novo">Novidade</span>':''}
+      <span class="m-sel" aria-hidden="true">Selecionado</span>${destaques.has(m.id)?'<span class="m-novo em-oferta">Oferta</span>':m.novidade?'<span class="m-novo">Novidade</span>':''}
       <span class="m-foto"><span class="sombra"></span></span>
       ${m.categoria==='scooters'?'':`<span class="m-tipo">${esc(m.tipo)}</span>`}
       <b class="${m.nome.length>18?'m-longo':''}">${esc(m.nome)}</b>
@@ -400,7 +401,7 @@ async function iniciar(){
   modelos=Vitrine.ordenar(cat.modelos,cat.config.ofertas);
   if(!modelos.length)$('estado-lista').textContent='Nenhum modelo disponível no momento.';
   else{
-    montaShowroom();
+    montaShowroom(cat.config.ofertas);
     montaMostruario(tema,cat.config.ofertas);
   }
   if(window.Giro){

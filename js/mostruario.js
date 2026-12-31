@@ -126,20 +126,23 @@
 
     function destaque(m, k, posicao, veiculo) {
       const direita = posicao === 'direita';
-      const selo = aba !== 'ofertas' ? '<div class="eyebrow">' + icone('bolt') + esc(m.tipo) + '</div>'
+      const triciclo = /^triciclo elétrico /i.test(m.nome);
+      const titulo = triciclo ? m.nome.replace(/^triciclo elétrico /i,'').trim() : m.nome;
+      const selo = !selecionados.includes(indice) ? '<div class="eyebrow">' + icone('bolt') + esc(triciclo ? 'Triciclo elétrico' : m.tipo) + '</div>'
         : '<div class="headline">' + (estilo === 'ouro' ? icone('bolt') + 'Oferta relâmpago' : icone('tag') + 'Oferta') + '</div>';
-      const palavras = m.nome.trim().split(/\s+/);
+      const palavras = titulo.trim().split(/\s+/);
       const final = palavras.length > 1 ? ' <em>' + esc(palavras.pop()) + '</em>' : '';
-      const tamanho = m.nome.length > 12 ? 'long' : m.nome.length > 8 ? 'med' : '';
+      const tamanho = titulo.length > 12 ? 'long' : titulo.length > 6 ? 'med' : '';
+      const categoria = triciclo && selecionados.includes(indice) ? '<span class="tipo-oferta">Triciclo elétrico</span>' : '';
       const preco = disponivel(m)
         ? `<div><div class="cash">${br(m.preco)} <small>à vista</small></div>
-            <span class="remark">Em até ${esc(m.crediario.parcelas)}x no carnê</span></div>
+            <span class="remark">${esc(m.crediario.parcelas)}x de ${br(m.crediario.valor)} no carnê</span></div>
             <button type="button" class="action" data-view="sim">Simular ${icone('arrow')}</button>`
         : `<div class="cash">${V.esgotado(m) ? 'Esgotado' : 'Consulte a loja'}</div>
             <button type="button" class="action" data-view="todos">Ver modelos ${icone('arrow')}</button>`;
       return `<div class="hero">${veiculo}
         <div class="copy ${direita ? 'mobile-glass' : 'glass'}">
-          <div>${selo}<h2 aria-live="polite" class="name ${tamanho}">${esc(palavras.join(' '))}${final}</h2>
+          <div>${selo}${categoria}<h2 aria-live="polite" class="name ${tamanho}">${esc(palavras.join(' '))}${final}</h2>
           ${especificacoes(m)}${cores(m, k)}</div>
           <div class="purchase ${direita ? 'glass' : ''}">${preco}</div>
         </div></div>`;
