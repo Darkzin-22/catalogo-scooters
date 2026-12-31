@@ -227,13 +227,15 @@
       const m = modelos[indice], k = corAtual(indice);
       const promocao = selecionados.includes(indice);
       const vazio = aba === 'ofertas' && !promocao;
-      const fundo = promocao ? 'oferta-' + estilo : tema;
+      // Em Ver no site, permita comparar o fundo escolhido mesmo com uma campanha ativa.
+      const campanha = promocao && !T.previa;
+      const fundo = campanha ? 'oferta-' + estilo : tema;
       const posicao = T.posicao(fundo);
       el.classList.remove('centro', 'direita', 'esquerda');
       el.classList.add(posicao);
-      el.classList.toggle('campaign', promocao);
+      el.classList.toggle('campaign', campanha);
       el.classList.toggle('offroad', m.id === 'moto-off-road');
-      el.dataset.sale = promocao ? estilo : '';
+      el.dataset.sale = campanha ? estilo : '';
       el.dataset.marca = vazio ? '' : m.nome.toUpperCase();
       $('nav [data-view="sim"]').hidden = vazio || !disponivel(m);
       el.querySelectorAll('nav [aria-pressed]').forEach(b =>

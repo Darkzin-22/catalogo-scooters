@@ -28,6 +28,15 @@ test('somente os quinze fundos com nome aparecem no painel', () => {
   for (const id of OFERTAS) assert.equal(Temas.valido(id), Temas.padrao);
 });
 
+test('as cinco substituições guardam seus identificadores e aparecem como variações do Mural', () => {
+  const relacionados = Temas.lista.filter(t => t.base === 'vidro-mural').map(t => t.id);
+  for (const id of ['alpino','torii','autodromo','galeria','letreiro']) {
+    assert.ok(relacionados.includes('vidro-' + id), id);
+  }
+  assert.equal(Temas.valido('vidro-mural'), 'vidro-mural');
+  assert.equal(Temas.valido('vidro-painel'), 'vidro-painel');
+});
+
 test('cada desenho indica a posição da scooter', () => {
   const esquerda = ['vidro-patio','vidro-hangar', 'vidro-estudio', 'vidro-carga', 'oferta-ouro'];
   const centro = ['vidro-farois', 'vidro-serra', 'vidro-pneu'];
@@ -119,9 +128,20 @@ test('os 23 fundos desenham em miniatura, celular e tela larga, com as placas fo
     for (const [w, h, mini, simulador] of [[280, 175, true], [360, 720], [1080, 624], [384, 730, false, true]]) {
       textos.length = 0;
       const ctx = criaCanvas().getContext('2d');
+      const movimento = [];
+      for (const op of ['drawImage','rotate']) {
+        ctx[op] = (...args) => {
+          traco(...args);
+          movimento.push(...args.filter(x => typeof x === 'number'));
+        };
+      }
       const estado = e.cria(w, h, 1, false, { mini, simulador, marca: 'Doska' });
       e.passo(ctx, estado, w, h, 0, 0);
+      const inicio = movimento.splice(0);
       e.passo(ctx, estado, w, h, 1, 1500);
+      if (['alpino','torii','autodromo','galeria','letreiro','painel'].includes(id.slice(6))) {
+        assert.notDeepEqual(movimento, inicio, id + ' precisa se mover');
+      }
       if (id === 'vidro-cristal'||["vidro-patio","vidro-torii","vidro-forja","vidro-autodromo","vidro-galeria","vidro-alpino","vidro-painel","vidro-letreiro","vidro-tinta","vidro-hangar"].includes(id)) assert.ok(textos.includes('DOSKA'));
       assert.equal(textos.some(t=>t==='OFERTA'||t==='PROMOÇÃO'), OFERTAS.includes(id) && !simulador, id);
       assert.equal(textos.includes('RELÂMPAGO'), id === 'oferta-ouro' && !simulador, id);
