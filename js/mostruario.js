@@ -233,7 +233,7 @@
       el.classList.toggle('campaign', promocao);
       el.classList.toggle('offroad', m.id === 'moto-off-road');
       el.dataset.sale = promocao ? estilo : '';
-      el.dataset.marca = vazio ? '' : rotulo(m)[0].toUpperCase();
+      el.dataset.marca = vazio ? '' : m.nome.toUpperCase();
       $('nav [data-view="sim"]').hidden = vazio || !disponivel(m);
       el.querySelectorAll('nav [aria-pressed]').forEach(b =>
         b.setAttribute('aria-pressed', b.dataset.view === (simulando ? 'sim' : aba)));

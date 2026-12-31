@@ -2,7 +2,7 @@
    da outra aba de novo antes de salvar. */
 (function ({Painel:P,Temas:T,Dados:D,Regras:R,Vitrine:V}){
   const {esc,icone}=P, chave='lq_favoritos';
-  const estilos={ouro:'Oferta relâmpago',etiqueta:'Etiqueta vermelha',podio:'Pódio rubi',portal:'Portal dourado',pulso:'Pulso elétrico',sol:'Sol de Kyoto',cromo:'Galeria cromada',cofre:'Chuva de ouro'};
+  const estilos={ouro:'Oferta relâmpago',etiqueta:'Etiqueta vermelha',podio:'Faixa rubi',portal:'Ingresso dourado',pulso:'Neon vermelho',sol:'Selo de promoção',cromo:'Placa cromada',cofre:'Preto e ouro'};
   let favoritos=new Set();
   try { favoritos=new Set(JSON.parse(localStorage.getItem(chave)||'[]')); } catch {}
   const capa=p=>p?.cores?.length && (V.capa(p,p.cor_capa||0)||V.capa(p,0))?.src;
@@ -20,7 +20,7 @@
   }
   function mini(id,p){
     const nome=p?.nome||'';
-    return `<span class="mini pos-${T.posicao(id)}" data-tema="${id}" data-marca="${esc(nome.split(' ')[0].toUpperCase())}" aria-hidden="true">
+    return `<span class="mini pos-${T.posicao(id)}" data-tema="${id}" data-marca="${esc(nome.toUpperCase())}" aria-hidden="true">
       <span class="fundo-tema"><canvas></canvas></span><span class="vehicle">${foto(p)}</span>
       ${!id.startsWith('oferta-') && p ? `<span class="rotulo-mini"><strong>${esc(nome)}</strong><span>${R.brl(p.preco)}</span><i>Simular</i></span>`:''}</span>`;
   }

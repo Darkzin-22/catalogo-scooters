@@ -297,10 +297,6 @@ function montaMostruario(tema,ofertas){
       }).observe($('inicio'));
     }
     document.body.classList.add('com-vitrine');
-    const topo=document.querySelector('.nav .logo');
-    topo.href='#vitrine';
-    topo.setAttribute('aria-label','Voltar à vitrine');
-    topo.onclick=()=>mostruario.abrir('loja');
     $('s-entrada').hidden=!Mostruario.disponivel(sm);
     $('s-entrada').onclick=simular;
     $('d-entrada').onclick=()=>{

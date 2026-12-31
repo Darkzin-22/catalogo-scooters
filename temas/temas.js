@@ -5,33 +5,13 @@
    Nomes de visuais antigos (como 'showroom', ainda guardados no banco ou no aparelho) caem no visual padrão. */
 (function (raiz) {
   const lista = [
-    { id: 'vidro-farois', nome: 'Faróis de LED', descricao: 'Dois faróis acendem em sequência e iluminam o piso preto', cor: '#0d080c', posicao: 'centro' },
-    { id: 'vidro-mola', nome: 'Suspensão esportiva', descricao: 'Amortecedor com mola vermelha e pistão cromado em movimento', cor: '#0d080c' },
-    { id: 'vidro-power', nome: 'Botão Power', descricao: 'Botão de partida em metal iluminado em vermelho', cor: '#0d080c', posicao: 'esquerda' },
-    { id: 'vidro-setas', nome: 'Setas esportivas', descricao: 'Setas vermelhas em relevo acendem uma após a outra', cor: '#0d080c' },
     { id: 'vidro-emblema', nome: 'Raio', descricao: 'Emblema vermelho em relevo com reflexos de metal', cor: '#0d080c' },
-    { id: 'vidro-cristal', nome: 'Letras de cristal', descricao: 'Nome da marca em cristal vermelho sobre uma base iluminada', cor: '#0d080c' },
-    { id: 'vidro-estudio', nome: 'Estúdio Doska', descricao: 'Garagem de exposição com luz nas portas', cor: '#0d080c', posicao: 'esquerda' },
-    { id: 'vidro-litoral', nome: 'Mochi na orla', descricao: 'Orla ao entardecer e reflexos nas ondas', cor: '#0d080c' },
+    { id: 'vidro-cristal', nome: 'Letras de cristal', descricao: 'Nome do modelo em cristal vermelho sobre uma base iluminada', cor: '#0d080c' },
+    { id: 'vidro-estudio', nome: 'Estúdio do modelo', descricao: 'Garagem de exposição com luz nas portas', cor: '#0d080c', posicao: 'esquerda' },
     { id: 'vidro-rotor', nome: 'Disco de freio', descricao: 'Disco giratório e pinça da marca em vermelho', cor: '#0d080c' },
-    { id: 'vidro-carga', nome: 'Estação de carga', descricao: 'Bateria de vidro com células iluminadas em sequência', cor: '#0d080c', posicao: 'esquerda' },
-    { id: 'vidro-serra', nome: 'Estrada da serra', descricao: 'Estrada em movimento entre montanhas', cor: '#0d080c', posicao: 'centro' },
-    { id: 'vidro-pneu', nome: 'Banda de rodagem', descricao: 'Detalhes dos sulcos de um pneu em movimento', cor: '#0d080c', posicao: 'centro' },
-    { id: 'vidro-mural', nome: 'Mural das marcas', descricao: 'Mural tipográfico que muda com a scooter', cor: '#0d080c' },
-    { id: 'box-grafite', nome: 'Box grafite', descricao: 'Duas faixas de luz vermelha percorrem as paredes inclinadas do estúdio.', cor: '#09090b' },
-    { id: 'tunel-rubi', nome: 'Túnel rubi', descricao: 'Arcos finos avançam devagar e deixam reflexos no piso escuro.', cor: '#0a0a0c' },
-    { id: 'asfalto', nome: 'Asfalto', descricao: 'A garoa e os reflexos no asfalto dão movimento às luzes da rua.', cor: '#040406' },
-    { id: 'carbono-rubi', nome: 'Carbono', descricao: 'Um reflexo prateado desliza pelas faixas vermelhas sobre a fibra de carbono.', cor: '#09090b' },
-    { id: 'laminas', nome: 'Lâminas', descricao: 'Luzes vermelhas passam entre lâminas verticais de metal preto.', cor: '#070608' },
-    { id: 'espelho', nome: 'Espelho', descricao: 'Uma linha de luz vermelha se reflete nas ondulações de um espelho de água.', cor: '#060607' },
-    { id: 'pista', nome: 'Faixas de pista', descricao: 'Riscos de velocidade deslizam entre as diagonais vermelhas e os filetes brancos.', cor: '#151115', fonte: 'Saira:ital,wght@1,600;1,700;1,800;1,900' },
-    { id: 'comercio', nome: 'Rua de comércio', descricao: 'Vitrines e marquises iluminam a calçada enquanto carros espalham reflexos pelo asfalto.', cor: '#211019', fonte: 'Barlow+Condensed:wght@500;600;700;800;900' },
-    { id: 'carbono', nome: 'Fibra de carbono', descricao: 'Uma faixa de luz vermelha percorre a trama preta em relevo.', cor: '#0c0b0d', fonte: 'Rajdhani:wght@500;600;700' },
-    { id: 'viaduto', nome: 'Sob o viaduto', descricao: 'Faróis e lanternas deixam rastros no asfalto e no viaduto, com a cidade iluminada ao fundo.', cor: '#120c12', fonte: 'Oswald:wght@500;600;700' },
-    { id: 'cruzamento', nome: 'Cruzamento urbano', descricao: 'Carros deixam rastros de luz entre faixas de pedestres e semáforos acesos.', cor: '#171017', fonte: 'Antonio:wght@500;600;700' },
-    { id: 'orla', nome: 'Orla noturna', descricao: 'Luzes dos prédios ondulam na água enquanto faróis passam pela avenida da orla.', cor: '#0d0c16', fonte: 'Playfair+Display:wght@600;700;800;900' }
+    { id: 'vidro-mural', nome: 'Mural dos modelos', descricao: 'Mural tipográfico que muda com a scooter', cor: '#0d080c' },
   ];
-  const PADRAO = 'box-grafite';
+  const PADRAO = 'vidro-cristal';
   const porId = Object.fromEntries(lista.map(t => [t.id, t]));
   const valido = id => (typeof id === 'string' && Object.hasOwn(porId, id) ? id : PADRAO);
   // Os estilos da campanha existem apenas na seção de ofertas e em suas miniaturas.
@@ -93,7 +73,7 @@
       /* no celular a barra do navegador muda a altura ao rolar: só refaz se mudar de verdade */
       if (!refaz && estado && nw === w && (nh === h || (!central && !mini && !mostruario && Math.abs(nh - h) < 150))) return true;
       w = nw; h = nh;
-      if (mini || w * h > 550000) dpr = 1;
+      dpr = Math.min(dpr, Math.max(1, Math.sqrt((mini ? 420000 : 3300000) / (w * h))));
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);

@@ -17,14 +17,13 @@ Temas.registra = novos => { registrados = novos; };
 require('../temas/fundos.js');
 Temas.registra = registraDeVerdade;
 
-const VIDRO = ['farois', 'mola', 'power', 'setas', 'emblema', 'cristal', 'estudio', 'litoral', 'rotor', 'carga', 'serra', 'pneu', 'mural'].map(n => 'vidro-' + n);
-const RUBI = ['box-grafite', 'tunel-rubi', 'asfalto', 'carbono-rubi', 'laminas', 'espelho'];
-const IDS = [...VIDRO, ...RUBI, 'pista', 'comercio', 'carbono', 'viaduto', 'cruzamento', 'orla'];
+const VIDRO = ['emblema','cristal','estudio','rotor','mural'].map(n=>'vidro-'+n);
+const IDS = VIDRO;
 const OFERTAS = ['oferta-ouro', 'oferta-etiqueta', 'oferta-podio', 'oferta-portal', 'oferta-pulso','oferta-sol','oferta-cromo','oferta-cofre'];
 
-test('os 13 visuais de vidro aparecem antes dos 12 preservados, sem duplicações nem campanhas', () => {
+test('somente os cinco fundos com nome aparecem no painel', () => {
   assert.deepEqual(Temas.lista.map(t => t.id), IDS);
-  assert.equal(new Set(IDS).size, 25);
+  assert.equal(new Set(IDS).size, 5);
   for (const id of IDS) assert.equal(Temas.valido(id), id);
   for (const id of OFERTAS) assert.equal(Temas.valido(id), Temas.padrao);
 });
@@ -79,29 +78,18 @@ test('toda animação usada no temas.css existe', () => {
   for (const nome of usadas) assert.ok(css.includes(`@keyframes ${nome}{`), `falta @keyframes ${nome}`);
 });
 
-test('id desconhecido ou de visual antigo (como o Showroom, ainda no banco) cai no Box grafite', () => {
-  assert.equal(Temas.padrao, 'box-grafite');
+test('id desconhecido ou de visual antigo (como o Showroom, ainda no banco) cai em Letras de cristal', () => {
+  assert.equal(Temas.padrao, 'vidro-cristal');
   assert.equal(Temas.valido('nao-existe'), Temas.padrao);
   assert.equal(Temas.valido('constructor'), Temas.padrao);
   assert.equal(Temas.valido('showroom'), Temas.padrao);
   assert.equal(Temas.valido(undefined), Temas.padrao);
-  assert.equal(Temas.valido('orla'), 'orla');
+  assert.equal(Temas.valido('orla'), Temas.padrao);
 });
 
-test('celular mostra os dois lados do estúdio e a faixa 360° centraliza o túnel', () => {
-  for (const id of RUBI) {
-    const e = registrados[id];
-    const celular = e.cria(390, 844, .5);
-    assert.ok(Math.abs(celular.x + 660 * celular.sx - 195) < 1, id);
-    assert.ok(celular.sx * 600 <= 390, id);
-    for (const [w, h] of [[1280, 450], [390, 600]]) {
-      const faixa = e.cria(w, h, 1, true);
-      assert.ok(Math.abs(faixa.x + 500 * faixa.sx - w / 2) < 1, id);
-    }
-  }
-});
+test('fundos removidos usam o padrão',()=>{for(const id of ['tunel-rubi','vidro-mola','box-grafite','asfalto'])assert.equal(Temas.valido(id),Temas.padrao);});
 
-test('os 33 fundos desenham em miniatura, celular e tela larga, com as placas fora do simulador', () => {
+test('os 13 fundos desenham em miniatura, celular e tela larga, com as placas fora do simulador', () => {
   const vm = require('node:vm');
   const textos = [];
   function traco(...args) {
@@ -135,7 +123,7 @@ test('os 33 fundos desenham em miniatura, celular e tela larga, com as placas fo
       e.passo(ctx, estado, w, h, 0, 0);
       e.passo(ctx, estado, w, h, 1, 1500);
       if (id === 'vidro-cristal') assert.ok(textos.includes('DOSKA'));
-      assert.equal(textos.includes('OFERTA'), OFERTAS.includes(id) && !simulador, id);
+      assert.equal(textos.some(t=>t==='OFERTA'||t==='PROMOÇÃO'), OFERTAS.includes(id) && !simulador, id);
       assert.equal(textos.includes('RELÂMPAGO'), id === 'oferta-ouro' && !simulador, id);
     }
   }
@@ -165,8 +153,8 @@ test('motor pausa em outra aba e com movimento reduzido, volta a animar e encerr
   };
   vm.runInNewContext(fs.readFileSync(path.join(raiz, 'temas', 'temas.js'), 'utf8'), ambiente);
   const temas = ambiente.window.Temas;
-  temas.registra({ 'box-grafite': { cria: () => ({}), passo: () => desenhos++ } });
-  temas.aplica('box-grafite');
+  temas.registra({ 'vidro-cristal': { cria: () => ({}), passo: () => desenhos++ } });
+  temas.aplica('vidro-cristal');
   assert.equal(desenhos, 1);
   assert.equal(quadros.size, 0);
   movimento.matches = false;
@@ -182,10 +170,10 @@ test('motor pausa em outra aba e com movimento reduzido, volta a animar e encerr
   doc.hidden = false;
   doc.dispatchEvent(new Event('visibilitychange'));
   assert.equal(quadros.size, 1);
-  temas.aplica('box-grafite', html, { efeito: false });
+  temas.aplica('vidro-cristal', html, { efeito: false });
   assert.equal(quadros.size, 0);
   assert.equal(html.__efeitoTema, null);
-  temas.aplica('box-grafite', html);
+  temas.aplica('vidro-cristal', html);
   movimento.matches = true;
   movimento.dispatchEvent(new Event('change'));
   assert.equal(quadros.size, 0);
