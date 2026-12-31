@@ -2,7 +2,7 @@
    da outra aba de novo antes de salvar. */
 (function ({Painel:P,Temas:T,Dados:D,Regras:R,Vitrine:V}){
   const {esc,icone}=P, chave='lq_favoritos';
-  const estilos={ouro:'Oferta relâmpago',etiqueta:'Etiqueta vermelha',podio:'Faixa rubi',portal:'Ingresso dourado',pulso:'Neon vermelho',sol:'Selo de promoção',cromo:'Placa cromada',cofre:'Preto e ouro'};
+  const estilos={ouro:'Oferta relâmpago',etiqueta:'Etiqueta vermelha',podio:'Oferta em chamas',portal:'Bilhete premiado',pulso:'Festival de ofertas',sol:'Estrela de promoção',cromo:'Turbo cromado',cofre:'Constelação dourada'};
   let favoritos=new Set();
   try { favoritos=new Set(JSON.parse(localStorage.getItem(chave)||'[]')); } catch {}
   const capa=p=>p?.cores?.length && (V.capa(p,p.cor_capa||0)||V.capa(p,0))?.src;
@@ -63,14 +63,15 @@
   }
   function fundos(s,{tema,produtos},estado){
     const exemplo=produtos.find(capa);
-    const lista=T.lista.slice().sort((a,b)=>Number(b.id===tema)-Number(a.id===tema));
+    const prioridade=t=>t.id===tema?5:favoritos.has(t.base)?4:t.base?3:favoritos.has(t.id)?2:1;
+    const lista=T.lista.slice().sort((a,b)=>prioridade(b)-prioridade(a));
     s.innerHTML=`<div class="titulo-gestao"><div><h2>Fundos animados</h2><p>Veja cada fundo no catálogo antes de escolher.</p></div>
       <div class="filtro-temas"><button data-filtro="todos">Todos (${lista.length})</button>
         <button data-filtro="favoritos">${icone('estrela')} Favoritos</button></div></div>
       <ul class="temas-grade">${lista.map(t=>`<li class="tema-cartao" data-id="${t.id}">
         ${mini(t.id,exemplo)}
         <button class="favoritar" aria-label="Favoritar ${esc(t.nome)}" title="Favoritar neste aparelho">${icone('estrela')}</button>
-        <div class="tema-texto"><h3>${esc(t.nome)}</h3><p>${esc(t.descricao)}</p></div>
+        <div class="tema-texto"><h3>${esc(t.nome)}</h3>${favoritos.has(t.base)?'<span class="relacionado">Combina com seus favoritos</span>':''}<p>${esc(t.descricao)}</p></div>
         <div class="tema-acoes"><a class="botao pequeno claro" href="../?tema=${encodeURIComponent(t.id)}" target="_blank" rel="noopener">Ver no site ${icone('externo')}</a>
           <button class="botao pequeno" data-usar>Usar este</button></div></li>`).join('')}</ul>
       <p hidden class="cartao" data-vazio>Toque na estrela de um fundo para guardá-lo nos favoritos deste aparelho.</p>`;

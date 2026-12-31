@@ -10,6 +10,16 @@
     { id: 'vidro-estudio', nome: 'Estúdio do modelo', descricao: 'Garagem de exposição com luz nas portas', cor: '#0d080c', posicao: 'esquerda' },
     { id: 'vidro-rotor', nome: 'Disco de freio', descricao: 'Disco giratório e pinça da marca em vermelho', cor: '#0d080c' },
     { id: 'vidro-mural', nome: 'Mural dos modelos', descricao: 'Mural tipográfico que muda com a scooter', cor: '#0d080c' },
+    {"id":"vidro-patio","nome":"Pátio de carga","descricao":"Contêineres com o nome do modelo e guindaste em movimento","base":"vidro-estudio","cor":"#0d080c","posicao":"esquerda"},
+    {"id":"vidro-torii","nome":"Portal de Kyoto","descricao":"Sol vermelho e pétalas ao vento entre os pilares de um torii","base":"vidro-emblema","cor":"#0d080c"},
+    {"id":"vidro-forja","nome":"Aço em brasa","descricao":"Letras metálicas entre chapas de aço e faíscas","base":"vidro-cristal","cor":"#0d080c"},
+    {"id":"vidro-autodromo","nome":"Arquibancada","descricao":"Painel de corrida e refletores na reta de chegada","base":"vidro-rotor","cor":"#0d080c"},
+    {"id":"vidro-galeria","nome":"Galeria de Osaka","descricao":"Fachadas iluminadas com o nome do modelo em neon","base":"vidro-mural","cor":"#0d080c"},
+    {"id":"vidro-alpino","nome":"Monte Fuji","descricao":"Cume nevado sob o luar e névoa nas montanhas","base":"vidro-estudio","cor":"#0d080c"},
+    {"id":"vidro-painel","nome":"Giro máximo","descricao":"Escala de um conta-giros com ponteiro vermelho","base":"vidro-rotor","cor":"#0d080c"},
+    {"id":"vidro-letreiro","nome":"Cinema clássico","descricao":"Marquise de lâmpadas douradas sobre veludo preto","base":"vidro-cristal","cor":"#0d080c"},
+    {"id":"vidro-tinta","nome":"Tinta vermelha","descricao":"Pinceladas de tinta sobre carvão e assinatura em branco","base":"vidro-mural","cor":"#0d080c"},
+    {"id":"vidro-hangar","nome":"Hangar 09","descricao":"Portas industriais e faixas de segurança no piso","base":"vidro-estudio","cor":"#0d080c","posicao":"esquerda"},
   ];
   const PADRAO = 'vidro-cristal';
   const porId = Object.fromEntries(lista.map(t => [t.id, t]));

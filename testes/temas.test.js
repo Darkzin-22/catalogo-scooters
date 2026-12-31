@@ -17,19 +17,19 @@ Temas.registra = novos => { registrados = novos; };
 require('../temas/fundos.js');
 Temas.registra = registraDeVerdade;
 
-const VIDRO = ['emblema','cristal','estudio','rotor','mural'].map(n=>'vidro-'+n);
+const VIDRO = ['emblema','cristal','estudio','rotor','mural','patio','torii','forja','autodromo','galeria','alpino','painel','letreiro','tinta','hangar'].map(n=>'vidro-'+n);
 const IDS = VIDRO;
 const OFERTAS = ['oferta-ouro', 'oferta-etiqueta', 'oferta-podio', 'oferta-portal', 'oferta-pulso','oferta-sol','oferta-cromo','oferta-cofre'];
 
-test('somente os cinco fundos com nome aparecem no painel', () => {
+test('somente os quinze fundos com nome aparecem no painel', () => {
   assert.deepEqual(Temas.lista.map(t => t.id), IDS);
-  assert.equal(new Set(IDS).size, 5);
+  assert.equal(new Set(IDS).size, 15);
   for (const id of IDS) assert.equal(Temas.valido(id), id);
   for (const id of OFERTAS) assert.equal(Temas.valido(id), Temas.padrao);
 });
 
 test('cada desenho indica a posição da scooter', () => {
-  const esquerda = ['vidro-power', 'vidro-estudio', 'vidro-carga', 'oferta-ouro'];
+  const esquerda = ['vidro-patio','vidro-hangar', 'vidro-estudio', 'vidro-carga', 'oferta-ouro'];
   const centro = ['vidro-farois', 'vidro-serra', 'vidro-pneu'];
   for (const id of [...IDS, ...OFERTAS]) {
     assert.equal(Temas.posicao(id), esquerda.includes(id) ? 'esquerda' : centro.includes(id) ? 'centro' : 'direita', id);
@@ -89,7 +89,7 @@ test('id desconhecido ou de visual antigo (como o Showroom, ainda no banco) cai 
 
 test('fundos removidos usam o padrão',()=>{for(const id of ['tunel-rubi','vidro-mola','box-grafite','asfalto'])assert.equal(Temas.valido(id),Temas.padrao);});
 
-test('os 13 fundos desenham em miniatura, celular e tela larga, com as placas fora do simulador', () => {
+test('os 23 fundos desenham em miniatura, celular e tela larga, com as placas fora do simulador', () => {
   const vm = require('node:vm');
   const textos = [];
   function traco(...args) {
@@ -122,7 +122,7 @@ test('os 13 fundos desenham em miniatura, celular e tela larga, com as placas fo
       const estado = e.cria(w, h, 1, false, { mini, simulador, marca: 'Doska' });
       e.passo(ctx, estado, w, h, 0, 0);
       e.passo(ctx, estado, w, h, 1, 1500);
-      if (id === 'vidro-cristal') assert.ok(textos.includes('DOSKA'));
+      if (id === 'vidro-cristal'||["vidro-patio","vidro-torii","vidro-forja","vidro-autodromo","vidro-galeria","vidro-alpino","vidro-painel","vidro-letreiro","vidro-tinta","vidro-hangar"].includes(id)) assert.ok(textos.includes('DOSKA'));
       assert.equal(textos.some(t=>t==='OFERTA'||t==='PROMOÇÃO'), OFERTAS.includes(id) && !simulador, id);
       assert.equal(textos.includes('RELÂMPAGO'), id === 'oferta-ouro' && !simulador, id);
     }
