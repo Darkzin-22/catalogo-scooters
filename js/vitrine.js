@@ -73,8 +73,15 @@
     return arquivo.match(/\d{13}$/)?.[0] || arquivo.match(/^[0-9a-f]{8}(?=-)/i)?.[0] || arquivo;
   }
 
-  function ordenar(modelos) {
-    return [...modelos.filter(m => m.categoria === 'scooters'), ...modelos.filter(m => m.categoria !== 'scooters')];
+  function ordenar(modelos, ofertas) {
+    const ids = Array.isArray(ofertas?.ids) ? [...new Set(ofertas.ids)] : [];
+    const ordem = new Map(ids.map((id, i) => [id, i]));
+    function prioridade(m) {
+      if (esgotado(m)) return ids.length + 2;
+      if (m.visivel !== false && m.preco > 0 && ordem.has(m.id)) return ordem.get(m.id);
+      return ids.length + (m.categoria === 'scooters' ? 0 : 1);
+    }
+    return [...modelos].sort((a, b) => prioridade(a) - prioridade(b));
   }
 
   function capa(modelo, k) {

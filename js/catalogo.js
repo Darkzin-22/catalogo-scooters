@@ -397,7 +397,7 @@ async function iniciar(){
     if(document.documentElement.dataset.tema!==tema)Temas.aplica(tema);
     if(cat.origem==='supabase')Temas.guarda(tema);
   }
-  modelos=Vitrine.ordenar(cat.modelos).sort((a,b)=>Number(Vitrine.esgotado(a))-Number(Vitrine.esgotado(b)));
+  modelos=Vitrine.ordenar(cat.modelos,cat.config.ofertas);
   if(!modelos.length)$('estado-lista').textContent='Nenhum modelo disponível no momento.';
   else{
     montaShowroom();

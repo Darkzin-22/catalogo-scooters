@@ -3,6 +3,16 @@ const assert = require('node:assert/strict');
 const { ordenar, capa, lente, colocar } = require('../js/vitrine.js');
 const { sequencia } = require('../js/giro.js');
 
+test('as ofertas lideram na ordem da campanha e os esgotados ficam no fim', () => {
+  const lista = ['r-14','bot','doska','mochi','patinete'].map(id => ({
+    id, categoria: id === 'patinete' ? 'patinetes' : 'scooters', preco: 100
+  }));
+  const ordem = ids => ordenar(lista, {ids}).map(m => m.id);
+  assert.deepEqual(ordem(['patinete','r-14','doska']), ['patinete','doska','bot','mochi','r-14']);
+  assert.deepEqual(ordem(['mochi']), ['mochi','bot','doska','patinete','r-14']);
+  assert.deepEqual(ordem([]), ['bot','doska','mochi','patinete','r-14']);
+});
+
 test('a vitrine preserva os dados e coloca as duas categorias menores no fim', () => {
   const lista = [
     { id: 'moto', categoria: 'infantil', preco: 249999 },
