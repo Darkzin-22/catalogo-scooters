@@ -152,7 +152,7 @@
         `<option value="${j+1}" ${j+1 === n ? 'selected' : ''}>${j+1}x</option>`).join('');
       const campos = forma === 'carne' ? `
         <label class="field">Entrada<span>R$ <input class="amt" type="text" inputmode="decimal" autocomplete="off" aria-describedby="aviso-entrada" value="${esc(entrada)}"></span></label>
-        <input class="slide" type="range" min="0" step="1" aria-label="Valor de entrada em reais">
+        <input class="slide" type="range" min="0" step="100" aria-label="Valor de entrada em reais">
         <div id="aviso-entrada" class="error" role="alert"></div>
         <label class="field">Parcelas no carnê<select class="times">${opcoes}</select></label>` : '';
       return `<div class="simgrid">
@@ -171,8 +171,10 @@
       const conta = calcular(m, forma, n, valor);
       if (forma === 'carne') {
         const limite = m.preco_prazo - n;
-        $('.slide').max = Math.floor(limite / 100);
-        $('.slide').value = Math.floor((valor || 0) / 100);
+        // O limite é em centavos. A barra termina no último passo inteiro em reais.
+        const barra = $('.slide'), passo = Number(barra.step);
+        barra.max = Math.floor(limite / (100 * passo)) * passo;
+        barra.value = (valor || 0) / 100;
         $('.amt').setAttribute('aria-invalid', !conta);
         $('.error').textContent = conta ? '' : 'Digite uma entrada de R$ 0,00 até ' + br(limite) + '.';
       }
@@ -300,8 +302,10 @@
     });
     el.addEventListener('input', ({target}) => {
       if (!target.matches('.slide,.amt')) return;
-      entrada = target.value;
-      if (target.matches('.slide')) $('.amt').value = entrada;
+      if (target.matches('.slide')) {
+        entrada = target.valueAsNumber.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        $('.amt').value = entrada;
+      } else entrada = target.value;
       atualizarConta();
     });
     el.addEventListener('change', ({target}) => {
