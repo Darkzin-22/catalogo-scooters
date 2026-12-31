@@ -339,7 +339,7 @@ document.addEventListener('click',e=>{
   const alvo=$(a.hash.slice(1));
   if(!alvo)return;
   e.preventDefault();
-  alvo.scrollIntoView({behavior:calmo||a.hash!=='#partes'?'instant':'smooth'});
+  alvo.scrollIntoView({behavior:'instant'});
 });
 $('copiar').onclick=async()=>{const b=$('copiar');try{await navigator.clipboard.writeText('(42) 9825-4273');b.textContent='Número copiado';}catch{const r=document.createRange();r.selectNodeContents($('numero'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selecionado';}setTimeout(()=>{b.textContent='Copiar número'},2500);};
 
@@ -358,7 +358,7 @@ function ligaEstatisticas(){
   try{Estat.iniciar({tema:document.documentElement.dataset.tema||Temas.padrao});}catch(e){estatOn=false;return;}
   if(sm)fotoV(sm,sk,Vitrine.capa(sm,sk));
   /* até onde o cliente chegou: cada parte conta quando o topo dela passa de três quartos da tela */
-  const partes={inicio:'#inicio',filme:'#filme',partes:'#partes',carne:'.carne',giro:'#giro',comprar:'#comprar',rodape:'.rodape'};
+  const partes={inicio:'#inicio',filme:'#filme',carne:'.carne',giro:'#giro',comprar:'#comprar',rodape:'.rodape'};
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){E('secao',e.target.dataset.parte,null,{umaVez:true});io.unobserve(e.target);}}),{rootMargin:'0px 0px -25% 0px'});
   for(const [nome,sel] of Object.entries(partes)){const el=document.querySelector(sel);if(el&&!el.hidden){el.dataset.parte=nome;io.observe(el);}}
   /* foto dos cartões conta como vista quando o cartão aparece na tela */
@@ -390,7 +390,7 @@ async function iniciar(){
   try{cat=await Dados.carregaCatalogo();}
   catch{
     $('estado-lista').textContent='Não foi possível carregar os modelos. Atualize a página.';
-    ['filme','partes','giro'].forEach(ocultarSecao);
+    ['filme','giro'].forEach(ocultarSecao);
     return;
   }
   const tema=window.Temas?.previa||window.Temas?.valido(cat.config.tema);
@@ -412,7 +412,7 @@ async function iniciar(){
     document.querySelector('.nav a[href="#giro"]')?.parentElement.remove();
   }
   if(window.Passeio)Passeio.montar(modelos);
-  else ['filme','partes'].forEach(ocultarSecao);
+  else ocultarSecao('filme');
   aoRolar();
   ligaEstatisticas();
 }
