@@ -225,7 +225,7 @@
 
     function desenhar() {
       const m = modelos[indice], k = corAtual(indice);
-      const promocao = aba === 'ofertas' && selecionados.includes(indice);
+      const promocao = selecionados.includes(indice);
       const vazio = aba === 'ofertas' && !promocao;
       const fundo = promocao ? 'oferta-' + estilo : tema;
       const posicao = T.posicao(fundo);

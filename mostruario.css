@@ -177,13 +177,10 @@
 .mostruario.lg[data-sale=ouro] .shade{background:linear-gradient(90deg,#090406bc,#1005087d 29%,transparent 55%),linear-gradient(#14020555,transparent 27%,transparent 73%,#100408a6)}
 .mostruario.lg[data-sale=ouro] .copy{background-color:#140c0878;border-color:#ffe2af4d}
 .mostruario.lg[data-sale=ouro] .purchase{background:none;border-top-color:#ffe19442}
-.mostruario.lg.campaign .hero .vehicle{--recuo:clamp(25px,5.4cqw,43px);transform:translateX(calc(-1 * var(--recuo)))}
 .mostruario.lg.campaign .hero .vehicle :is(.livre,.reflection){width:80%}
 .mostruario.lg.campaign.offroad .hero .vehicle :is(.livre,.reflection),.mostruario.lg.campaign.offroad .hero .vehicle .shadebase{height:82%}
 .mostruario.lg.campaign.offroad .hero .vehicle .livre,.mostruario.lg.campaign.offroad .hero .vehicle .shadebase{bottom:4%}
-@container (max-width:700px){
- .mostruario.lg.campaign .hero .vehicle{--recuo:clamp(24px,7.5cqw,33px)}
-}
+
 .mostruario.lg[data-sale=ouro] h2.name em{background-image:linear-gradient(170deg,#fff6d3 9%,#ffd24a 57%,#ed9b00 95%)}
 .mostruario.lg[data-sale=etiqueta] .shade{background:linear-gradient(90deg,#0b090dee 0%,#0f0c12c9 34%,#120d140e 64%,transparent),linear-gradient(#0005,transparent 25%,transparent 66%,#0a080ac7)}
 .mostruario.lg[data-sale=etiqueta] .headline{color:white;background:linear-gradient(165deg,#ff3357,#cf0029);border-color:#ff829b7d;box-shadow:inset 0 1px 1px #ffbfc466}

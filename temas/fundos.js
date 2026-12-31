@@ -1524,13 +1524,13 @@
            a.restore();
          }
          if(promoHero){
-           const end=(thin?w:w*.565)-x-6, W=min(r*.965,(end-r*.318)*.91);
-           plate(a,t,x+min(end-.552*W,r*.52+.5*W),y-.625*r,W);
+           const end=(thin?w:w*.565)-x-6, W=min(r*.84,(end-r*.54)*.91);
+           plate(a,t,x+min(end-.552*W,r*.68+.5*W),y-.68*r,W);
          }
        };
      };
      scenes.etiqueta=(c,w,h,{x,y,r,thin,promoHero})=>{
-       const f=y+.535*r,z=min(r*1.09,(w-x)*.633),cx=x+.797*z,cy=y-.963*r;
+       const f=y+.535*r,z=min(r*.85,(w-x)*.51),cx=x+min((w-x)-.69*z,1.03*r),cy=y-.963*r;
        const ticket=new Path2D('M-.069 -.018 Q0 -.057 .069 -.018 L.43 .17 Q.48 .2 .48 .26 L.48 1.095 Q.48 1.175 .4 1.175 H-.40 Q-.48 1.175 -.48 1.095 V.26 Q-.48 .2 -.43 .17Z');
        box(c,g(c,0,0,0,f,['#09060a','#24070f','#88011a','#430818']),0,0,w,h);
        light(c,cx,y,1.51*r,1.85*r,'#fb0d30ed');
@@ -2398,7 +2398,7 @@
           const thin = mini ? w < h : w <= 700;
           const promoHero = oferta && !simulador;
           const centro = thin || lado === 'centro' ? .5 : lado === 'esquerda' ? .285 : .705;
-          const x = promoHero ? w * centro : produto.x ?? w * centro;
+          const x = produto.x ?? w * centro;
           const y = produto.y ?? h * (thin ? .35 : .48);
           const r = altura ? Math.min(altura / 2, w * .404) : Math.min(w * (thin ? .4 : .26), h * .34);
           const brand = marca?.trim().toUpperCase() || 'BOT';

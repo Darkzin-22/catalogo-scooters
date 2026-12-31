@@ -36,7 +36,6 @@
 .pos-centro .rotulo-mini strong{font-size:3.3cqw}
 .estilo-oferta .mini{aspect-ratio:2/1}
 .estilo-oferta .vehicle img{width:83%;height:90%}
-.estilo-oferta .pos-esquerda .vehicle img{transform:translateX(-4cqw)}
 .nome-placa{width:100%;font-size:16px;font-weight:700;text-align:left;letter-spacing:-.02em;padding:14px 18px}
 .nome-placa i{border:1px solid #6a6a70;border-radius:50%;display:grid;place-items:center;width:23px;height:23px;color:transparent}
 [aria-pressed=true] .nome-placa i{background:#ef1636;border-color:#ef1636;color:#fff}
