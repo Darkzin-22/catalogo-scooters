@@ -149,7 +149,7 @@ function mostraModelo(i,primeira){
   const dir=i>=si?'dir':'esq';si=i;sm=modelos[i];sk=+cartoes[i].dataset.k;
   sincronizar(i,sk);
   $('oferta').setAttribute('aria-labelledby',cartoes[i].id);
-  $('vejaBOT').hidden=sm.id!=='bot-x26';
+  $('vejaBOT').hidden=sm.id!=='x26-mochi';
   $('s-simular').textContent=botaoContato(sm);
   $('s-entrada').hidden=!mostruario||!Mostruario.disponivel(sm);
   $('linha').querySelectorAll('.modelo').forEach(b=>b.setAttribute('aria-selected',+b.dataset.i===i));
