@@ -129,7 +129,7 @@
           <label>Parcelas do carnê<input name="parcelas_carne" type="number" min="1" max="48" inputmode="numeric" value="${base.parcelas_carne || 18}"></label>
         </div>
         <div class="previa" aria-live="polite"><b data-cartao></b><b data-carne></b><span data-ajuste hidden></span><span class="erro" data-erro hidden></span></div>
-        <p class="fraco pequeno-texto">O cartão é calculado com a taxa da maquininha (${String(((cfg && cfg.taxa_cartao) || Regras.TAXA_PADRAO) * 100).replace('.', ',')}%) sobre o preço à vista. O carnê divide o preço a prazo.</p>
+        <p class="fraco pequeno-texto">O cartão usa o preço à vista como base de cálculo. O carnê divide o preço a prazo.</p>
         ${venda ? '</details>' : ''}
       </div>
       <div class="cartao form-bloco">

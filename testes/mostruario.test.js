@@ -43,6 +43,13 @@ test('só o cartão em 21x recebe a taxa, com arredondamento ao fim e sem descon
   assert.deepEqual(calcular(modelo,'vista',8,750000),{total:899999});
 });
 
+test('o resumo do cartão na tela e no WhatsApp mostra apenas parcelas, total e preço à vista', () => {
+  const linhas = resumo(modelo,'credito',calcular(modelo,'credito'));
+  assert.deepEqual(linhas.map(l=>l.replace(/\s/g,' ')), [
+    '21x de R$ 522,01', 'Total no cartão de R$ 10.962,21', 'À vista, R$ 8.999,99.'
+  ]);
+});
+
 test('a simulação sem entrada reproduz todas as condições da cópia sem alterar o cadastro', () => {
   const { produtos, config } = require('../catalogo.json');
   for (const p of produtos) {

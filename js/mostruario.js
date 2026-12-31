@@ -34,14 +34,14 @@
     return { parcelas: n, valor, total: m.preco_prazo, saldo, entrada, diferenca: saldo - valor * n };
   }
 
-  // Mesmos valores e mesmo aviso na tela e na mensagem pré-preenchida.
+  // O simulador e o WhatsApp compartilham o mesmo resumo de pagamento.
   function resumo(m, forma, conta) {
     const { parcelas, valor, total, saldo, entrada, diferenca } = conta;
     if (forma === 'vista') return [br(total), 'Pagamento à vista'];
     const parcela = parcelas + 'x de ' + br(valor);
     if (forma === 'credito') return [
       parcela, 'Total no cartão de ' + br(total),
-      'À vista, ' + br(m.preco) + '. A taxa de 17,90% é descontada do total no cartão.'
+      'À vista, ' + br(m.preco) + '.'
     ];
     const linhas = [parcela, 'Saldo de ' + br(saldo) + ' no carnê',
       'Total a prazo de ' + br(total) + '. Entrada de ' + br(entrada) + '.'];
